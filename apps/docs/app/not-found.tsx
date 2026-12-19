@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button } from '@kern-ui/ui';
+import { Button } from '@kernui/ui';
 
 export default function NotFound() {
   return (

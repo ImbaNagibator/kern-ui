@@ -21,7 +21,7 @@ import {
   type BadgeTone,
   type BadgeVariant,
   type Theme,
-} from '@kern-ui/ui';
+} from '@kernui/ui';
 import {
   ArrowRightIcon,
   CheckIcon,

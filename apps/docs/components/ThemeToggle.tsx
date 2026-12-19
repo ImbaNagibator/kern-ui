@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTheme, type Theme } from '@kern-ui/ui';
+import { useTheme, type Theme } from '@kernui/ui';
 
 const OPTIONS: Array<{ value: Theme; label: string; icon: ReactNode }> = [
   {

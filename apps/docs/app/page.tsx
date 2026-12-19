@@ -1,27 +1,27 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@kern-ui/ui';
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@kernui/ui';
 import { CodeBlock } from '../components/CodeBlock';
 import { Swatches } from '../components/Swatches';
 import { CATALOG } from '../lib/catalog';
 
-const installSnippet = `# @kern-ui/ui is not on npm yet — build the package from the repository
+const installSnippet = `# @kernui/ui is not on npm yet — build the package from the repository
 git clone https://github.com/ImbaNagibator/kern-ui.git
 cd kern-ui && pnpm install && pnpm build
 
 # package.json of your app
-"dependencies": { "@kern-ui/ui": "file:../kern-ui/packages/ui" }
+"dependencies": { "@kernui/ui": "file:../kern-ui/packages/ui" }
 
 // app/layout.tsx
-import { ThemeProvider } from '@kern-ui/ui';
-import '@kern-ui/ui/styles.css';
+import { ThemeProvider } from '@kernui/ui';
+import '@kernui/ui/styles.css';
 
 export default function RootLayout({ children }) {
   return <ThemeProvider>{children}</ThemeProvider>;
 }`;
 
 const tokensSnippet = `/* 1. Import the stylesheet once */
-import '@kern-ui/ui/styles.css';
+import '@kernui/ui/styles.css';
 
 /* 2. Override any token on :root, or on a subtree to theme a part of the page */
 :root {
@@ -32,7 +32,7 @@ import '@kern-ui/ui/styles.css';
 /* 3. Switch themes in markup, or call setTheme() from useTheme() */
 <html data-kern-theme="dark">`;
 
-const usageSnippet = `import { Button, Card, CardHeader, CardTitle, Field, Input } from '@kern-ui/ui';
+const usageSnippet = `import { Button, Card, CardHeader, CardTitle, Field, Input } from '@kernui/ui';
 
 export function AddDomainCard() {
   return (
@@ -118,7 +118,7 @@ const FEATURES: Feature[] = [
   {
     title: 'No runtime dependencies',
     description:
-      '@kern-ui/ui is React and plain CSS: no CSS-in-JS runtime, no class-name merge magic and no utility library pulled in behind your back.',
+      '@kernui/ui is React and plain CSS: no CSS-in-JS runtime, no class-name merge magic and no utility library pulled in behind your back.',
     icon: (
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path
@@ -225,7 +225,7 @@ export default function HomePage() {
               Heads-up
             </Badge>
             <span>
-              @kern-ui/ui is not published to npm yet. The snippet above links the built package
+              @kernui/ui is not published to npm yet. The snippet above links the built package
               straight from the repository; an npm release is on the roadmap.
             </span>
           </p>

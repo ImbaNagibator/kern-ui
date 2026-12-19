@@ -14,8 +14,6 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
 [Documentation](https://imbanagibator.github.io/kern-ui/) · [Components](https://imbanagibator.github.io/kern-ui/components/) · [kern-datepicker](https://github.com/ImbaNagibator/kern-datepicker)
 
-<img src="./assets/docs-landing.png" alt="Kern UI documentation landing page" width="100%" />
-
 </div>
 
 ## Status
@@ -23,9 +21,7 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 **Early preview (v0.1.0).** Ten components are implemented, tested and documented; APIs may still
 change before `1.0`.
 
-> **Not on npm yet.** `@kern-ui/ui` is not published to npm — the npm release is the first item on the
-> [roadmap](#roadmap). Until then, use the package straight from this repository (see
-> [Quick start](#quick-start)).
+Published on npm as [`@kernui/ui`](https://www.npmjs.com/package/@kernui/ui).
 
 ## Why Kern UI
 
@@ -45,29 +41,14 @@ primitives that leave every state to you. Kern UI sits in between:
 
 ## Quick start
 
-The package is not on npm yet, so link it from a local checkout:
-
 ```bash
-# 1. Clone, install and build the package
-git clone https://github.com/ImbaNagibator/kern-ui.git
-cd kern-ui
-pnpm install
-pnpm build
-```
-
-```jsonc
-// 2. package.json of your app
-{
-  "dependencies": {
-    "@kern-ui/ui": "file:../kern-ui/packages/ui",
-  },
-}
+pnpm add @kernui/ui
 ```
 
 ```tsx
-// 3. app/layout.tsx — wrap the app once
-import { ThemeProvider } from '@kern-ui/ui';
-import '@kern-ui/ui/styles.css';
+// app/layout.tsx — wrap the app once
+import { ThemeProvider } from '@kernui/ui';
+import '@kernui/ui/styles.css';
 
 export default function RootLayout({ children }) {
   return <ThemeProvider>{children}</ThemeProvider>;
@@ -78,7 +59,7 @@ Then compose. Components are client-side and tree-shakable, and every import com
 entry:
 
 ```tsx
-import { Button, Card, CardHeader, CardTitle, Field, Input } from '@kern-ui/ui';
+import { Button, Card, CardHeader, CardTitle, Field, Input } from '@kernui/ui';
 
 export function AddDomainCard() {
   return (
@@ -143,7 +124,7 @@ TypeScript source, accessibility notes and theming hooks.
 
 ## Theming
 
-Import `@kern-ui/ui/styles.css` once, then override any token — on `:root` for the whole app, or on
+Import `@kernui/ui/styles.css` once, then override any token — on `:root` for the whole app, or on
 a container to theme a subtree:
 
 ```css
@@ -178,7 +159,7 @@ automatically.
 
 ```
 packages/
-  ui/          @kern-ui/ui — components, tokens and stylesheets
+  ui/          @kernui/ui — components, tokens and stylesheets
 apps/
   docs/        Documentation site (Next.js, static export) with per-component pages
 ```
@@ -200,7 +181,7 @@ Documentation is a first-class part of the codebase:
 
 - Component pages live in `apps/docs/content/components.tsx`; their live previews are in
   `apps/docs/components/demos.tsx`.
-- Props tables are generated from the TypeScript sources — run `pnpm --filter @kern-ui/docs api` (or
+- Props tables are generated from the TypeScript sources — run `pnpm --filter @kernui/docs api` (or
   any docs build) after changing a public prop or its JSDoc.
 
 ## Contributing
@@ -216,7 +197,7 @@ include.
 - [x] `Field`, `Label`, `Input`, `Textarea`
 - [x] `Card`, `Badge`
 - [x] Per-component documentation with generated props tables
-- [ ] Publish `@kern-ui/ui` to npm
+- [x] Publish `@kernui/ui` to npm
 - [ ] Overlays: `Tooltip`, `Popover`, `Dialog`, `AlertDialog`, `Sheet`, `DropdownMenu`
 - [ ] Feedback and navigation: `Toast`, `Alert`, `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`
 - [ ] Advanced: `Combobox`, `Command`, `DataTable`

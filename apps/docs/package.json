@@ -1,5 +1,5 @@
 {
-  "name": "@kern-ui/docs",
+  "name": "@kernui/docs",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@kern-ui/ui": "workspace:*",
+    "@kernui/ui": "workspace:*",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
