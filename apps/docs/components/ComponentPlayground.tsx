@@ -29,6 +29,31 @@ import {
   ThemeProvider,
   ToggleGroup,
   ToggleGroupItem,
+  Combobox,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Select,
+  ToastProvider,
+  ToastTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from '@kernui/ui';
 import api from '../generated/api.json';
 import type { ComponentSlug } from '../lib/catalog';
@@ -302,6 +327,137 @@ const CONTROLS: Record<ComponentSlug, Control[]> = {
     { prop: 'disabled', default: false },
     { prop: 'invalid', default: false },
   ],
+  popover: [
+    { prop: 'label', label: 'trigger label', kind: 'text', default: 'Open popover' },
+    {
+      prop: 'content',
+      label: 'content text',
+      kind: 'text',
+      default: 'Invite teammates with this link.',
+    },
+    {
+      prop: 'placement',
+      options: [
+        'top',
+        'top-start',
+        'top-end',
+        'right',
+        'right-start',
+        'bottom',
+        'bottom-start',
+        'bottom-end',
+        'left',
+        'left-start',
+      ],
+      default: 'bottom',
+    },
+    { prop: 'offset', options: ['4', '8', '16'], default: '8' },
+    { prop: 'defaultOpen', default: false },
+  ],
+  tooltip: [
+    { prop: 'label', label: 'trigger label', kind: 'text', default: 'Delete draft' },
+    {
+      prop: 'content',
+      label: 'content text',
+      kind: 'text',
+      default: 'This action cannot be undone.',
+    },
+    {
+      prop: 'placement',
+      options: [
+        'top',
+        'top-start',
+        'top-end',
+        'right',
+        'bottom',
+        'bottom-start',
+        'bottom-end',
+        'left',
+      ],
+      default: 'top',
+    },
+    { prop: 'delayDuration', options: ['0', '300', '600'], default: '300' },
+    { prop: 'defaultOpen', default: false },
+  ],
+  'dropdown-menu': [
+    { prop: 'label', label: 'trigger label', kind: 'text', default: 'Actions' },
+    {
+      prop: 'placement',
+      options: ['bottom-start', 'bottom-end', 'top-start', 'top-end', 'right-start', 'left-start'],
+      default: 'bottom-start',
+    },
+    { prop: 'defaultOpen', default: false },
+  ],
+  dialog: [
+    { prop: 'trigger', label: 'trigger label', kind: 'text', default: 'Rename workspace' },
+    { prop: 'title', label: 'title', kind: 'text', default: 'Rename workspace' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Everyone in the workspace will see the new name.',
+    },
+    { prop: 'showCloseButton', label: 'showCloseButton', default: true },
+    { prop: 'defaultOpen', default: false },
+  ],
+  select: [
+    { prop: 'label', label: 'aria-label', kind: 'text', default: 'Plan' },
+    { prop: 'placeholder', label: 'placeholder', kind: 'text', default: 'Select a plan…' },
+    { prop: 'defaultValue', options: ['none', 'free', 'pro', 'team'], default: 'pro' },
+    { prop: 'size', options: SIZES, default: 'md' },
+    {
+      prop: 'placement',
+      options: ['bottom-start', 'bottom-end', 'top-start'],
+      default: 'bottom-start',
+    },
+    { prop: 'invalid', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'defaultOpen', default: false },
+  ],
+  combobox: [
+    { prop: 'label', label: 'aria-label', kind: 'text', default: 'Framework' },
+    { prop: 'placeholder', label: 'placeholder', kind: 'text', default: 'Select a framework…' },
+    {
+      prop: 'searchPlaceholder',
+      label: 'searchPlaceholder',
+      kind: 'text',
+      default: 'Search frameworks…',
+    },
+    { prop: 'defaultValue', options: ['none', 'react', 'vue', 'svelte'], default: 'react' },
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'loading', default: false },
+    { prop: 'clearable', default: true },
+    { prop: 'invalid', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'defaultOpen', default: false },
+  ],
+  toast: [
+    { prop: 'trigger', label: 'trigger label', kind: 'text', default: 'Show toast' },
+    { prop: 'title', label: 'title', kind: 'text', default: 'Deployment finished' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'kern-ui is live on staging.',
+    },
+    {
+      prop: 'tone',
+      options: ['neutral', 'success', 'warning', 'danger', 'info'],
+      default: 'success',
+    },
+    { prop: 'duration', options: ['3000', '5000', '0'], default: '5000' },
+    {
+      prop: 'actionLabel',
+      label: 'action label (empty = none)',
+      kind: 'text',
+      default: 'View release',
+    },
+    {
+      prop: 'position',
+      options: ['bottom-right', 'bottom-left', 'top-right', 'top-left'],
+      default: 'bottom-right',
+    },
+  ],
 };
 
 const SCOPE = {
@@ -331,6 +487,31 @@ const SCOPE = {
   ThemeProvider,
   ToggleGroup,
   ToggleGroupItem,
+  Combobox,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Select,
+  ToastProvider,
+  ToastTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
   ArrowRightIcon,
   CheckIcon,
   DownloadIcon,
@@ -366,6 +547,13 @@ const API_NAMES: Record<ComponentSlug, string> = {
   'number-input': 'NumberInput',
   'password-input': 'PasswordInput',
   'search-input': 'SearchInput',
+  popover: 'Popover',
+  tooltip: 'Tooltip',
+  'dropdown-menu': 'DropdownMenu',
+  dialog: 'Dialog',
+  select: 'Select',
+  combobox: 'Combobox',
+  toast: 'ToastProvider',
   card: 'Card',
 };
 
@@ -740,6 +928,176 @@ function buildBody(slug: ComponentSlug, v: Record<string, Value>): string {
       lines.push('  />', '</Field>');
       return lines.join('\n');
     }
+    case 'popover': {
+      const lines = [
+        '<Popover',
+        ...attr('placement', v.placement),
+        `  offset={${Number(v.offset)}}`,
+      ];
+      lines.push(...flags([['defaultOpen', v.defaultOpen]]));
+      lines.push(
+        `>`,
+        `  <PopoverTrigger asChild>`,
+        `    <Button variant="outline">${text(v.label) || 'Open popover'}</Button>`,
+        `  </PopoverTrigger>`,
+        `  <PopoverContent>`,
+        `    <p style={{ margin: 0 }}>${text(v.content)}</p>`,
+        `  </PopoverContent>`,
+        `</Popover>`,
+      );
+      return lines.join('\n');
+    }
+    case 'tooltip': {
+      const lines = [
+        '<Tooltip',
+        ...attr('placement', v.placement),
+        `  delayDuration={${Number(v.delayDuration)}}`,
+      ];
+      lines.push(...flags([['defaultOpen', v.defaultOpen]]));
+      lines.push(
+        `>`,
+        `  <TooltipTrigger asChild>`,
+        `    <Button variant="outline">${text(v.label) || 'Delete draft'}</Button>`,
+        `  </TooltipTrigger>`,
+        `  <TooltipContent>${text(v.content)}</TooltipContent>`,
+        `</Tooltip>`,
+      );
+      return lines.join('\n');
+    }
+    case 'dropdown-menu': {
+      const lines = ['<DropdownMenu', ...attr('placement', v.placement)];
+      lines.push(...flags([['defaultOpen', v.defaultOpen]]));
+      lines.push(
+        `>`,
+        `  <DropdownMenuTrigger asChild>`,
+        `    <Button variant="outline">${text(v.label) || 'Actions'}</Button>`,
+        `  </DropdownMenuTrigger>`,
+        `  <DropdownMenuContent>`,
+        `    <DropdownMenuLabel>Workspace</DropdownMenuLabel>`,
+        `    <DropdownMenuGroup>`,
+        `      <DropdownMenuItem shortcut="⌘E">Edit</DropdownMenuItem>`,
+        `      <DropdownMenuItem>Duplicate</DropdownMenuItem>`,
+        `      <DropdownMenuItem disabled>Archive</DropdownMenuItem>`,
+        `    </DropdownMenuGroup>`,
+        `    <DropdownMenuSeparator />`,
+        `    <DropdownMenuItem destructive>Delete</DropdownMenuItem>`,
+        `  </DropdownMenuContent>`,
+        `</DropdownMenu>`,
+      );
+      return lines.join('\n');
+    }
+    case 'dialog': {
+      const lines = ['<Dialog'];
+      lines.push(...flags([['defaultOpen', v.defaultOpen]]));
+      lines.push(
+        `>`,
+        `  <DialogTrigger asChild>`,
+        `    <Button>${text(v.trigger) || 'Rename workspace'}</Button>`,
+        `  </DialogTrigger>`,
+        `  <DialogContent${v.showCloseButton ? '' : ' showCloseButton={false}'}>`,
+        `    <DialogHeader>`,
+        `      <DialogTitle>${text(v.title)}</DialogTitle>`,
+      );
+      if (text(v.description)) {
+        lines.push(`      <DialogDescription>${text(v.description)}</DialogDescription>`);
+      }
+      lines.push(
+        `    </DialogHeader>`,
+        `    <Field label="Workspace name" description="Visible in the sidebar and emails.">`,
+        `      <Input defaultValue="Acme" />`,
+        `    </Field>`,
+        `    <DialogFooter>`,
+        `      <DialogClose asChild>`,
+        `        <Button variant="outline">Cancel</Button>`,
+        `      </DialogClose>`,
+        `      <DialogClose asChild>`,
+        `        <Button>Save</Button>`,
+        `      </DialogClose>`,
+        `    </DialogFooter>`,
+        `  </DialogContent>`,
+        `</Dialog>`,
+      );
+      return lines.join('\n');
+    }
+    case 'select': {
+      const lines = [
+        '<Select',
+        `  aria-label=${str(v.label)}`,
+        `  placeholder=${str(v.placeholder)}`,
+        ...attr('size', v.size),
+        ...attr('placement', v.placement),
+      ];
+      if (v.defaultValue !== 'none') lines.push(`  defaultValue=${str(v.defaultValue)}`);
+      lines.push(
+        `  options={[`,
+        `    { value: "free", label: "Free", description: "One domain" },`,
+        `    { value: "pro", label: "Pro", description: "Ten domains" },`,
+        `    { value: "team", label: "Team", description: "Unlimited domains" },`,
+        `    { value: "legacy", label: "Legacy", disabled: true },`,
+        `  ]}`,
+      );
+      lines.push(
+        ...flags([
+          ['invalid', v.invalid],
+          ['disabled', v.disabled],
+          ['defaultOpen', v.defaultOpen],
+        ]),
+      );
+      lines.push(`/>`);
+      return lines.join('\n');
+    }
+    case 'combobox': {
+      const lines = [
+        '<Combobox',
+        `  aria-label=${str(v.label)}`,
+        `  placeholder=${str(v.placeholder)}`,
+        `  searchPlaceholder=${str(v.searchPlaceholder)}`,
+        ...attr('size', v.size),
+      ];
+      if (v.defaultValue !== 'none') lines.push(`  defaultValue=${str(v.defaultValue)}`);
+      lines.push(
+        `  options={[`,
+        `    { value: "react", label: "React", description: "The library for web and native UIs." },`,
+        `    { value: "vue", label: "Vue" },`,
+        `    { value: "svelte", label: "Svelte" },`,
+        `    { value: "solid", label: "Solid", disabled: true },`,
+        `  ]}`,
+      );
+      lines.push(
+        ...flags([
+          ['defaultOpen', v.defaultOpen],
+          ['loading', v.loading],
+          ['clearable', v.clearable],
+          ['invalid', v.invalid],
+          ['disabled', v.disabled],
+        ]),
+      );
+      lines.push(`/>`);
+      return lines.join('\n');
+    }
+    case 'toast': {
+      const lines = [
+        '<ToastProvider',
+        ...attr('position', v.position),
+        `>`,
+        `  <ToastTrigger`,
+        `    toast={{`,
+        `      title: ${str(v.title)},`,
+      ];
+      if (text(v.description)) lines.push(`      description: ${str(v.description)},`);
+      lines.push(`      tone: ${str(v.tone)},`, `      duration: ${Number(v.duration)},`);
+      if (text(v.actionLabel)) {
+        lines.push(`      action: { label: ${str(v.actionLabel)}, onClick: () => {} },`);
+      }
+      lines.push(
+        `    }}`,
+        `  >`,
+        `    ${text(v.trigger) || 'Show toast'}`,
+        `  </ToastTrigger>`,
+        `</ToastProvider>`,
+      );
+      return lines.join('\n');
+    }
     default:
       return '';
   }
@@ -765,6 +1123,13 @@ const IMPORT_HEADERS: Record<ComponentSlug, string> = {
   'number-input': `import { NumberInput } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   'password-input': `import { Field, PasswordInput } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   'search-input': `import { Field, SearchInput } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  popover: `import { Button, Popover, PopoverContent, PopoverTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  tooltip: `import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'dropdown-menu': `import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  dialog: `import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, Input } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  select: `import { Select } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  combobox: `import { Combobox } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  toast: `import { ToastProvider, ToastTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
 };
 
 export interface ComponentPlaygroundProps {

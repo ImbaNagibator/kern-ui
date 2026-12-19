@@ -24,6 +24,13 @@ import {
   CheckboxSelectAllDemo,
   CheckboxSizesDemo,
   CheckboxStatesDemo,
+  ComboboxAsyncDemo,
+  ComboboxBasicDemo,
+  ComboboxStatesDemo,
+  DialogBasicDemo,
+  DialogConfirmDemo,
+  DropdownMenuBasicDemo,
+  DropdownMenuSelectionDemo,
   FieldBasicDemo,
   FieldCustomControlDemo,
   FieldGroupCustomDemo,
@@ -42,12 +49,16 @@ import {
   PasswordInputBasicDemo,
   PasswordInputControlledDemo,
   PasswordInputStatesDemo,
+  PopoverBasicDemo,
+  PopoverControlledDemo,
   RadioGroupBasicDemo,
   RadioGroupHorizontalDemo,
   RadioGroupStatesDemo,
   SearchInputBasicDemo,
   SearchInputLoadingDemo,
   SearchInputStatesDemo,
+  SelectBasicDemo,
+  SelectStatesDemo,
   SpinnerSizesDemo,
   SwitchBasicDemo,
   SwitchLoadingDemo,
@@ -56,10 +67,14 @@ import {
   TextareaAutoResizeDemo,
   TextareaFieldDemo,
   ThemePlaygroundDemo,
+  ToastActionDemo,
+  ToastBasicDemo,
   ToggleGroupBasicDemo,
   ToggleGroupMultipleDemo,
   ToggleGroupSegmentedDemo,
   ToggleGroupStatesDemo,
+  TooltipBasicDemo,
+  TooltipDelayDemo,
 } from '../components/demos';
 import type { ComponentContentMap } from './types';
 
@@ -1757,6 +1772,725 @@ const [enabled, setEnabled] = useState(false);
           <code>--kern-shadow-sm</code>. Transitions stop under{' '}
           <code>prefers-reduced-motion: reduce</code> and focus becomes a system outline in
           forced-colours mode.
+        </li>
+      </ul>
+    ),
+  },
+
+  toast: {
+    intro:
+      'ToastProvider renders an imperative toast queue: call useToast().toast from any child to show a message in a viewport mounted in a portal, or use ToastTrigger for a declarative button. Toasts stack with a configurable limit, auto-dismiss after a duration (paused on hover and focus), support tones, an action and a close button, and announce themselves through ARIA live roles.',
+    apiComponent: 'ToastProvider',
+    propsNote:
+      'ToastProvider wraps your app and accepts position, maxToasts and closeLabel. Its props table describes ToastProvider itself; see the demos for ToastOptions (title, description, tone, duration, action) passed to toast() or ToastTrigger.',
+    demos: [
+      {
+        title: 'Imperative toasts with useToast',
+        description:
+          'Call toast() from event handlers to show success, info or danger messages. Each toast announces itself as a status (danger toasts use role="alert"), auto-dismisses and can be closed.',
+        code: `function Actions() {
+  const { toast } = useToast();
+  return (
+    <Button
+      onClick={() =>
+        toast({
+          title: 'Deployment finished',
+          description: 'kern-ui is live on staging.',
+          tone: 'success',
+        })
+      }
+    >
+      Deploy
+    </Button>
+  );
+}
+
+<ToastProvider>
+  <Actions />
+</ToastProvider>`,
+        preview: <ToastBasicDemo />,
+      },
+      {
+        title: 'Declarative triggers, actions and persistence',
+        description:
+          'ToastTrigger shows a toast on click and supports asChild. Pass duration: 0 to keep a toast until it is dismissed, or add an action button.',
+        code: `<ToastProvider position="top-right">
+  <ToastTrigger
+    toast={{
+      title: 'Domain removed',
+      description: 'acme.dev was detached from monitoring.',
+      tone: 'warning',
+      action: { label: 'Undo', onClick: undoRemoval },
+    }}
+  >
+    Remove domain
+  </ToastTrigger>
+
+  <ToastTrigger
+    asChild
+    toast={{
+      title: 'Release 0.254.0 drafted',
+      description: 'Review the changelog before publishing.',
+      duration: 0,
+    }}
+  >
+    <Button variant="outline">Show persistent toast</Button>
+  </ToastTrigger>
+</ToastProvider>`,
+        preview: <ToastActionDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          Every toast is a live region: neutral, success, warning and info toasts use{' '}
+          <code>role=&quot;status&quot;</code>; <code>danger</code> toasts use{' '}
+          <code>role=&quot;alert&quot;</code> so failures interrupt politely.
+        </li>
+        <li>
+          The close button is named by <code>closeLabel</code> (default “Close notification”) and
+          action buttons are real buttons, so both are reachable by keyboard.
+        </li>
+        <li>
+          Timers pause while the pointer is over a toast or focus is inside it, giving people time
+          to read or act. Passing <code>duration: 0</code> keeps a toast visible until dismissed.
+        </li>
+        <li>
+          Toasts render in a portal at a fixed corner (<code>position</code>) and never move focus
+          when they appear.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          Each toast carries <code>data-tone</code> and <code>data-paused</code>; the viewport
+          carries <code>data-position</code>.
+        </li>
+        <li>
+          Tones colour the leading accent border through <code>--kern-success</code>,{' '}
+          <code>--kern-warning</code>, <code>--kern-danger</code>, <code>--kern-info</code> and{' '}
+          <code>--kern-text-muted</code>. The surface uses <code>--kern-surface-raised</code> and{' '}
+          <code>--kern-shadow-lg</code>.
+        </li>
+        <li>
+          The slide-in animation is removed under <code>prefers-reduced-motion: reduce</code>;
+          forced-colours mode uses system borders and highlights.
+        </li>
+      </ul>
+    ),
+  },
+
+  select: {
+    intro:
+      'Select is a custom single-select listbox on a button trigger. It renders its menu in a portal, flips and shifts to stay in view, supports arrow keys, Home/End, Enter, Escape and Tab, exposes aria-activedescendant, integrates with Field for label/description/error wiring and submits its value through a hidden input when name is set.',
+    apiComponent: 'Select',
+    propsNote:
+      'Select takes options as data: each option has value, label, optional description and disabled. value is string | null; use value / defaultValue / onValueChange for controlled or uncontrolled state. The trigger accepts native button attributes such as aria-label, id and disabled, and className lands on the trigger button.',
+    demos: [
+      {
+        title: 'Controlled select inside a Field',
+        description:
+          'The trigger shows the selected option label or the placeholder. Choosing an option calls onValueChange, closes the listbox and returns focus to the trigger.',
+        code: `const [plan, setPlan] = useState('pro');
+
+<Field label="Plan" description="Change or cancel any time.">
+  <Select
+    options={[
+      { value: 'free', label: 'Free', description: 'One domain, weekly checks' },
+      { value: 'pro', label: 'Pro', description: 'Ten domains, client reports' },
+      { value: 'team', label: 'Team', description: 'Unlimited domains and SSO' },
+      { value: 'legacy', label: 'Legacy', description: 'No longer available', disabled: true },
+    ]}
+    value={plan}
+    onValueChange={setPlan}
+    name="plan"
+  />
+</Field>`,
+        preview: <SelectBasicDemo />,
+      },
+      {
+        title: 'Sizes, disabled and validation states',
+        description:
+          'A Field error marks the trigger invalid and shows the message; a disabled Field disables the trigger. The listbox matches the trigger width and scrolls when options overflow.',
+        code: `<Field
+  label="Workspace region"
+  description="Data stays in the region you choose."
+  error="Pick a region to create the workspace."
+  required
+>
+  <Select
+    options={[
+      { value: 'us', label: 'United States', description: 'Virginia and Oregon' },
+      { value: 'eu', label: 'European Union', description: 'Frankfurt' },
+      { value: 'ap', label: 'Asia Pacific', description: 'Coming soon', disabled: true },
+    ]}
+    placeholder="Select a region…"
+  />
+</Field>
+
+<Field label="Legacy plan" description="Accounts created before 2024." disabled>
+  <Select
+    options={[{ value: 'starter', label: 'Starter' }, { value: 'growth', label: 'Growth' }]}
+    defaultValue="starter"
+  />
+</Field>
+
+<Select size="sm" options={[{ value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }]} />`,
+        preview: <SelectStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The trigger is a <code>&lt;button&gt;</code> with <code>role=&quot;combobox&quot;</code>,{' '}
+          <code>aria-haspopup=&quot;listbox&quot;</code>, <code>aria-expanded</code> and{' '}
+          <code>aria-controls</code>; the open menu is a <code>role=&quot;listbox&quot;</code> of{' '}
+          <code>role=&quot;option&quot;</code> elements with <code>aria-selected</code> and{' '}
+          <code>aria-disabled</code>.
+        </li>
+        <li>
+          Keyboard: ArrowDown/ArrowUp open the listbox and move the active option, Home/End jump to
+          the first/last enabled option, Enter or Space select, Escape closes and Tab closes and
+          moves on. Disabled options are skipped and the active option is exposed through{' '}
+          <code>aria-activedescendant</code>.
+        </li>
+        <li>
+          Inside a Field the trigger receives the label association, description, error and required
+          state; <code>invalid</code> sets <code>aria-invalid</code>. With <code>name</code>, a
+          hidden input submits the raw value.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The trigger carries <code>data-size</code> and <code>data-invalid</code>, plus{' '}
+          <code>aria-expanded</code> for the chevron rotation. The selected label is truncated with
+          an ellipsis when it does not fit.
+        </li>
+        <li>
+          Trigger and listbox share <code>--kern-surface</code>, <code>--kern-border-strong</code>,{' '}
+          <code>--kern-border</code> and <code>--kern-shadow-lg</code> tokens; the active option
+          uses <code>--kern-surface-sunken</code> and the selected option uses{' '}
+          <code>--kern-accent</code>.
+        </li>
+        <li>
+          Motion is removed under <code>prefers-reduced-motion: reduce</code>; forced-colours mode
+          outlines the active option.
+        </li>
+      </ul>
+    ),
+  },
+
+  combobox: {
+    intro:
+      'Combobox is a searchable single-select. The trigger opens a portal popup with a focused search field and a filtered listbox. Filter on the client with the default filter behaviour, or pass filter={false} and drive results yourself with onSearchChange and loading — the same component covers searchable selects and autocompletes.',
+    apiComponent: 'Combobox',
+    propsNote:
+      'Combobox takes options as data with string labels (used for client-side filtering). Use value / defaultValue / onValueChange for the selection and searchValue / defaultSearchValue / onSearchChange for the search text. loading shows a spinner and sets aria-busy on the search input; clearable adds a clear button to the trigger; name renders a hidden input for forms.',
+    demos: [
+      {
+        title: 'Searchable select inside a Field',
+        description:
+          'Open the popup and type to filter options by label; arrow keys move the active option and Enter selects it. The clear button empties the selection without opening the popup.',
+        code: `const [framework, setFramework] = useState('react');
+
+<Field label="Framework" description="Type to filter; press Enter to select.">
+  <Combobox
+    options={[
+      { value: 'react', label: 'React', description: 'The library for web and native UIs.' },
+      { value: 'vue', label: 'Vue', description: 'Progressive JavaScript framework.' },
+      { value: 'svelte', label: 'Svelte', description: 'Compiler-first UI framework.' },
+      { value: 'solid', label: 'Solid', description: 'Fine-grained reactivity.', disabled: true },
+    ]}
+    value={framework}
+    onValueChange={setFramework}
+    clearable
+    placeholder="Select a framework…"
+    searchPlaceholder="Search frameworks…"
+    name="framework"
+  />
+</Field>`,
+        preview: <ComboboxBasicDemo />,
+      },
+      {
+        title: 'Async search with loading',
+        description:
+          'With filter={false} the component keeps your options as-is while onSearchChange reports the typed text. Toggle loading to show a spinner and aria-busy on the search input.',
+        code: `const [loading, setLoading] = useState(false);
+const [options, setOptions] = useState(allCities);
+
+<Field label="Office city" description="Simulates a server search with a 450 ms delay.">
+  <Combobox
+    options={options}
+    value={city}
+    onValueChange={setCity}
+    onSearchChange={(query) => {
+      setLoading(true);
+      fetchCities(query).then((results) => {
+        setOptions(results);
+        setLoading(false);
+      });
+    }}
+    filter={false}
+    loading={loading}
+    clearable
+    placeholder="Select a city…"
+    searchPlaceholder="Type a city name…"
+    emptyText="No offices match that search."
+  />
+</Field>`,
+        preview: <ComboboxAsyncDemo />,
+      },
+      {
+        title: 'Validation, sizes and disabled state',
+        description:
+          'Field errors mark the trigger invalid, description and required state flow through context, and size="sm" makes a compact trigger.',
+        code: `<Field
+  label="City"
+  description="Where should we ship the order?"
+  error="Pick a city to continue."
+  required
+>
+  <Combobox
+    options={cities}
+    invalid
+    size="sm"
+    placeholder="Choose city…"
+    searchLabel="Find a city"
+    searchPlaceholder="Type a city…"
+  />
+</Field>
+
+<Field label="Disabled" description="Shipping is paused." disabled>
+  <Combobox options={cities} defaultValue="berlin" placeholder="Choose city…" />
+</Field>`,
+        preview: <ComboboxStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The trigger is a button with <code>aria-haspopup=&quot;listbox&quot;</code>,{' '}
+          <code>aria-expanded</code> and <code>aria-controls</code>. The search field inside the
+          popup has <code>role=&quot;combobox&quot;</code> with{' '}
+          <code>aria-autocomplete=&quot;list&quot;</code>, <code>aria-controls</code> pointing at
+          the listbox and <code>aria-activedescendant</code> tracking the active option while focus
+          stays in the input.
+        </li>
+        <li>
+          Keyboard: ArrowDown/ArrowUp open the popup and move the active option with wrapping (Home
+          and End jump to the first/last enabled option), Enter selects, Escape closes and returns
+          focus to the trigger, Tab closes and moves on. Disabled options are skipped.
+        </li>
+        <li>
+          While loading, the search input reports <code>aria-busy=&quot;true&quot;</code> and the
+          spinner is decorative. The clear button is a real button named by <code>clearLabel</code>{' '}
+          and returns focus to the trigger.
+        </li>
+        <li>
+          Inside a Field the trigger inherits label, description, error, required and disabled
+          state; <code>name</code> renders a hidden input with the selected value.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The trigger reuses the Select trigger styles (<code>kern-select</code>) with{' '}
+          <code>data-size</code> and <code>data-invalid</code>; the wrapper{' '}
+          <code>.kern-combobox</code> positions the clear button and adds room for it through{' '}
+          <code>data-clearable</code>.
+        </li>
+        <li>
+          The popup (<code>.kern-combobox__content</code>) is a raised surface with the search row
+          on top and a scrollable listbox below. Options reuse the Select option styles with an
+          accent check mark for the selected value.
+        </li>
+        <li>
+          The loading spinner uses <code>--kern-accent</code>; transitions and animation are removed
+          under <code>prefers-reduced-motion: reduce</code>.
+        </li>
+      </ul>
+    ),
+  },
+
+  popover: {
+    intro:
+      'Popover shows rich interactive content in a floating panel anchored to a trigger. It renders in a portal, supports twelve placements with automatic flip and cross-axis shifting, closes on outside pointer presses and Escape, and returns focus to the trigger when dismissed with Escape.',
+    apiComponent: 'Popover',
+    propsNote:
+      'Popover controls open state (open, defaultOpen, onOpenChange), preferred placement, offset and viewport padding. PopoverTrigger renders a button by default or merges trigger props and ref into a child element with asChild. PopoverContent accepts closeOnEscape, closeOnOutsideClick, standard div attributes and forwards its ref.',
+    demos: [
+      {
+        title: 'Anchored panel with form content',
+        description:
+          'Click the trigger to open the panel: focus moves to the first focusable control inside, clicking outside or pressing Escape closes it, and Escape returns focus to the trigger.',
+        code: `<Popover placement="bottom-start">
+  <PopoverTrigger asChild>
+    <Button variant="outline">Share workspace</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <div className="demo-stack demo-stack--tight">
+      <p className="demo__title">Share workspace</p>
+      <p className="demo__desc">Anyone with the link can view the dashboard.</p>
+      <Input aria-label="Share link" defaultValue="kern.dev/w/acme" readOnly />
+      <Button size="sm">Copy link</Button>
+    </div>
+  </PopoverContent>
+</Popover>`,
+        preview: <PopoverBasicDemo />,
+      },
+      {
+        title: 'Controlled open state',
+        description:
+          'Use open and onOpenChange to drive the popover from your own state — handy for tour steps or for closing the panel after an action.',
+        code: `const [open, setOpen] = useState(false);
+
+<Popover open={open} onOpenChange={setOpen} placement="bottom-start">
+  <PopoverTrigger asChild>
+    <Button variant="outline">Filters</Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <Checkbox label="Only verified domains" defaultChecked />
+    <Checkbox label="Include archived" />
+  </PopoverContent>
+</Popover>`,
+        preview: <PopoverControlledDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The trigger exposes <code>aria-haspopup=&quot;dialog&quot;</code>,{' '}
+          <code>aria-expanded</code> and <code>aria-controls</code>. The content has{' '}
+          <code>role=&quot;dialog&quot;</code> and receives focus on open (first focusable element,
+          or the panel itself).
+        </li>
+        <li>
+          Escape closes the popover and returns focus to the trigger. A pointer press outside the
+          trigger and content closes it without stealing focus; clicks inside are ignored.
+        </li>
+        <li>
+          <code>closeOnEscape</code> and <code>closeOnOutsideClick</code> let you opt out of either
+          dismissal for confirmations or multi-step panels.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The content panel carries <code>kern-popover</code> plus your className; it is positioned
+          with fixed coordinates and <code>max-width</code>/<code>max-height</code> clamped to the
+          viewport.
+        </li>
+        <li>
+          Surfaces use <code>--kern-surface-raised</code>, <code>--kern-border</code>,{' '}
+          <code>--kern-radius-lg</code> and <code>--kern-shadow-lg</code>; the layer sits above the
+          page using <code>--kern-z-popover</code>.
+        </li>
+        <li>
+          The entrance animation is disabled under <code>prefers-reduced-motion: reduce</code>, and
+          forced-colours mode draws a CanvasText border.
+        </li>
+      </ul>
+    ),
+  },
+
+  tooltip: {
+    intro:
+      'Tooltip shows a short, non-interactive hint on hover or keyboard focus. Hover waits for delayDuration before showing and closeDelay before hiding; focus opens it immediately. The hint is linked to the trigger with aria-describedby and closes on Escape, blur or pointer leave.',
+    apiComponent: 'Tooltip',
+    propsNote:
+      'Tooltip controls open state (open, defaultOpen, onOpenChange), delayDuration, closeDelay, placement and offset. TooltipTrigger renders a button by default or uses asChild to merge props and ref into another element; TooltipContent accepts closeOnEscape and standard div attributes. The content is hoverable so the pointer can move onto it without hiding the tooltip.',
+    demos: [
+      {
+        title: 'Hover and focus hints',
+        description:
+          'Triggers can be buttons, icon buttons or links via asChild. Each tooltip declares its own placement and content; moving the pointer onto the tooltip keeps it visible.',
+        code: `<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="outline">Save changes</Button>
+  </TooltipTrigger>
+  <TooltipContent>Save and publish this version (⌘S)</TooltipContent>
+</Tooltip>
+
+<Tooltip placement="right">
+  <TooltipTrigger asChild>
+    <IconButton label="Add item" variant="soft">
+      <PlusIcon />
+    </IconButton>
+  </TooltipTrigger>
+  <TooltipContent>Add a new item</TooltipContent>
+</Tooltip>
+
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="ghost">Delete draft</Button>
+  </TooltipTrigger>
+  <TooltipContent>This action cannot be undone.</TooltipContent>
+</Tooltip>`,
+        preview: <TooltipBasicDemo />,
+      },
+      {
+        title: 'Open and close delays',
+        description:
+          'delayDuration controls the hover delay (focus is immediate), and closeDelay gives people time to move the pointer onto the tooltip before it hides.',
+        code: `<Tooltip delayDuration={600} closeDelay={150}>
+  <TooltipTrigger asChild>
+    <Button variant="outline">Hover for 600 ms</Button>
+  </TooltipTrigger>
+  <TooltipContent>
+    Shown after a 600 ms hover delay; focus opens it immediately.
+  </TooltipContent>
+</Tooltip>`,
+        preview: <TooltipDelayDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          While open, the trigger references the tooltip through <code>aria-describedby</code> and
+          the content has <code>role=&quot;tooltip&quot;</code>. The trigger keeps its own
+          accessible name — the tooltip adds a description.
+        </li>
+        <li>
+          Keyboard focus opens the tooltip immediately and blur hides it, so keyboard users see the
+          hint without waiting. Focus the trigger in the demos with Tab and close with Escape.
+        </li>
+        <li>
+          Touch pointers do not open the tooltip on hover, since there is no hover state on touch
+          devices; provide visible text for information that is essential on mobile.
+        </li>
+        <li>
+          Tooltips are for short, non-interactive hints. Put interactive content in Popover or
+          Dialog instead.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The tooltip panel carries <code>kern-tooltip</code> and sits in a portal at{' '}
+          <code>--kern-z-popover</code> with a maximum width of 18rem.
+        </li>
+        <li>
+          It inverts the theme: background <code>--kern-text</code> and text <code>--kern-bg</code>,
+          so it reads clearly on both light and dark surfaces, with <code>--kern-shadow-md</code>.
+        </li>
+        <li>
+          The scale-in animation is disabled under <code>prefers-reduced-motion: reduce</code>;
+          forced-colours mode adds a CanvasText border.
+        </li>
+      </ul>
+    ),
+  },
+
+  'dropdown-menu': {
+    intro:
+      'DropdownMenu is an accessible action menu anchored to a trigger. Compose it from DropdownMenuTrigger, DropdownMenuContent and items, labels, groups, separators, checkbox items and radio groups. Navigation uses arrow keys, Home/End and typeahead; Escape closes the menu and returns focus to the trigger, and onSelect can call preventDefault to keep the menu open.',
+    apiComponent: 'DropdownMenu',
+    propsNote:
+      'DropdownMenu controls open state (open, defaultOpen, onOpenChange), placement, offset and viewport padding. DropdownMenuContent accepts closeOnEscape and closeOnOutsideClick. Items support icon, shortcut, destructive, disabled and onSelect (with an event you can preventDefault); checkbox items take checked / defaultChecked / onCheckedChange; radio items live inside DropdownMenuRadioGroup with value / defaultValue / onValueChange.',
+    demos: [
+      {
+        title: 'Action menu with groups, icons and shortcuts',
+        description:
+          'Open with click, Enter, Space or ArrowDown (ArrowUp focuses the last item). Arrow keys and typeahead move between enabled items, disabled items are skipped, and choosing an item closes the menu and returns focus to the trigger.',
+        code: `<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Actions</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuLabel>Workspace</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuItem icon={<PlusIcon />} shortcut="⌘E">New domain</DropdownMenuItem>
+      <DropdownMenuItem icon={<DownloadIcon />} shortcut="⌘D">Export report</DropdownMenuItem>
+      <DropdownMenuItem disabled>Archive</DropdownMenuItem>
+    </DropdownMenuGroup>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem destructive icon={<TrashIcon />}>Delete workspace</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+        preview: <DropdownMenuBasicDemo />,
+      },
+      {
+        title: 'Checkbox and radio items',
+        description:
+          'Control checkbox and radio state from your component so selections persist across openings; the menu closes after each change and the summary updates.',
+        code: `const [grid, setGrid] = useState(true);
+const [theme, setTheme] = useState('system');
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">View options</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+    <DropdownMenuCheckboxItem checked={grid} onCheckedChange={setGrid}>
+      Grid layout
+    </DropdownMenuCheckboxItem>
+    <DropdownMenuCheckboxItem checked={compact} onCheckedChange={setCompact} shortcut="⌘K">
+      Compact rows
+    </DropdownMenuCheckboxItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+      <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+    </DropdownMenuRadioGroup>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+        preview: <DropdownMenuSelectionDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The trigger has <code>aria-haspopup=&quot;menu&quot;</code> and <code>aria-expanded</code>
+          ; the content is a <code>role=&quot;menu&quot;</code> labelled by the trigger. Items use{' '}
+          <code>role=&quot;menuitem&quot;</code>, checkbox items{' '}
+          <code>role=&quot;menuitemcheckbox&quot;</code> with <code>aria-checked</code>, and radio
+          items <code>role=&quot;menuitemradio&quot;</code> with <code>aria-checked</code>.
+        </li>
+        <li>
+          Keyboard: ArrowDown/ArrowUp open the menu focusing the first/last enabled item, move with
+          wrapping inside the menu, Home/End jump to the edges, typing letters performs typeahead,
+          Enter/Space activate the focused item and Escape closes and restores focus to the trigger.
+          Tab closes the menu and moves on.
+        </li>
+        <li>
+          Clicking an item runs <code>onSelect</code>; call <code>preventDefault()</code> on the
+          select event to keep the menu open. Disabled items are skipped by clicks, focus and
+          keyboard navigation.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The panel carries <code>kern-dropdown-menu</code> in a portal; groups, labels, separators,
+          icons, indicators and shortcuts each have their own element class for targeted styling.
+        </li>
+        <li>
+          Items use <code>--kern-surface-sunken</code> for hover and focus highlights,{' '}
+          <code>--kern-accent</code> for checkbox/radio indicators, <code>--kern-danger</code> for
+          destructive items and <code>--kern-text-muted</code> for labels and shortcuts.
+        </li>
+        <li>
+          The panel has a short scale-in animation, removed under{' '}
+          <code>prefers-reduced-motion: reduce</code>; forced-colours mode outlines the focused
+          item.
+        </li>
+      </ul>
+    ),
+  },
+
+  dialog: {
+    intro:
+      'Dialog is a modal window rendered in a portal above the page. It traps focus inside the content, locks page scrolling, closes on Escape or an overlay click, wires its title and description through ARIA, and restores focus to the previously focused element — usually the trigger — when it closes.',
+    apiComponent: 'Dialog',
+    propsNote:
+      'Dialog controls open state (open, defaultOpen, onOpenChange). DialogTrigger renders a button or merges into a child with asChild. DialogContent accepts showCloseButton, closeLabel, closeOnEscape, closeOnOutsideClick and aria-label, and forwards its ref. DialogTitle and DialogDescription automatically provide the dialog’s accessible name and description.',
+    demos: [
+      {
+        title: 'Form dialog with header, body and footer',
+        description:
+          'Opening the dialog focuses the first control, Tab and Shift+Tab cycle inside it, and Escape, the close button, Cancel or Save closes it and returns focus to the trigger.',
+        code: `<Dialog>
+  <DialogTrigger asChild>
+    <Button>Rename workspace</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename workspace</DialogTitle>
+      <DialogDescription>Everyone in the workspace will see the new name.</DialogDescription>
+    </DialogHeader>
+    <Field label="Workspace name" description="Visible in the sidebar and emails.">
+      <Input defaultValue="Acme" />
+    </Field>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </DialogClose>
+      <DialogClose asChild>
+        <Button>Save</Button>
+      </DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+        preview: <DialogBasicDemo />,
+      },
+      {
+        title: 'Confirmation without a corner close button',
+        description:
+          'Pass showCloseButton={false} for destructive confirmations where the footer actions make the choice explicit. DialogClose with asChild turns any button into a close action.',
+        code: `<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="destructive">Delete workspace</Button>
+  </DialogTrigger>
+  <DialogContent showCloseButton={false}>
+    <DialogHeader>
+      <DialogTitle>Delete workspace?</DialogTitle>
+      <DialogDescription>
+        This removes acme.dev, its checks and history. This action cannot be undone.
+      </DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose asChild>
+        <Button variant="outline">Keep workspace</Button>
+      </DialogClose>
+      <DialogClose asChild>
+        <Button variant="destructive">Delete forever</Button>
+      </DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+        preview: <DialogConfirmDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The content is a <code>role=&quot;dialog&quot;</code> with{' '}
+          <code>aria-modal=&quot;true&quot;</code>. <code>DialogTitle</code> and{' '}
+          <code>DialogDescription</code> provide <code>aria-labelledby</code> and{' '}
+          <code>aria-describedby</code> automatically; pass <code>aria-label</code> on{' '}
+          <code>DialogContent</code> to name a dialog without a title.
+        </li>
+        <li>
+          Focus is trapped inside the content: Tab and Shift+Tab cycle through focusable elements
+          and initial focus moves to the first control. When the dialog closes, focus returns to the
+          element that was focused before it opened.
+        </li>
+        <li>
+          Escape, a pointer press outside the content (including the overlay) and the built-in close
+          button dismiss the dialog; use <code>closeOnEscape</code> and{' '}
+          <code>closeOnOutsideClick</code> to disable either for confirmations.
+        </li>
+        <li>
+          Page scrolling is locked while open and restored afterwards; the close button is named by{' '}
+          <code>closeLabel</code> (default “Close”).
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The overlay and panel are siblings in a portal above the page: the overlay uses{' '}
+          <code>--kern-overlay</code> at <code>--kern-z-dialog</code>, the panel sits one layer
+          above it, centred, with a maximum width of 32rem and a viewport-clamped height.
+        </li>
+        <li>
+          Panel surfaces use <code>--kern-surface-raised</code>, <code>--kern-border</code>,{' '}
+          <code>--kern-radius-xl</code> and <code>--kern-shadow-lg</code>. Titles, descriptions,
+          headers, footers and the close button have dedicated classes.
+        </li>
+        <li>
+          The overlay fade and panel entrance are removed under{' '}
+          <code>prefers-reduced-motion: reduce</code>; forced-colours mode draws system borders and
+          focus outlines.
         </li>
       </ul>
     ),

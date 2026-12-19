@@ -33,6 +33,13 @@ const PUBLIC_COMPONENTS = [
   'NumberInput',
   'PasswordInput',
   'SearchInput',
+  'Popover',
+  'Tooltip',
+  'DropdownMenu',
+  'Dialog',
+  'Select',
+  'Combobox',
+  'ToastProvider',
 ];
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');

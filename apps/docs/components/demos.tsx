@@ -27,6 +27,35 @@ import {
   Textarea,
   ToggleGroup,
   ToggleGroupItem,
+  Combobox,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Select,
+  ToastProvider,
+  ToastTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  useToast,
   useFieldControl,
   useFieldGroupControl,
   useTheme,
@@ -1186,5 +1215,481 @@ export function SearchInputStatesDemo() {
         </Field>
       </div>
     </div>
+  );
+}
+
+/* Overlays and selection */
+
+export function PopoverBasicDemo() {
+  return (
+    <Popover placement="bottom-start">
+      <PopoverTrigger asChild>
+        <Button variant="outline">Share workspace</Button>
+      </PopoverTrigger>
+      <PopoverContent className="demo-popover">
+        <div className="demo-stack demo-stack--tight">
+          <div>
+            <p className="demo__title">Share workspace</p>
+            <p className="demo__desc">Anyone with the link can view the dashboard.</p>
+          </div>
+          <Input aria-label="Share link" defaultValue="kern.dev/w/acme" readOnly />
+          <div className="demo-row">
+            <Button size="sm" rightIcon={<CheckIcon />}>
+              Copy link
+            </Button>
+            <Button size="sm" variant="ghost">
+              Manage access
+            </Button>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+export function PopoverControlledDemo() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="demo-stack">
+      <Popover open={open} onOpenChange={setOpen} placement="bottom-start">
+        <PopoverTrigger asChild>
+          <Button variant="outline">Filters</Button>
+        </PopoverTrigger>
+        <PopoverContent className="demo-popover">
+          <div className="demo-stack demo-stack--tight">
+            <p className="demo__title">Filter domains</p>
+            <Checkbox
+              label="Only verified domains"
+              description="Hide domains that still need DNS checks."
+              defaultChecked
+            />
+            <Checkbox
+              label="Include archived"
+              description="Show domains removed from monitoring."
+            />
+          </div>
+        </PopoverContent>
+      </Popover>
+      <p className="demo__desc">
+        open: <code>{String(open)}</code> — use the Filters button or press Escape.
+      </p>
+    </div>
+  );
+}
+
+export function TooltipBasicDemo() {
+  return (
+    <div className="demo-row">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="outline">Save changes</Button>
+        </TooltipTrigger>
+        <TooltipContent>Save and publish this version (⌘S)</TooltipContent>
+      </Tooltip>
+      <Tooltip placement="right">
+        <TooltipTrigger asChild>
+          <IconButton label="Add item" variant="soft">
+            <PlusIcon />
+          </IconButton>
+        </TooltipTrigger>
+        <TooltipContent>Add a new item</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost">Delete draft</Button>
+        </TooltipTrigger>
+        <TooltipContent>This action cannot be undone.</TooltipContent>
+      </Tooltip>
+    </div>
+  );
+}
+
+export function TooltipDelayDemo() {
+  return (
+    <div className="demo-stack demo-narrow">
+      <Tooltip delayDuration={600} closeDelay={150}>
+        <TooltipTrigger asChild>
+          <Button variant="outline">Hover for 600 ms</Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          Shown after a 600 ms hover delay; focus opens it immediately.
+        </TooltipContent>
+      </Tooltip>
+      <p className="demo__desc">
+        Hover waits for <code>delayDuration</code>; Tab focus opens the tooltip at once and Escape
+        closes it.
+      </p>
+    </div>
+  );
+}
+
+export function DropdownMenuBasicDemo() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Actions</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>Workspace</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuItem icon={<PlusIcon />} shortcut="⌘E">
+            New domain
+          </DropdownMenuItem>
+          <DropdownMenuItem icon={<DownloadIcon />} shortcut="⌘D">
+            Export report
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled>Archive</DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem destructive icon={<TrashIcon />}>
+          Delete workspace
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export function DropdownMenuSelectionDemo() {
+  const [grid, setGrid] = useState(true);
+  const [theme, setTheme] = useState('system');
+  const [compact, setCompact] = useState(false);
+
+  return (
+    <div className="demo-stack">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">View options</Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem checked={grid} onCheckedChange={setGrid}>
+            Grid layout
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={compact} onCheckedChange={setCompact}>
+            Compact rows
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+            <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="system">System</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <p className="demo__desc">
+        grid: <code>{String(grid)}</code> · compact: <code>{String(compact)}</code> · theme:{' '}
+        <code>{theme}</code>
+      </p>
+    </div>
+  );
+}
+
+export function DialogBasicDemo() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Rename workspace</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Rename workspace</DialogTitle>
+          <DialogDescription>Everyone in the workspace will see the new name.</DialogDescription>
+        </DialogHeader>
+        <Field label="Workspace name" description="Visible in the sidebar and emails.">
+          <Input defaultValue="Acme" />
+        </Field>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button>Save</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function DialogConfirmDemo() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="destructive">Delete workspace</Button>
+      </DialogTrigger>
+      <DialogContent showCloseButton={false}>
+        <DialogHeader>
+          <DialogTitle>Delete workspace?</DialogTitle>
+          <DialogDescription>
+            This removes acme.dev, its checks and history. This action cannot be undone.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Keep workspace</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button variant="destructive">Delete forever</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+const SELECT_PLANS: { value: string; label: string; description: string; disabled?: boolean }[] = [
+  { value: 'free', label: 'Free', description: 'One domain, weekly checks' },
+  { value: 'pro', label: 'Pro', description: 'Ten domains, client reports' },
+  { value: 'team', label: 'Team', description: 'Unlimited domains and SSO' },
+  { value: 'legacy', label: 'Legacy', description: 'No longer available', disabled: true },
+];
+
+export function SelectBasicDemo() {
+  const [plan, setPlan] = useState<string | null>('pro');
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field label="Plan" description="Change or cancel any time.">
+        <Select options={SELECT_PLANS} value={plan} onValueChange={setPlan} name="plan" />
+      </Field>
+      <p className="demo__desc">
+        selected: <code>{plan ?? 'none'}</code>
+      </p>
+    </div>
+  );
+}
+
+export function SelectStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field
+        label="Workspace region"
+        description="Data stays in the region you choose."
+        error="Pick a region to create the workspace."
+        required
+      >
+        <Select
+          options={[
+            { value: 'us', label: 'United States', description: 'Virginia and Oregon' },
+            { value: 'eu', label: 'European Union', description: 'Frankfurt' },
+            { value: 'ap', label: 'Asia Pacific', description: 'Coming soon', disabled: true },
+          ]}
+          placeholder="Select a region…"
+        />
+      </Field>
+      <div className="demo-grid">
+        <Field label="Legacy plan" description="Accounts created before 2024." disabled>
+          <Select
+            options={[
+              { value: 'starter', label: 'Starter' },
+              { value: 'growth', label: 'Growth' },
+            ]}
+            defaultValue="starter"
+          />
+        </Field>
+        <Field label="Compact size">
+          <Select
+            size="sm"
+            options={[
+              { value: 'daily', label: 'Daily' },
+              { value: 'weekly', label: 'Weekly' },
+            ]}
+            defaultValue="weekly"
+          />
+        </Field>
+      </div>
+    </div>
+  );
+}
+
+const COMBO_FRAMEWORKS = [
+  { value: 'react', label: 'React', description: 'The library for web and native UIs.' },
+  { value: 'vue', label: 'Vue', description: 'Progressive JavaScript framework.' },
+  { value: 'svelte', label: 'Svelte', description: 'Compiler-first UI framework.' },
+  { value: 'solid', label: 'Solid', description: 'Fine-grained reactivity.', disabled: true },
+];
+
+export function ComboboxBasicDemo() {
+  const [framework, setFramework] = useState<string | null>('react');
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field label="Framework" description="Type to filter; press Enter to select.">
+        <Combobox
+          options={COMBO_FRAMEWORKS}
+          value={framework}
+          onValueChange={setFramework}
+          clearable
+          placeholder="Select a framework…"
+          searchPlaceholder="Search frameworks…"
+          name="framework"
+        />
+      </Field>
+      <p className="demo__desc">
+        selected: <code>{framework ?? 'none'}</code>
+      </p>
+    </div>
+  );
+}
+
+const COMBO_CITIES = [
+  { value: 'amsterdam', label: 'Amsterdam' },
+  { value: 'berlin', label: 'Berlin' },
+  { value: 'bern', label: 'Bern' },
+  { value: 'lisbon', label: 'Lisbon' },
+  { value: 'prague', label: 'Prague' },
+  { value: 'vienna', label: 'Vienna' },
+];
+
+export function ComboboxAsyncDemo() {
+  const [loading, setLoading] = useState(false);
+  const [options, setOptions] = useState(COMBO_CITIES);
+  const [city, setCity] = useState<string | null>(null);
+
+  const handleSearch = (query: string) => {
+    setLoading(true);
+    window.setTimeout(() => {
+      const normalized = query.trim().toLowerCase();
+      setOptions(
+        normalized
+          ? COMBO_CITIES.filter((option) => option.label.toLowerCase().includes(normalized))
+          : COMBO_CITIES,
+      );
+      setLoading(false);
+    }, 450);
+  };
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field label="Office city" description="Simulates a server search with a 450 ms delay.">
+        <Combobox
+          options={options}
+          value={city}
+          onValueChange={setCity}
+          onSearchChange={handleSearch}
+          filter={false}
+          loading={loading}
+          clearable
+          placeholder="Select a city…"
+          searchPlaceholder="Type a city name…"
+          emptyText="No offices match that search."
+        />
+      </Field>
+      <p className="demo__desc">
+        selected: <code>{city ?? 'none'}</code>
+      </p>
+    </div>
+  );
+}
+
+export function ComboboxStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field
+        label="City"
+        description="Where should we ship the order?"
+        error="Pick a city to continue."
+        required
+      >
+        <Combobox
+          options={COMBO_CITIES.slice(0, 3)}
+          invalid
+          size="sm"
+          placeholder="Choose city…"
+          searchLabel="Find a city"
+          searchPlaceholder="Type a city…"
+        />
+      </Field>
+      <Field label="Disabled" description="Shipping is paused." disabled>
+        <Combobox
+          options={COMBO_CITIES.slice(0, 2)}
+          defaultValue="berlin"
+          placeholder="Choose city…"
+        />
+      </Field>
+    </div>
+  );
+}
+
+function ToastBasicActions() {
+  const { toast } = useToast();
+
+  return (
+    <div className="demo-row">
+      <Button
+        onClick={() =>
+          toast({
+            title: 'Deployment finished',
+            description: 'kern-ui is live on staging.',
+            tone: 'success',
+          })
+        }
+      >
+        Deploy
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast({
+            title: 'Invite sent',
+            description: 'ana@acme.com will get an email shortly.',
+            tone: 'info',
+          })
+        }
+      >
+        Send invite
+      </Button>
+      <Button
+        variant="destructive"
+        onClick={() =>
+          toast({
+            title: 'Deletion failed',
+            description: 'The workspace still has active domains.',
+            tone: 'danger',
+          })
+        }
+      >
+        Delete workspace
+      </Button>
+    </div>
+  );
+}
+
+export function ToastBasicDemo() {
+  return (
+    <ToastProvider>
+      <ToastBasicActions />
+    </ToastProvider>
+  );
+}
+
+export function ToastActionDemo() {
+  return (
+    <ToastProvider position="top-right">
+      <div className="demo-row">
+        <ToastTrigger
+          toast={{
+            title: 'Domain removed',
+            description: 'acme.dev was detached from monitoring.',
+            tone: 'warning',
+            action: { label: 'Undo', onClick: () => undefined },
+          }}
+        >
+          Remove domain
+        </ToastTrigger>
+        <ToastTrigger
+          asChild
+          toast={{
+            title: 'Release 0.2.0 drafted',
+            description: 'Review the changelog before publishing.',
+            tone: 'neutral',
+            duration: 0,
+          }}
+        >
+          <Button variant="outline">Show persistent toast</Button>
+        </ToastTrigger>
+      </div>
+    </ToastProvider>
   );
 }

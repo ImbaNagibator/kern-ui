@@ -353,6 +353,266 @@
       }
     ]
   },
+  "Combobox": {
+    "description": "Combobox is a searchable single-select: a trigger opens a popup with a search\nfield and a filtered listbox. It supports client-side filtering or external\nsearch (`onSearchChange` with `filter={false}` and `loading`), full keyboard\nnavigation, a clear button, Field validation wiring and form submission.",
+    "props": [
+      {
+        "name": "options",
+        "description": "Options available to pick from. With async search, pass the already filtered list and `filter={false}`.",
+        "required": true,
+        "type": "ComboboxOption[]",
+        "defaultValue": null
+      },
+      {
+        "name": "value",
+        "description": "Controlled selected value, or null when nothing is selected.",
+        "required": false,
+        "type": "string | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial selected value for an uncontrolled combobox.",
+        "required": false,
+        "type": "string | null",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the newly selected value when the user picks an option.",
+        "required": false,
+        "type": "((value: string | null) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "searchValue",
+        "description": "Controlled text in the search field.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultSearchValue",
+        "description": "Initial search text for an uncontrolled search field.",
+        "required": false,
+        "type": "string",
+        "defaultValue": ""
+      },
+      {
+        "name": "onSearchChange",
+        "description": "Called whenever the search text changes. Pair with `filter={false}` for server-side search.",
+        "required": false,
+        "type": "((search: string) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "filter",
+        "description": "Filter options by the search text on the client. Set false when options are already filtered.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "loading",
+        "description": "Show a spinner in the search row and mark the search input busy while results load.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "emptyText",
+        "description": "Text shown inside the listbox when no option matches.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "No results found."
+      },
+      {
+        "name": "placeholder",
+        "description": "Placeholder shown in the trigger when no option is selected.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Select…"
+      },
+      {
+        "name": "searchPlaceholder",
+        "description": "Placeholder for the search input inside the popup.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Search…"
+      },
+      {
+        "name": "searchLabel",
+        "description": "Accessible label for the search input inside the popup.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Search options"
+      },
+      {
+        "name": "clearable",
+        "description": "Show a clear button on the trigger while an option is selected.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "clearLabel",
+        "description": "Accessible label for the clear button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Clear selection"
+      },
+      {
+        "name": "size",
+        "description": "Trigger height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the trigger invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "name",
+        "description": "Form field name. Renders a hidden input with the selected value.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "open",
+        "description": "Controlled open state of the popup.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultOpen",
+        "description": "Initial open state for an uncontrolled popup.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "description": "Called when the popup opens or closes.",
+        "required": false,
+        "type": "((open: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "placement",
+        "description": "Preferred placement of the popup relative to the trigger.",
+        "required": false,
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | \"top-start\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-end\" | \"right-end\" | \"bottom-end\" | \"left-end\"",
+        "defaultValue": "bottom-start"
+      },
+      {
+        "name": "required",
+        "description": "Mark the combobox as required for assistive technology.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the trigger button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "Dialog": {
+    "description": "Dialog is a modal window rendered in a portal above the page. It traps focus\ninside the content, locks page scrolling, closes on Escape or an overlay\nclick, wires its title and description through ARIA and restores focus to the\ntrigger when closed.",
+    "props": [
+      {
+        "name": "open",
+        "description": "Controlled open state.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultOpen",
+        "description": "Initial open state for an uncontrolled dialog.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "description": "Called with the next open state whenever the dialog opens or closes.",
+        "required": false,
+        "type": "((open: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "`DialogTrigger`, `DialogContent` and any other dialog parts.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      }
+    ]
+  },
+  "DropdownMenu": {
+    "description": "DropdownMenu is an accessible action menu anchored to a trigger. Compose it\nfrom `DropdownMenuTrigger`, `DropdownMenuContent` and items, labels, groups,\nseparators, checkbox items and radio groups. Navigation uses Arrow keys,\nHome/End and typeahead; Escape closes the menu and returns focus to the\ntrigger.",
+    "props": [
+      {
+        "name": "open",
+        "description": "Controlled open state.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultOpen",
+        "description": "Initial open state for an uncontrolled menu.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "description": "Called with the next open state whenever the menu opens or closes.",
+        "required": false,
+        "type": "((open: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "placement",
+        "description": "Preferred placement of the menu relative to the trigger.",
+        "required": false,
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | \"top-start\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-end\" | \"right-end\" | \"bottom-end\" | \"left-end\"",
+        "defaultValue": "bottom-start"
+      },
+      {
+        "name": "offset",
+        "description": "Gap between the trigger and the menu in pixels.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "6"
+      },
+      {
+        "name": "padding",
+        "description": "Minimum gap kept between the menu and the viewport edges in pixels.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "8"
+      },
+      {
+        "name": "children",
+        "description": "`DropdownMenuTrigger`, `DropdownMenuContent` and their children.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      }
+    ]
+  },
   "Field": {
     "description": "",
     "props": [
@@ -821,18 +1081,72 @@
         "defaultValue": null
       },
       {
-        "name": "onClear",
-        "description": "Called when the clear button is pressed. Uncontrolled inputs are emptied automatically.",
-        "required": false,
-        "type": "(() => void)",
-        "defaultValue": null
-      },
-      {
         "name": "clearLabel",
         "description": "Accessible label for the clear button.",
         "required": false,
         "type": "string",
         "defaultValue": "'Clear'"
+      },
+      {
+        "name": "onClear",
+        "description": "Called when the clear button is pressed. Uncontrolled inputs are emptied automatically.",
+        "required": false,
+        "type": "(() => void)",
+        "defaultValue": null
+      }
+    ]
+  },
+  "Popover": {
+    "description": "Popover shows rich interactive content in a floating panel anchored to a\ntrigger. It composes `PopoverTrigger` and `PopoverContent`; the panel is\nrendered in a portal, flips and shifts to stay in the viewport, closes on\noutside clicks and Escape, and returns focus to the trigger on Escape.",
+    "props": [
+      {
+        "name": "open",
+        "description": "Controlled open state.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultOpen",
+        "description": "Initial open state for an uncontrolled popover.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "description": "Called with the next open state whenever the popover opens or closes.",
+        "required": false,
+        "type": "((open: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "placement",
+        "description": "Preferred placement of the content relative to the trigger.",
+        "required": false,
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | \"top-start\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-end\" | \"right-end\" | \"bottom-end\" | \"left-end\"",
+        "defaultValue": "bottom"
+      },
+      {
+        "name": "offset",
+        "description": "Gap between the trigger and the content in pixels.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "8"
+      },
+      {
+        "name": "padding",
+        "description": "Minimum gap kept between the content and the viewport edges in pixels.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "8"
+      },
+      {
+        "name": "children",
+        "description": "`PopoverTrigger` and `PopoverContent` elements.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
       }
     ]
   },
@@ -1075,6 +1389,116 @@
       }
     ]
   },
+  "Select": {
+    "description": "Select is a custom single-select listbox on a button trigger. The menu is\nrendered in a portal, flips and shifts to stay in view, supports full\nkeyboard navigation, exposes `aria-activedescendant`, integrates with Field\nand submits its value through a hidden input when `name` is set.",
+    "props": [
+      {
+        "name": "options",
+        "description": "Options to choose from.",
+        "required": true,
+        "type": "SelectOption[]",
+        "defaultValue": null
+      },
+      {
+        "name": "value",
+        "description": "Controlled selected value, or null when nothing is selected.",
+        "required": false,
+        "type": "string | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial selected value for an uncontrolled select.",
+        "required": false,
+        "type": "string | null",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the newly selected value when the user picks an option.",
+        "required": false,
+        "type": "((value: string | null) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "placeholder",
+        "description": "Placeholder shown in the trigger when no option is selected.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Select…"
+      },
+      {
+        "name": "emptyText",
+        "description": "Text shown inside the listbox when there are no options.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "No options"
+      },
+      {
+        "name": "size",
+        "description": "Trigger height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the trigger invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "name",
+        "description": "Form field name. Renders a hidden input with the selected value.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "open",
+        "description": "Controlled open state of the listbox.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultOpen",
+        "description": "Initial open state for an uncontrolled listbox.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "description": "Called when the listbox opens or closes.",
+        "required": false,
+        "type": "((open: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "placement",
+        "description": "Preferred placement of the listbox relative to the trigger.",
+        "required": false,
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | \"top-start\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-end\" | \"right-end\" | \"bottom-end\" | \"left-end\"",
+        "defaultValue": "bottom-start"
+      },
+      {
+        "name": "required",
+        "description": "Mark the select as required for assistive technology.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the trigger button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
   "Spinner": {
     "description": "",
     "props": [
@@ -1206,6 +1630,39 @@
         "required": false,
         "type": "boolean",
         "defaultValue": "false"
+      }
+    ]
+  },
+  "ToastProvider": {
+    "description": "ToastProvider renders an imperative toast queue: call `useToast().toast`\nfrom any child to show a message in the viewport. Toasts stack in a portal,\nauto-dismiss after `duration` (paused on hover and focus), support an action\nand a close button, and announce themselves through `role=\"status\"` or\n`role=\"alert\"` for danger toasts.",
+    "props": [
+      {
+        "name": "position",
+        "description": "Corner of the viewport where toasts stack.",
+        "required": false,
+        "type": "\"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"",
+        "defaultValue": "bottom-right"
+      },
+      {
+        "name": "maxToasts",
+        "description": "Maximum number of toasts kept on screen; the oldest are dropped first.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "4"
+      },
+      {
+        "name": "closeLabel",
+        "description": "Accessible label for the dismiss button on each toast.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Close notification"
+      },
+      {
+        "name": "children",
+        "description": "Your application tree; toasts render in a portal above it.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
       }
     ]
   },
@@ -1383,6 +1840,67 @@
         "description": "Additional class names merged onto the item label.",
         "required": false,
         "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "Tooltip": {
+    "description": "Tooltip shows a short, non-interactive hint on hover or keyboard focus. It\nexposes the hint through `aria-describedby`, opens after a short delay on\nhover, immediately on focus, and closes on Escape, blur or pointer leave.",
+    "props": [
+      {
+        "name": "open",
+        "description": "Controlled open state.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultOpen",
+        "description": "Initial open state for an uncontrolled tooltip.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onOpenChange",
+        "description": "Called with the next open state whenever the tooltip shows or hides.",
+        "required": false,
+        "type": "((open: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "delayDuration",
+        "description": "Milliseconds to wait after hover before showing. Focus opens immediately.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "300"
+      },
+      {
+        "name": "closeDelay",
+        "description": "Milliseconds to wait after the pointer leaves before hiding.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "100"
+      },
+      {
+        "name": "placement",
+        "description": "Preferred placement of the tooltip relative to the trigger.",
+        "required": false,
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | \"top-start\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-end\" | \"right-end\" | \"bottom-end\" | \"left-end\"",
+        "defaultValue": "top"
+      },
+      {
+        "name": "offset",
+        "description": "Gap between the trigger and the tooltip in pixels.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "6"
+      },
+      {
+        "name": "children",
+        "description": "`TooltipTrigger` and `TooltipContent` elements.",
+        "required": true,
+        "type": "ReactNode",
         "defaultValue": null
       }
     ]

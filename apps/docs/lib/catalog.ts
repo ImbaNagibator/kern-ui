@@ -1,4 +1,11 @@
-export const CATEGORIES = ['Theming', 'Buttons', 'Feedback', 'Forms', 'Layout'] as const;
+export const CATEGORIES = [
+  'Theming',
+  'Buttons',
+  'Feedback',
+  'Forms',
+  'Overlays',
+  'Layout',
+] as const;
 
 export type ComponentCategory = (typeof CATEGORIES)[number];
 
@@ -46,6 +53,14 @@ export const CATALOG = [
     category: 'Feedback',
     summary: 'Status label in six tones, three variants, with dots and removable chips.',
     source: 'packages/ui/src/components/Badge/Badge.tsx',
+  },
+  {
+    slug: 'toast',
+    name: 'Toast',
+    category: 'Feedback',
+    summary:
+      'ToastProvider and useToast for stacked, auto-dismissing notifications with actions and tones.',
+    source: 'packages/ui/src/components/Toast/Toast.tsx',
   },
   {
     slug: 'field',
@@ -141,6 +156,54 @@ export const CATALOG = [
     summary:
       'Single or multiple two-state buttons backed by native radios or checkboxes, plus a segmented variant.',
     source: 'packages/ui/src/components/ToggleGroup/ToggleGroup.tsx',
+  },
+  {
+    slug: 'select',
+    name: 'Select',
+    category: 'Forms',
+    summary:
+      'Custom single-select listbox with a portal menu, keyboard navigation, descriptions and form support.',
+    source: 'packages/ui/src/components/Select/Select.tsx',
+  },
+  {
+    slug: 'combobox',
+    name: 'Combobox',
+    category: 'Forms',
+    summary:
+      'Searchable select with client or async filtering, loading state, clear button and keyboard navigation.',
+    source: 'packages/ui/src/components/Combobox/Combobox.tsx',
+  },
+  {
+    slug: 'popover',
+    name: 'Popover',
+    category: 'Overlays',
+    summary:
+      'Anchored floating panel with twelve placements, flip/shift, outside-click and Escape dismissal.',
+    source: 'packages/ui/src/components/Popover/Popover.tsx',
+  },
+  {
+    slug: 'tooltip',
+    name: 'Tooltip',
+    category: 'Overlays',
+    summary:
+      'Short hover and focus hint with open/close delays, Escape dismissal and aria-describedby wiring.',
+    source: 'packages/ui/src/components/Tooltip/Tooltip.tsx',
+  },
+  {
+    slug: 'dropdown-menu',
+    name: 'DropdownMenu',
+    category: 'Overlays',
+    summary:
+      'Action menu with groups, labels, separators, checkbox and radio items, typeahead and full keyboard support.',
+    source: 'packages/ui/src/components/DropdownMenu/DropdownMenu.tsx',
+  },
+  {
+    slug: 'dialog',
+    name: 'Dialog',
+    category: 'Overlays',
+    summary:
+      'Modal dialog with focus trap, scroll lock, Escape and overlay dismissal, ARIA title wiring and focus return.',
+    source: 'packages/ui/src/components/Dialog/Dialog.tsx',
   },
   {
     slug: 'card',

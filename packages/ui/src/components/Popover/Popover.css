@@ -1,0 +1,48 @@
+.kern-popover {
+  box-sizing: border-box;
+  z-index: var(--kern-z-popover);
+  width: fit-content;
+  min-width: 12rem;
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--kern-border);
+  border-radius: var(--kern-radius-lg);
+  background-color: var(--kern-surface-raised);
+  color: var(--kern-text);
+  font-family: var(--kern-font-sans);
+  font-size: var(--kern-text-sm);
+  line-height: var(--kern-leading-normal);
+  box-shadow: var(--kern-shadow-lg);
+  animation: kern-popover-in var(--kern-duration-fast) var(--kern-ease-out);
+}
+
+.kern-popover:focus {
+  outline: none;
+}
+
+.kern-popover:focus-visible {
+  box-shadow: var(--kern-shadow-lg), var(--kern-ring);
+}
+
+@keyframes kern-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kern-popover {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kern-popover {
+    border-color: CanvasText;
+  }
+}

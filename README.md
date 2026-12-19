@@ -21,7 +21,7 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
 ## Status
 
-**Early preview (v0.1.0).** Nineteen components are implemented, tested and documented; APIs may still
+**Early preview (v0.1.0).** Twenty-six components are implemented, tested and documented; APIs may still
 change before `1.0`.
 
 Published on npm as [`@kernui/ui`](https://www.npmjs.com/package/@kernui/ui).
@@ -103,6 +103,13 @@ TypeScript source, accessibility notes and theming hooks.
 | [NumberInput](https://imbanagibator.github.io/kern-ui/components/number-input/)     | Locale-aware numeric field with steppers, keyboard stepping, bounds and precision.            |
 | [PasswordInput](https://imbanagibator.github.io/kern-ui/components/password-input/) | Input with a show/hide toggle and an optional Caps Lock hint.                                 |
 | [SearchInput](https://imbanagibator.github.io/kern-ui/components/search-input/)     | Search field with a spinner, clear button, Escape-to-clear and Enter-to-search.               |
+| [Select](https://imbanagibator.github.io/kern-ui/components/select/)                | Custom single-select listbox with keyboard navigation, descriptions and form support.         |
+| [Combobox](https://imbanagibator.github.io/kern-ui/components/combobox/)            | Searchable select with client or async filtering, loading state and a clear button.           |
+| [Toast](https://imbanagibator.github.io/kern-ui/components/toast/)                  | Stacked, auto-dismissing notifications with tones, actions and a hook API.                    |
+| [Popover](https://imbanagibator.github.io/kern-ui/components/popover/)              | Anchored floating panel with twelve placements, flip/shift and dismissal handling.            |
+| [Tooltip](https://imbanagibator.github.io/kern-ui/components/tooltip/)              | Hover and focus hint with delays, Escape dismissal and aria-describedby wiring.               |
+| [DropdownMenu](https://imbanagibator.github.io/kern-ui/components/dropdown-menu/)   | Action menu with groups, checkbox/radio items, shortcuts, typeahead and keyboard support.     |
+| [Dialog](https://imbanagibator.github.io/kern-ui/components/dialog/)                | Modal dialog with focus trap, scroll lock and automatic ARIA title/description wiring.        |
 | [Textarea](https://imbanagibator.github.io/kern-ui/components/textarea/)            | Multi-line input with auto-resize and a character counter.                                    |
 | [Card](https://imbanagibator.github.io/kern-ui/components/card/)                    | Composable surface with three elevations, interactive and selected states, and `asChild`.     |
 | [ThemeProvider](https://imbanagibator.github.io/kern-ui/components/theme-provider/) | Light, dark and system themes with persistence and `useTheme`.                                |
@@ -184,7 +191,7 @@ Requires Node 22+ and pnpm 10 (Corepack picks the pinned version from `packageMa
 ```bash
 pnpm install
 pnpm dev         # docs site at http://localhost:3000
-pnpm test        # unit and interaction tests (134)
+pnpm test        # unit and interaction tests (188)
 pnpm typecheck
 pnpm lint
 pnpm build
