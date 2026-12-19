@@ -609,6 +609,233 @@
       }
     ]
   },
+  "NumberInput": {
+    "description": "NumberInput is a locale-aware numeric field with stepper buttons. The text\ninput exposes the ARIA spinbutton role and supports ArrowUp/ArrowDown\nstepping, PageUp/PageDown (ten steps), Home/End (to min/max), clamping on\nblur, precision control and Intl.NumberFormat display.",
+    "props": [
+      {
+        "name": "size",
+        "description": "Control height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "value",
+        "description": "Controlled numeric value, or null when the field is empty.",
+        "required": false,
+        "type": "number | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial numeric value for an uncontrolled input, or null when empty.",
+        "required": false,
+        "type": "number | null",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the parsed number whenever the value changes, or null when the input is cleared.",
+        "required": false,
+        "type": "((value: number | null) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "min",
+        "description": "Minimum allowed value. Typed values are clamped on blur and stepping stops here.",
+        "required": false,
+        "type": "number",
+        "defaultValue": null
+      },
+      {
+        "name": "max",
+        "description": "Maximum allowed value. Typed values are clamped on blur and stepping stops here.",
+        "required": false,
+        "type": "number",
+        "defaultValue": null
+      },
+      {
+        "name": "step",
+        "description": "Amount added or subtracted by the stepper buttons, ArrowUp/ArrowDown and, multiplied by ten, PageUp/PageDown.",
+        "required": false,
+        "type": "number",
+        "defaultValue": "1"
+      },
+      {
+        "name": "precision",
+        "description": "Maximum number of fraction digits. Defaults to the decimals found in `step`, `min` and `max`.",
+        "required": false,
+        "type": "number",
+        "defaultValue": null
+      },
+      {
+        "name": "locale",
+        "description": "Locale used by Intl.NumberFormat for grouping and decimal separators. Defaults to the runtime locale.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "formatOptions",
+        "description": "Options passed to Intl.NumberFormat when formatting the value.",
+        "required": false,
+        "type": "NumberFormatOptions",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the control as invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "prefix",
+        "description": "Decorative content inside the control before the value.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "suffix",
+        "description": "Decorative content inside the control after the value.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "hideStepper",
+        "description": "Hide the increment and decrement buttons and rely on keyboard stepping only.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "incrementLabel",
+        "description": "Accessible label for the increment button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Increment"
+      },
+      {
+        "name": "decrementLabel",
+        "description": "Accessible label for the decrement button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Decrement"
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the wrapper.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "PasswordInput": {
+    "description": "PasswordInput wraps Input with a show/hide toggle button and an optional\nCaps Lock hint. The toggle exposes its state through `aria-pressed` and its\nlabel changes between show and hide, so screen reader users know what the\nbutton will do.",
+    "props": [
+      {
+        "name": "visible",
+        "description": "Controlled visibility of the plain-text value.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultVisible",
+        "description": "Initial visibility for an uncontrolled toggle.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onVisibilityChange",
+        "description": "Called with the next visibility whenever the show/hide button is pressed.",
+        "required": false,
+        "type": "((visible: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "showLabel",
+        "description": "Accessible label for the toggle while the password is hidden.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Show password"
+      },
+      {
+        "name": "hideLabel",
+        "description": "Accessible label for the toggle while the password is visible.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Hide password"
+      },
+      {
+        "name": "capsLockHint",
+        "description": "Show a Caps Lock hint below the field while Caps Lock is on.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "capsLockLabel",
+        "description": "Text of the Caps Lock hint.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Caps Lock is on"
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the outer wrapper.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "size",
+        "description": "Control height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "'md'"
+      },
+      {
+        "name": "prefix",
+        "description": "Decorative content inside the control before the text, for example an icon or a currency symbol.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the control as invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "clearable",
+        "description": "Show a clear button while the input has a value. With a controlled `value`,\npair it with `onClear` and reset the value there.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "onClear",
+        "description": "Called when the clear button is pressed. Uncontrolled inputs are emptied automatically.",
+        "required": false,
+        "type": "(() => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "clearLabel",
+        "description": "Accessible label for the clear button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "'Clear'"
+      }
+    ]
+  },
   "Radio": {
     "description": "Radio is a native radio input behind a token-styled circle. Use it inside a\n`RadioGroup` to select one value from a list, or standalone inside a `Field`\nwith a shared `name` for hand-written groups.",
     "props": [
@@ -773,6 +1000,81 @@
       }
     ]
   },
+  "SearchInput": {
+    "description": "SearchInput is Input with a search icon, a loading spinner, a clear button\nand Enter-to-search. It works controlled or uncontrolled; Escape or the clear\nbutton empties the field and returns focus to the input.",
+    "props": [
+      {
+        "name": "onSearch",
+        "description": "Called with the current text when the user presses Enter. When omitted, Enter keeps its native form-submit behaviour.",
+        "required": false,
+        "type": "((value: string) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "loading",
+        "description": "Show a spinner inside the field and set aria-busy while a search is in flight.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "clearable",
+        "description": "Render a clear button while there is a value — clicking it or pressing Escape clears the field.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "true"
+      },
+      {
+        "name": "clearLabel",
+        "description": "Accessible label for the clear button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Clear"
+      },
+      {
+        "name": "prefix",
+        "description": "Content rendered before the text. Defaults to a search icon, replaced by a spinner while loading.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the input wrapper.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "size",
+        "description": "Control height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "'md'"
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the control as invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "suffix",
+        "description": "Decorative content inside the control after the text.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "onClear",
+        "description": "Called when the clear button is pressed. Uncontrolled inputs are emptied automatically.",
+        "required": false,
+        "type": "(() => void)",
+        "defaultValue": null
+      }
+    ]
+  },
   "Spinner": {
     "description": "",
     "props": [
@@ -904,6 +1206,184 @@
         "required": false,
         "type": "boolean",
         "defaultValue": "false"
+      }
+    ]
+  },
+  "ToggleGroup": {
+    "description": "ToggleGroup is a set of two-state buttons backed by native radio inputs\n(`type=\"single\"`) or checkboxes (`type=\"multiple\"`). Single selection gets\nnative arrow-key navigation and roving focus; multiple selection supports\nSpace to toggle and arrow keys to move between items. Use `variant=\"segmented\"`\nfor a joined segmented control.",
+    "props": [
+      {
+        "name": "type",
+        "description": "Selection mode. `single` behaves like a radio group: exactly one item may be active.\nSelection mode. `multiple` allows any number of active items (checkbox semantics).",
+        "required": false,
+        "type": "\"multiple\" | \"single\"",
+        "defaultValue": "'single'"
+      },
+      {
+        "name": "value",
+        "description": "Controlled selected value, or null when nothing is selected.\nControlled list of selected values.",
+        "required": false,
+        "type": "string | string[] | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial selected value for an uncontrolled group.\nInitial selected values for an uncontrolled group.",
+        "required": false,
+        "type": "string | string[] | null",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the newly selected value when the user picks an item.\nCalled with the next list of selected values whenever an item is toggled.",
+        "required": false,
+        "type": "((value: string | null) => void) | ((value: string[]) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "label",
+        "description": "Visible legend for the group. Exposed through a `<legend>` element.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown below the items. Hidden while an error is present.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. When set, the group becomes invalid and every item reports `aria-invalid`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Force the invalid state without an error message.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "required",
+        "description": "Marks the group as required. Single groups use radio semantics; multiple groups need a name for native validation.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "disabled",
+        "description": "Disables every item and dims the group.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "hideLabel",
+        "description": "Keep the legend available to screen readers but hide it visually.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "orientation",
+        "description": "Lay items out in a row or stack them vertically.",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "defaultValue": "'horizontal'"
+      },
+      {
+        "name": "variant",
+        "description": "Visual style: separate toggle buttons or a joined segmented control.",
+        "required": false,
+        "type": "\"default\" | \"segmented\"",
+        "defaultValue": "'default'"
+      },
+      {
+        "name": "size",
+        "description": "Item height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "'md'"
+      },
+      {
+        "name": "name",
+        "description": "Shared form field name applied to every item input.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "id",
+        "description": "Id that seeds the generated description and error ids.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "`ToggleGroupItem` children. Each item needs a `value` prop.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "ToggleGroupItem": {
+    "description": "ToggleGroupItem is one option inside a `ToggleGroup`. It renders a native\nradio or checkbox input for its group's selection mode, styled as a button.",
+    "props": [
+      {
+        "name": "value",
+        "description": "Value reported and submitted when this item is active.",
+        "required": true,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "Visible label text. Omit for icon-only items and pass `aria-label` instead.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "icon",
+        "description": "Decorative icon rendered before the label.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "aria-label",
+        "description": "Accessible name for icon-only items.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "disabled",
+        "description": "Disable this item only.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the item label.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
       }
     ]
   },

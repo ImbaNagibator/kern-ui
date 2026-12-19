@@ -13,3 +13,7 @@
 @import '../components/Radio/Radio.css';
 @import '../components/Switch/Switch.css';
 @import '../components/Textarea/Textarea.css';
+@import '../components/ToggleGroup/ToggleGroup.css';
+@import '../components/NumberInput/NumberInput.css';
+@import '../components/PasswordInput/PasswordInput.css';
+@import '../components/SearchInput/SearchInput.css';

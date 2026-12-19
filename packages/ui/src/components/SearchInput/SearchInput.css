@@ -1,0 +1,19 @@
+/* SearchInput builds on Input; this only hides the browser's native search
+ * decorations so the Kern clear button is the single clear affordance. */
+
+.kern-search-input .kern-input__field::-webkit-search-cancel-button,
+.kern-search-input .kern-input__field::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.kern-search-input .kern-input__field::-ms-clear,
+.kern-search-input .kern-input__field::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.kern-search-input__spinner {
+  color: var(--kern-accent);
+}

@@ -21,7 +21,7 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
 ## Status
 
-**Early preview (v0.1.0).** Fifteen components are implemented, tested and documented; APIs may still
+**Early preview (v0.1.0).** Nineteen components are implemented, tested and documented; APIs may still
 change before `1.0`.
 
 Published on npm as [`@kernui/ui`](https://www.npmjs.com/package/@kernui/ui).
@@ -85,23 +85,27 @@ export function AddDomainCard() {
 Every component has its own documentation page with live examples, a props table generated from its
 TypeScript source, accessibility notes and theming hooks.
 
-| Component                                                                           | What it does                                                                              |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [Button](https://imbanagibator.github.io/kern-ui/components/button/)                | Six variants, three sizes, icons, loading state and `asChild` for links.                  |
-| [IconButton](https://imbanagibator.github.io/kern-ui/components/icon-button/)       | Square icon-only action with a required accessible `label`.                               |
-| [Spinner](https://imbanagibator.github.io/kern-ui/components/spinner/)              | SVG loading indicator in four sizes, announced as a status or decorative.                 |
-| [Badge](https://imbanagibator.github.io/kern-ui/components/badge/)                  | Status label in six tones and three variants, with dots and removable chips.              |
-| [Field](https://imbanagibator.github.io/kern-ui/components/field/)                  | Wires label, description, error, required and disabled state to any control by context.   |
-| [FieldGroup](https://imbanagibator.github.io/kern-ui/components/field-group/)       | Groups choice controls under one legend, description, error and shared state.             |
-| [Checkbox](https://imbanagibator.github.io/kern-ui/components/checkbox/)            | Native checkbox with label, description, sizes, indeterminate state and group support.    |
-| [CheckboxGroup](https://imbanagibator.github.io/kern-ui/components/checkbox-group/) | Coordinates checkbox options as a `string[]` with legend, description and errors.         |
-| [RadioGroup](https://imbanagibator.github.io/kern-ui/components/radio-group/)       | Picks one value from Radio options with a legend, native arrow keys and form support.     |
-| [Switch](https://imbanagibator.github.io/kern-ui/components/switch/)                | On/off toggle with `role="switch"`, sizes, label positions, loading and Field support.    |
-| [Label](https://imbanagibator.github.io/kern-ui/components/label/)                  | Standalone label with a decorative required indicator.                                    |
-| [Input](https://imbanagibator.github.io/kern-ui/components/input/)                  | Sizes, prefix/suffix slots, invalid state and a clear button.                             |
-| [Textarea](https://imbanagibator.github.io/kern-ui/components/textarea/)            | Multi-line input with auto-resize and a character counter.                                |
-| [Card](https://imbanagibator.github.io/kern-ui/components/card/)                    | Composable surface with three elevations, interactive and selected states, and `asChild`. |
-| [ThemeProvider](https://imbanagibator.github.io/kern-ui/components/theme-provider/) | Light, dark and system themes with persistence and `useTheme`.                            |
+| Component                                                                           | What it does                                                                                  |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [Button](https://imbanagibator.github.io/kern-ui/components/button/)                | Six variants, three sizes, icons, loading state and `asChild` for links.                      |
+| [IconButton](https://imbanagibator.github.io/kern-ui/components/icon-button/)       | Square icon-only action with a required accessible `label`.                                   |
+| [Spinner](https://imbanagibator.github.io/kern-ui/components/spinner/)              | SVG loading indicator in four sizes, announced as a status or decorative.                     |
+| [Badge](https://imbanagibator.github.io/kern-ui/components/badge/)                  | Status label in six tones and three variants, with dots and removable chips.                  |
+| [Field](https://imbanagibator.github.io/kern-ui/components/field/)                  | Wires label, description, error, required and disabled state to any control by context.       |
+| [FieldGroup](https://imbanagibator.github.io/kern-ui/components/field-group/)       | Groups choice controls under one legend, description, error and shared state.                 |
+| [Checkbox](https://imbanagibator.github.io/kern-ui/components/checkbox/)            | Native checkbox with label, description, sizes, indeterminate state and group support.        |
+| [CheckboxGroup](https://imbanagibator.github.io/kern-ui/components/checkbox-group/) | Coordinates checkbox options as a `string[]` with legend, description and errors.             |
+| [RadioGroup](https://imbanagibator.github.io/kern-ui/components/radio-group/)       | Picks one value from Radio options with a legend, native arrow keys and form support.         |
+| [Switch](https://imbanagibator.github.io/kern-ui/components/switch/)                | On/off toggle with `role="switch"`, sizes, label positions, loading and Field support.        |
+| [ToggleGroup](https://imbanagibator.github.io/kern-ui/components/toggle-group/)     | Single or multiple toggle buttons with native radio/checkbox semantics and a segmented style. |
+| [Label](https://imbanagibator.github.io/kern-ui/components/label/)                  | Standalone label with a decorative required indicator.                                        |
+| [Input](https://imbanagibator.github.io/kern-ui/components/input/)                  | Sizes, prefix/suffix slots, invalid state and a clear button.                                 |
+| [NumberInput](https://imbanagibator.github.io/kern-ui/components/number-input/)     | Locale-aware numeric field with steppers, keyboard stepping, bounds and precision.            |
+| [PasswordInput](https://imbanagibator.github.io/kern-ui/components/password-input/) | Input with a show/hide toggle and an optional Caps Lock hint.                                 |
+| [SearchInput](https://imbanagibator.github.io/kern-ui/components/search-input/)     | Search field with a spinner, clear button, Escape-to-clear and Enter-to-search.               |
+| [Textarea](https://imbanagibator.github.io/kern-ui/components/textarea/)            | Multi-line input with auto-resize and a character counter.                                    |
+| [Card](https://imbanagibator.github.io/kern-ui/components/card/)                    | Composable surface with three elevations, interactive and selected states, and `asChild`.     |
+| [ThemeProvider](https://imbanagibator.github.io/kern-ui/components/theme-provider/) | Light, dark and system themes with persistence and `useTheme`.                                |
 
 <img src="./assets/docs-component.png" alt="Kern UI Button component page" width="100%" />
 
@@ -180,7 +184,7 @@ Requires Node 22+ and pnpm 10 (Corepack picks the pinned version from `packageMa
 ```bash
 pnpm install
 pnpm dev         # docs site at http://localhost:3000
-pnpm test        # unit and interaction tests (98)
+pnpm test        # unit and interaction tests (134)
 pnpm typecheck
 pnpm lint
 pnpm build

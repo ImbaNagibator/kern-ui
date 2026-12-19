@@ -35,9 +35,19 @@ import {
   InputSizesDemo,
   InputStatesDemo,
   LabelDemo,
+  NumberInputAffixDemo,
+  NumberInputBasicDemo,
+  NumberInputLocaleDemo,
+  NumberInputStatesDemo,
+  PasswordInputBasicDemo,
+  PasswordInputControlledDemo,
+  PasswordInputStatesDemo,
   RadioGroupBasicDemo,
   RadioGroupHorizontalDemo,
   RadioGroupStatesDemo,
+  SearchInputBasicDemo,
+  SearchInputLoadingDemo,
+  SearchInputStatesDemo,
   SpinnerSizesDemo,
   SwitchBasicDemo,
   SwitchLoadingDemo,
@@ -46,6 +56,10 @@ import {
   TextareaAutoResizeDemo,
   TextareaFieldDemo,
   ThemePlaygroundDemo,
+  ToggleGroupBasicDemo,
+  ToggleGroupMultipleDemo,
+  ToggleGroupSegmentedDemo,
+  ToggleGroupStatesDemo,
 } from '../components/demos';
 import type { ComponentContentMap } from './types';
 
@@ -1269,6 +1283,480 @@ const [enabled, setEnabled] = useState(false);
           The thumb slide and track colour transitions are removed under{' '}
           <code>prefers-reduced-motion: reduce</code>, and forced-colours mode swaps the focus ring
           for a system outline.
+        </li>
+      </ul>
+    ),
+  },
+
+  'number-input': {
+    intro:
+      'NumberInput is a locale-aware numeric field with stepper buttons. The text input exposes the ARIA spinbutton role, formats values with Intl.NumberFormat, steps with the keyboard, clamps out-of-range values on blur and rounds to a configurable precision.',
+    apiComponent: 'NumberInput',
+    propsNote:
+      'NumberInput accepts native <input> attributes except type, size, prefix, min, max, step, value, defaultValue and onChange, which are replaced below. Give it an aria-label outside a Field. name renders a hidden input with the numeric value so forms submit an unformatted number; className lands on the wrapper.',
+    demos: [
+      {
+        title: 'Controlled value with bounds',
+        description:
+          'Use the stepper buttons or ArrowUp/ArrowDown; Home and End jump to the bounds, which also disable the matching button.',
+        code: `const [seats, setSeats] = useState(2);
+
+<Field label="Seats" description="Up to 10 per workspace.">
+  <NumberInput value={seats} min={1} max={10} onValueChange={setSeats} />
+</Field>`,
+        preview: <NumberInputBasicDemo />,
+      },
+      {
+        title: 'Precision, affixes and sizes',
+        description:
+          'step and precision control the arithmetic and decimals, prefix and suffix slots are decorative, and hideStepper gives a compact field.',
+        code: `<NumberInput
+  min={0}
+  step={0.01}
+  precision={2}
+  defaultValue={199.5}
+  prefix="$"
+  suffix="USD"
+  locale="en-US"
+  formatOptions={{ minimumFractionDigits: 2 }}
+/>
+
+<NumberInput defaultValue={15} suffix="%" readOnly />
+<NumberInput size="sm" defaultValue={5} hideStepper />`,
+        preview: <NumberInputAffixDemo />,
+      },
+      {
+        title: 'Localized formatting and parsing',
+        description:
+          'Pass a locale to format and parse with its grouping and decimal separators. Typing 1234,5 in de-DE parses as 1234.5 and formats back as 1.234,5.',
+        code: `<Field
+  label="Preis"
+  description="German locale: dots group thousands and a comma separates decimals. Arrow keys step by 0.1."
+>
+  <NumberInput
+    locale="de-DE"
+    min={0}
+    step={0.1}
+    precision={1}
+    defaultValue={1234.5}
+    suffix="€"
+  />
+</Field>`,
+        preview: <NumberInputLocaleDemo />,
+      },
+      {
+        title: 'Invalid, disabled and read-only',
+        description:
+          'A Field error marks the spinbutton invalid and shows the message. Disabled and readOnly block both typing and stepping.',
+        code: `<Field label="Retries" description="How many attempts before failing." error="Retries must be between 0 and 5.">
+  <NumberInput defaultValue={8} min={0} max={5} />
+</Field>
+
+<Field label="Disabled" description="Billing is paused." disabled>
+  <NumberInput defaultValue={4} />
+</Field>
+
+<Field label="Read-only" description="Steppers and keyboard stepping off.">
+  <NumberInput defaultValue={4} readOnly />
+</Field>`,
+        preview: <NumberInputStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The text input carries <code>role=&quot;spinbutton&quot;</code> with{' '}
+          <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and{' '}
+          <code>aria-valuetext</code> (the formatted value), so screen readers announce both the
+          number and how it is displayed.
+        </li>
+        <li>
+          Keyboard stepping follows the ARIA spinbutton pattern: <code>ArrowUp</code> /{' '}
+          <code>ArrowDown</code> move by <code>step</code>, <code>PageUp</code> /{' '}
+          <code>PageDown</code> by ten steps, and <code>Home</code> / <code>End</code> jump to{' '}
+          <code>min</code> / <code>max</code> when defined.
+        </li>
+        <li>
+          The stepper buttons are real <code>&lt;button type=&quot;button&quot;&gt;</code> elements
+          named by <code>incrementLabel</code> and <code>decrementLabel</code>, and disable
+          themselves at the bounds, while disabled or read-only.
+        </li>
+        <li>
+          Unparseable text is reverted on blur without emitting a value; out-of-range numbers are
+          clamped and rounded to <code>precision</code>. Inside a Field, the label, description,
+          error and required state arrive through context.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The wrapper carries <code>data-size</code>, <code>data-invalid</code>,{' '}
+          <code>data-disabled</code> and <code>data-readonly</code>; when the stepper is hidden the{' '}
+          <code>kern-number-input--stepper</code> class is absent.
+        </li>
+        <li>
+          Borders, surface, focus ring, danger and muted text all come from <code>--kern-*</code>{' '}
+          tokens, and the field uses tabular numerals so digits do not shift while stepping.
+        </li>
+        <li>
+          The stepper column is styled from the same tokens with inset focus rings; transitions are
+          removed under <code>prefers-reduced-motion: reduce</code> and forced-colours mode uses
+          system outlines.
+        </li>
+      </ul>
+    ),
+  },
+
+  'password-input': {
+    intro:
+      'PasswordInput wraps Input with a show/hide toggle and an optional Caps Lock hint. The toggle exposes its state through aria-pressed and changes its accessible label between show and hide, while the input itself stays a native password field wired to Field like any other Input.',
+    apiComponent: 'PasswordInput',
+    propsNote:
+      'PasswordInput accepts all Input props except type and suffix. className lands on the outer wrapper rather than the inner input box. visible / defaultVisible / onVisibilityChange control the toggle; the button is hidden while the input is disabled. showLabel and hideLabel name the toggle in each state.',
+    demos: [
+      {
+        title: 'Inside a Field',
+        description:
+          'The label, required state and description come from Field; clicking the eye switches between password dots and plain text without losing the value.',
+        code: `<Field
+  label="Password"
+  description="At least 12 characters. Use the eye button to check what you typed."
+  required
+>
+  <PasswordInput defaultValue="correct-horse-battery" autoComplete="new-password" />
+</Field>`,
+        preview: <PasswordInputBasicDemo />,
+      },
+      {
+        title: 'Controlled visibility',
+        description:
+          'Drive the toggle from your own state with visible and onVisibilityChange — both the eye button and an external action stay in sync.',
+        code: `const [visible, setVisible] = useState(false);
+
+<Field label="API secret" description="Stored encrypted; reveal only when needed.">
+  <PasswordInput
+    visible={visible}
+    onVisibilityChange={setVisible}
+    defaultValue="sk_live_51H8kernui"
+    autoComplete="off"
+  />
+</Field>
+
+<Button size="sm" variant="outline" onClick={() => setVisible((current) => !current)}>
+  {visible ? 'Hide secret' : 'Reveal secret'}
+</Button>`,
+        preview: <PasswordInputControlledDemo />,
+      },
+      {
+        title: 'Invalid, disabled and Caps Lock hint',
+        description:
+          'A Field error replaces the description and marks the input invalid; a disabled field hides the toggle entirely. The Caps Lock hint appears below the field while the key is on.',
+        code: `<Field
+  label="Current password"
+  description="Enter the password you signed up with."
+  error="That password does not match."
+>
+  <PasswordInput
+    defaultValue="old-password"
+    showLabel="Show current password"
+    hideLabel="Hide current password"
+  />
+</Field>
+
+<Field label="Legacy password" description="Accounts created before 2024." disabled>
+  <PasswordInput defaultValue="legacy-secret" />
+</Field>
+
+<Field label="New passphrase" description="Clearable, with a Caps Lock hint while Caps Lock is on.">
+  <PasswordInput clearable autoComplete="new-password" />
+</Field>`,
+        preview: <PasswordInputStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The toggle is a native <code>&lt;button type=&quot;button&quot;&gt;</code> with{' '}
+          <code>aria-pressed</code> reflecting whether the value is visible. Its accessible name
+          changes between <code>showLabel</code> (default “Show password”) and{' '}
+          <code>hideLabel</code> (default “Hide password”), so the action is always announced.
+        </li>
+        <li>
+          The input keeps its native <code>type=&quot;password&quot;</code> until shown; the value
+          is never modified by toggling, and the toggle is not rendered while the input is disabled.
+        </li>
+        <li>
+          The Caps Lock hint renders with <code>role=&quot;status&quot;</code> and its id is
+          appended to the input’s <code>aria-describedby</code> while visible. It is cleared on key
+          up, blur or when <code>capsLockHint={'{false}'}</code> is set.
+        </li>
+        <li>
+          Label, description, error, required and invalid wiring comes from the surrounding Field,
+          exactly as with Input.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The outer wrapper carries <code>kern-password-input</code> plus your{' '}
+          <code>className</code>; the inner box is the regular <code>.kern-input</code> with its{' '}
+          <code>data-size</code>, <code>data-invalid</code> and <code>data-disabled</code> states.
+        </li>
+        <li>
+          The toggle button uses <code>--kern-text-muted</code> with a{' '}
+          <code>--kern-surface-sunken</code> hover and the shared focus ring; its icon uses{' '}
+          <code>currentColor</code>.
+        </li>
+        <li>
+          The Caps Lock hint uses <code>--kern-warning</code>; motion is removed under{' '}
+          <code>prefers-reduced-motion: reduce</code> and forced-colours mode swaps focus and hint
+          colours for system values.
+        </li>
+      </ul>
+    ),
+  },
+
+  'search-input': {
+    intro:
+      'SearchInput is Input with a search icon, a loading spinner, a clear button and Enter-to-search. It works controlled or uncontrolled, stays wired to Field, and calling onSearch lets the parent run a query without reaching for key handlers.',
+    apiComponent: 'SearchInput',
+    propsNote:
+      'SearchInput accepts Input props except type and prefix, which are replaced below. value / defaultValue / onChange / onClear behave as with Input. onSearch fires on Enter with the current text; when it is omitted, Enter keeps its native form-submit behaviour. Escape and the clear button empty the field and return focus while clearable is true.',
+    demos: [
+      {
+        title: 'Search on Enter, reset with Escape',
+        description:
+          'Type and press Enter to call onSearch; the clear button or Escape empties the field and returns focus to the input.',
+        code: `const [query, setQuery] = useState('spf');
+
+<Field
+  label="Search docs"
+  description="Press Enter to search; Escape or the clear button resets the field."
+>
+  <SearchInput
+    value={query}
+    onChange={(event) => setQuery(event.target.value)}
+    onClear={() => setQuery('')}
+    onSearch={(value) => runSearch(value)}
+    placeholder="Components, tokens, guides…"
+  />
+</Field>`,
+        preview: <SearchInputBasicDemo />,
+      },
+      {
+        title: 'Loading spinner',
+        description:
+          'While loading, the search icon is replaced by a decorative spinner and the input reports aria-busy.',
+        code: `const [loading, setLoading] = useState(false);
+
+<Field label="Search issues" description="A spinner replaces the icon while the search runs.">
+  <SearchInput
+    loading={loading}
+    defaultValue="timezone bug"
+    onSearch={(value) => {
+      setLoading(true);
+      fetchIssues(value).finally(() => setLoading(false));
+    }}
+    placeholder="Search issues…"
+  />
+</Field>`,
+        preview: <SearchInputLoadingDemo />,
+      },
+      {
+        title: 'Sizes, validation and disabled',
+        description:
+          'SearchInput forwards size and the full Field wiring, including error alerts and disabled state.',
+        code: `<Field label="Search" description="Enter at least two characters." error="Type at least two characters.">
+  <SearchInput defaultValue="a" />
+</Field>
+
+<Field label="Disabled" disabled>
+  <SearchInput defaultValue="kern" />
+</Field>
+
+<SearchInput aria-label="Compact toolbar search" size="sm" placeholder="Filter domains…" />
+<SearchInput aria-label="Large search" size="lg" placeholder="Search everything…" />`,
+        preview: <SearchInputStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          Renders <code>&lt;input type=&quot;search&quot;&gt;</code> — the browser exposes it as a
+          searchbox — with <code>enterKeyHint=&quot;search&quot;</code> on touch keyboards. The
+          search and spinner icons are decorative and hidden from assistive technology.
+        </li>
+        <li>
+          The clear button is a real button named by <code>clearLabel</code> (default{' '}
+          <code>Clear</code>) and returns focus to the input after clearing; Escape clears the field
+          only when <code>clearable</code> is true.
+        </li>
+        <li>
+          While <code>loading</code>, the input reports <code>aria-busy=&quot;true&quot;</code> and
+          the spinner is decorative. Enter is prevented only when <code>onSearch</code> is provided
+          and never during IME composition, so forms and CJK input keep working.
+        </li>
+        <li>
+          Label, description, error, required and invalid state come from Field; the clear button
+          hides while the input is disabled or read-only.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The Input wrapper carries <code>kern-input kern-search-input</code> plus your{' '}
+          <code>className</code>, so every Input state attribute — <code>data-size</code>,{' '}
+          <code>data-invalid</code>, <code>data-disabled</code> — applies unchanged.
+        </li>
+        <li>
+          The loading spinner uses <code>--kern-accent</code>; the search icon and affix use{' '}
+          <code>--kern-text-muted</code>.
+        </li>
+        <li>
+          The stylesheet hides WebKit’s native search cancel button so the Kern clear button is the
+          single clear affordance in every browser.
+        </li>
+      </ul>
+    ),
+  },
+
+  'toggle-group': {
+    intro:
+      'ToggleGroup is a set of two-state buttons backed by native inputs: single selection uses radio inputs and multiple selection uses checkboxes. That gives arrow-key navigation, roving focus, Space toggling and form submission for free, while variant="segmented" renders the same API as a joined segmented control.',
+    apiComponent: 'ToggleGroup',
+    propsNote:
+      'ToggleGroup renders a FieldGroup (fieldset and legend) and accepts its state props: label, description, error, invalid, required, disabled, hideLabel, orientation and id. With type="single" value is string | null; with type="multiple" it is string[]. ToggleGroupItem takes value, children, icon, aria-label, disabled and className. name is applied to every input; single groups generate one when omitted so arrow keys group the radios.',
+    demos: [
+      {
+        title: 'Single selection with icons',
+        description:
+          'Single mode behaves like a radio group: clicking the active item keeps it selected, and every item shares one name so the browser handles arrow keys and roving focus.',
+        code: `const [view, setView] = useState('list');
+
+<ToggleGroup
+  label="View"
+  description="Choose how results are shown."
+  value={view}
+  onValueChange={setView}
+>
+  <ToggleGroupItem value="list" icon={<ListIcon />}>List</ToggleGroupItem>
+  <ToggleGroupItem value="grid" icon={<GridIcon />}>Grid</ToggleGroupItem>
+  <ToggleGroupItem value="table" icon={<TableIcon />}>Table</ToggleGroupItem>
+</ToggleGroup>`,
+        preview: <ToggleGroupBasicDemo />,
+      },
+      {
+        title: 'Segmented control, sizes and orientation',
+        description:
+          'variant="segmented" joins the items into one track with a raised active segment. Sizes and orientation work on both variants, and disabled items are skipped by clicks and keyboard.',
+        code: `<ToggleGroup label="Text alignment" variant="segmented" size="sm" defaultValue="left">
+  <ToggleGroupItem value="left">Left</ToggleGroupItem>
+  <ToggleGroupItem value="center">Center</ToggleGroupItem>
+  <ToggleGroupItem value="right">Right</ToggleGroupItem>
+  <ToggleGroupItem value="justify" disabled>Justify</ToggleGroupItem>
+</ToggleGroup>
+
+<ToggleGroup
+  label="Density"
+  variant="segmented"
+  size="lg"
+  orientation="vertical"
+  defaultValue="comfortable"
+>
+  <ToggleGroupItem value="compact">Compact</ToggleGroupItem>
+  <ToggleGroupItem value="comfortable">Comfortable</ToggleGroupItem>
+</ToggleGroup>`,
+        preview: <ToggleGroupSegmentedDemo />,
+      },
+      {
+        title: 'Multiple selection',
+        description:
+          'type="multiple" turns items into checkboxes. Arrow keys move focus between enabled items, Space toggles, and value is a string[] in selection order.',
+        code: `const [styles, setStyles] = useState(['bold']);
+
+<ToggleGroup
+  type="multiple"
+  label="Formatting"
+  description="Apply text styles to the selection."
+  value={styles}
+  onValueChange={setStyles}
+>
+  <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+  <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+  <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
+</ToggleGroup>`,
+        preview: <ToggleGroupMultipleDemo />,
+      },
+      {
+        title: 'Validation, required and disabled group',
+        description:
+          'An error replaces the description, renders with role="alert" and marks every item invalid. A disabled group dims and disables all of its items.',
+        code: `<ToggleGroup
+  label="Visibility"
+  description="Who can see this workspace."
+  error="Choose who can open this workspace."
+  required
+>
+  <ToggleGroupItem value="private">Private</ToggleGroupItem>
+  <ToggleGroupItem value="team">Team</ToggleGroupItem>
+  <ToggleGroupItem value="public" disabled>Public</ToggleGroupItem>
+</ToggleGroup>
+
+<ToggleGroup label="Legacy mode" variant="segmented" defaultValue="off" disabled>
+  <ToggleGroupItem value="off">Off</ToggleGroupItem>
+  <ToggleGroupItem value="on">On</ToggleGroupItem>
+</ToggleGroup>`,
+        preview: <ToggleGroupStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The group is a <code>FieldGroup</code>: a native <code>&lt;fieldset&gt;</code> named by a{' '}
+          <code>&lt;legend&gt;</code>, with description and error shared through{' '}
+          <code>aria-describedby</code> and rendered as <code>role=&quot;alert&quot;</code> when
+          invalid.
+        </li>
+        <li>
+          Single groups are native radio inputs sharing one name — generated when omitted — which
+          gives one Tab stop, arrow-key selection and roving focus from the browser. Home and End
+          are added by the component and also select the focused item.
+        </li>
+        <li>
+          Multiple groups are native checkboxes: Space toggles, Tab visits each item, and Arrow
+          keys, Home and End move focus between enabled items without changing the selection. Icons
+          are wrapped in <code>aria-hidden</code>; icon-only items need <code>aria-label</code>.
+        </li>
+        <li>
+          <code>required</code> uses native radio validation for single groups. A multiple group
+          with a name uses native at-least-one validation; without a name the requirement is exposed
+          through <code>aria-required</code> so browsers do not demand every item.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root <code>.kern-toggle-group</code> carries <code>data-variant</code> (
+          <code>default</code>, <code>segmented</code>), <code>data-size</code> and{' '}
+          <code>data-orientation</code>; each item label carries <code>data-selected</code> and{' '}
+          <code>data-disabled</code>.
+        </li>
+        <li>
+          The native inputs are visually hidden with <code>kern-sr-only</code>, and all styling
+          hangs off <code>:checked</code>, <code>:focus-visible</code> and <code>aria-invalid</code>{' '}
+          sibling selectors on <code>.kern-toggle-group__content</code>.
+        </li>
+        <li>
+          Default items use <code>--kern-surface</code>, <code>--kern-border</code> and{' '}
+          <code>--kern-accent-soft</code> when selected; the segmented track sits on{' '}
+          <code>--kern-surface-sunken</code> and lifts the active segment with{' '}
+          <code>--kern-shadow-sm</code>. Transitions stop under{' '}
+          <code>prefers-reduced-motion: reduce</code> and focus becomes a system outline in
+          forced-colours mode.
         </li>
       </ul>
     ),

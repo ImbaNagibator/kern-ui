@@ -141,7 +141,7 @@ const FEATURES: Feature[] = [
 const stats = [
   { value: String(CATALOG.length), label: 'components' },
   { value: '0', label: 'runtime dependencies' },
-  { value: '98', label: 'tests' },
+  { value: '134', label: 'tests' },
   { value: 'AA', label: 'WCAG 2.2 target' },
 ];
 
@@ -165,10 +165,6 @@ const accessibilityNotes = [
 ];
 
 const NEXT_UP = [
-  'ToggleGroup',
-  'NumberInput',
-  'PasswordInput',
-  'SearchInput',
   'Popover',
   'DropdownMenu',
   'Select',

@@ -76,6 +76,28 @@ export const CATALOG = [
     source: 'packages/ui/src/components/Input/Input.tsx',
   },
   {
+    slug: 'number-input',
+    name: 'NumberInput',
+    category: 'Forms',
+    summary:
+      'Locale-aware numeric field with stepper buttons, keyboard stepping, bounds and precision.',
+    source: 'packages/ui/src/components/NumberInput/NumberInput.tsx',
+  },
+  {
+    slug: 'password-input',
+    name: 'PasswordInput',
+    category: 'Forms',
+    summary: 'Input with a show/hide toggle, aria-pressed state and an optional Caps Lock hint.',
+    source: 'packages/ui/src/components/PasswordInput/PasswordInput.tsx',
+  },
+  {
+    slug: 'search-input',
+    name: 'SearchInput',
+    category: 'Forms',
+    summary: 'Search field with a search icon, loading spinner, clear button and Enter-to-search.',
+    source: 'packages/ui/src/components/SearchInput/SearchInput.tsx',
+  },
+  {
     slug: 'textarea',
     name: 'Textarea',
     category: 'Forms',
@@ -111,6 +133,14 @@ export const CATALOG = [
     category: 'Forms',
     summary: 'On/off toggle with role="switch", sizes, label positions, loading and Field support.',
     source: 'packages/ui/src/components/Switch/Switch.tsx',
+  },
+  {
+    slug: 'toggle-group',
+    name: 'ToggleGroup',
+    category: 'Forms',
+    summary:
+      'Single or multiple two-state buttons backed by native radios or checkboxes, plus a segmented variant.',
+    source: 'packages/ui/src/components/ToggleGroup/ToggleGroup.tsx',
   },
   {
     slug: 'card',
