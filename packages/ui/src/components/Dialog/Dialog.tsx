@@ -151,7 +151,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   ref,
 ) {
   const context = useDialogContext('DialogContent');
-  const contentRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
   const [contentNode, setContentNode] = useState<HTMLDivElement | null>(null);
   const setContent = useCallback((node: HTMLDivElement | null) => {
     contentRef.current = node;

@@ -58,7 +58,7 @@ export function useFloating(
     matchTriggerWidth = false,
   } = options;
 
-  const floatingRef = useRef<HTMLDivElement>(null);
+  const floatingRef = useRef<HTMLDivElement | null>(null);
   const [floatingElement, setFloatingElement] = useState<HTMLDivElement | null>(null);
   const [result, setResult] = useState<ComputePositionResult | null>(null);
 
