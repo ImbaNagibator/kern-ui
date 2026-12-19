@@ -1,4 +1,82 @@
 {
+  "Accordion": {
+    "description": "Accordion stacks collapsible sections. In `single` mode at most one item is\nopen (set `collapsible` to allow closing it), while `multiple` mode toggles\nitems independently. Triggers are native buttons wired to their regions with\n`aria-expanded` and `aria-controls`.",
+    "props": [
+      {
+        "name": "type",
+        "description": "Selection mode. `single` keeps at most one item open; `multiple` allows any number.\nSelection mode. `multiple` allows any number of items to be open.",
+        "required": false,
+        "type": "\"single\" | \"multiple\"",
+        "defaultValue": "'single'"
+      },
+      {
+        "name": "value",
+        "description": "Controlled open item value, or null when everything is closed.\nControlled open item values.",
+        "required": false,
+        "type": "string | string[] | null",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial open item value for an uncontrolled single accordion.\nInitial open item values for an uncontrolled multiple accordion.",
+        "required": false,
+        "type": "string | string[] | null",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the open item value or null when an item is toggled.\nCalled with the next open item values when an item is toggled.",
+        "required": false,
+        "type": "((value: string | null) => void) | ((value: string[]) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "collapsible",
+        "description": "Allow the open item to be closed again in single mode.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "Disable every item in the accordion.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "Alert": {
+    "description": "Alert shows a prominent message inline with the page. Use `AlertTitle` and\n`AlertDescription` inside it; the root has `role=\"alert\"` by default so\nassistive technology announces it when it appears.",
+    "props": [
+      {
+        "name": "tone",
+        "description": "Semantic colour family for the border, icon and title.",
+        "required": false,
+        "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+        "defaultValue": "neutral"
+      },
+      {
+        "name": "icon",
+        "description": "Decorative icon rendered before the content.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      }
+    ]
+  },
+  "Avatar": {
+    "description": "Avatar is a circular identity badge that shows an image with an initials\nfallback. Compose it from `AvatarImage` and `AvatarFallback`: the fallback is\nshown until the image loads and again if the image fails.",
+    "props": [
+      {
+        "name": "size",
+        "description": "Diameter and fallback text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      }
+    ]
+  },
   "Badge": {
     "description": "",
     "props": [
@@ -6,7 +84,7 @@
         "name": "tone",
         "description": "Semantic colour.",
         "required": false,
-        "type": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"accent\"",
         "defaultValue": "neutral"
       },
       {
@@ -53,7 +131,7 @@
         "name": "variant",
         "description": "Visual emphasis.",
         "required": false,
-        "type": "\"soft\" | \"solid\" | \"outline\" | \"link\" | \"ghost\" | \"destructive\"",
+        "type": "\"link\" | \"soft\" | \"solid\" | \"outline\" | \"ghost\" | \"destructive\"",
         "defaultValue": "solid"
       },
       {
@@ -793,13 +871,6 @@
         "defaultValue": null
       },
       {
-        "name": "variant",
-        "description": "Visual emphasis.",
-        "required": false,
-        "type": "\"soft\" | \"solid\" | \"outline\" | \"link\" | \"ghost\" | \"destructive\"",
-        "defaultValue": "'solid'"
-      },
-      {
         "name": "size",
         "description": "Control height, padding and font size.",
         "required": false,
@@ -812,6 +883,13 @@
         "required": false,
         "type": "boolean",
         "defaultValue": null
+      },
+      {
+        "name": "variant",
+        "description": "Visual emphasis.",
+        "required": false,
+        "type": "\"link\" | \"soft\" | \"solid\" | \"outline\" | \"ghost\" | \"destructive\"",
+        "defaultValue": "'solid'"
       }
     ]
   },
@@ -1053,18 +1131,18 @@
         "defaultValue": null
       },
       {
-        "name": "size",
-        "description": "Control height, padding and text size.",
-        "required": false,
-        "type": "\"sm\" | \"md\" | \"lg\"",
-        "defaultValue": "'md'"
-      },
-      {
         "name": "prefix",
         "description": "Decorative content inside the control before the text, for example an icon or a currency symbol.",
         "required": false,
         "type": "ReactNode",
         "defaultValue": null
+      },
+      {
+        "name": "size",
+        "description": "Control height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "'md'"
       },
       {
         "name": "invalid",
@@ -1499,6 +1577,37 @@
       }
     ]
   },
+  "Separator": {
+    "description": "Separator draws a thin dividing line between groups of content. It renders a\nsemantic `role=\"separator\"` with `aria-orientation` unless `decorative` is set,\nin which case it is hidden from assistive technology.",
+    "props": [
+      {
+        "name": "orientation",
+        "description": "Direction of the dividing line.",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "defaultValue": "horizontal"
+      },
+      {
+        "name": "decorative",
+        "description": "Hide the separator from assistive technology when it is purely visual.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "Skeleton": {
+    "description": "Skeleton is an animated placeholder shown while content loads. Set its width\nand height through style or className; it is hidden from assistive technology\nby default.",
+    "props": [
+      {
+        "name": "rounded",
+        "description": "Corner radius of the placeholder.",
+        "required": false,
+        "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+        "defaultValue": "md"
+      }
+    ]
+  },
   "Spinner": {
     "description": "",
     "props": [
@@ -1600,6 +1709,46 @@
       }
     ]
   },
+  "Tabs": {
+    "description": "Tabs switch between panels of content. It composes `TabsList`, `TabsTrigger`\nand `TabsContent`; triggers use roving tabindex, arrow keys and Home/End move\nbetween enabled triggers (selecting automatically by default), and each panel\nis wired to its trigger with ARIA ids.",
+    "props": [
+      {
+        "name": "value",
+        "description": "Controlled value of the active tab.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial active tab value for an uncontrolled tab set.",
+        "required": false,
+        "type": "string",
+        "defaultValue": ""
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the next active tab value whenever the user selects a tab.",
+        "required": false,
+        "type": "((value: string) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "orientation",
+        "description": "Layout direction used for the tab list and arrow-key navigation.",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "defaultValue": "horizontal"
+      },
+      {
+        "name": "activationMode",
+        "description": "Whether moving focus with arrow keys also selects the tab or waits for Enter/Space.",
+        "required": false,
+        "type": "\"manual\" | \"automatic\"",
+        "defaultValue": "automatic"
+      }
+    ]
+  },
   "Textarea": {
     "description": "",
     "props": [
@@ -1673,7 +1822,7 @@
         "name": "type",
         "description": "Selection mode. `single` behaves like a radio group: exactly one item may be active.\nSelection mode. `multiple` allows any number of active items (checkbox semantics).",
         "required": false,
-        "type": "\"multiple\" | \"single\"",
+        "type": "\"single\" | \"multiple\"",
         "defaultValue": "'single'"
       },
       {

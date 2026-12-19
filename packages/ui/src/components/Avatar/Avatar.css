@@ -1,0 +1,54 @@
+.kern-avatar {
+  --_kern-avatar-size: 2.25rem;
+  --_kern-avatar-font-size: var(--kern-text-xs);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_kern-avatar-size);
+  height: var(--_kern-avatar-size);
+  overflow: hidden;
+  border-radius: var(--kern-radius-full);
+  background-color: var(--kern-surface-sunken);
+  color: var(--kern-text-muted);
+  font-family: var(--kern-font-sans);
+  font-size: var(--_kern-avatar-font-size);
+  font-weight: var(--kern-font-semibold);
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.kern-avatar[data-size='sm'] {
+  --_kern-avatar-size: 1.75rem;
+  --_kern-avatar-font-size: 0.6875rem;
+}
+
+.kern-avatar[data-size='lg'] {
+  --_kern-avatar-size: 2.75rem;
+  --_kern-avatar-font-size: var(--kern-text-sm);
+}
+
+.kern-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kern-avatar__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-transform: uppercase;
+}
+
+@media (forced-colors: active) {
+  .kern-avatar {
+    border: 1px solid CanvasText;
+  }
+}

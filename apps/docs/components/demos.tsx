@@ -55,6 +55,22 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Separator,
+  Skeleton,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   useToast,
   useFieldControl,
   useFieldGroupControl,
@@ -1691,5 +1707,273 @@ export function ToastActionDemo() {
         </ToastTrigger>
       </div>
     </ToastProvider>
+  );
+}
+
+/* Navigation and display */
+
+export function AlertTonesDemo() {
+  return (
+    <div className="demo-stack">
+      <Alert tone="neutral">
+        <AlertTitle>Maintenance window</AlertTitle>
+        <AlertDescription>Monitoring pauses on Sunday 02:00–03:00 UTC.</AlertDescription>
+      </Alert>
+      <Alert tone="info">
+        <AlertTitle>New region available</AlertTitle>
+        <AlertDescription>
+          Asia Pacific (Tokyo) can now be selected for new workspaces.
+        </AlertDescription>
+      </Alert>
+      <Alert tone="success" icon={<CheckIcon />}>
+        <AlertTitle>Domain verified</AlertTitle>
+        <AlertDescription>acme.dev is now being monitored from three regions.</AlertDescription>
+      </Alert>
+      <Alert tone="warning">
+        <AlertTitle>Trial ends in three days</AlertTitle>
+        <AlertDescription>Add a payment method to keep checks running.</AlertDescription>
+      </Alert>
+      <Alert tone="danger">
+        <AlertTitle>Workspace suspended</AlertTitle>
+        <AlertDescription>Checks are paused until the overdue invoice is paid.</AlertDescription>
+      </Alert>
+    </div>
+  );
+}
+
+export function AlertInlineDemo() {
+  return (
+    <div className="demo-stack">
+      <Alert tone="warning">
+        <AlertTitle>Domain verification pending</AlertTitle>
+        <AlertDescription>
+          Add the TXT record we generated to finish verifying acme.dev.
+        </AlertDescription>
+        <div className="demo-row" style={{ marginTop: '0.625rem' }}>
+          <Button size="sm" variant="outline">
+            Re-run check
+          </Button>
+          <Button size="sm" variant="ghost">
+            Copy record
+          </Button>
+        </div>
+      </Alert>
+      <Alert tone="success" role="status">
+        <AlertDescription>Changes saved and published.</AlertDescription>
+      </Alert>
+    </div>
+  );
+}
+
+const AVATAR_IMAGE = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#4f46e5"/><circle cx="48" cy="36" r="16" fill="#ffffff"/><path d="M16 96c4-20 18-30 32-30s28 10 32 30" fill="#ffffff"/></svg>',
+)}`;
+
+const AVATAR_BROKEN = 'data:image/svg+xml,%3Csvg%20broken';
+
+export function AvatarSizesDemo() {
+  return (
+    <div className="demo-row">
+      <Avatar size="sm">
+        <AvatarFallback>AL</AvatarFallback>
+      </Avatar>
+      <Avatar size="md">
+        <AvatarFallback>KZ</AvatarFallback>
+      </Avatar>
+      <Avatar size="lg">
+        <AvatarFallback>MZ</AvatarFallback>
+      </Avatar>
+      <Avatar size="lg">
+        <AvatarFallback>+3</AvatarFallback>
+      </Avatar>
+    </div>
+  );
+}
+
+export function AvatarImageDemo() {
+  return (
+    <div className="demo-row">
+      <Avatar size="lg">
+        <AvatarImage src={AVATAR_IMAGE} alt="Ada Lovelace" />
+        <AvatarFallback>AL</AvatarFallback>
+      </Avatar>
+      <Avatar size="lg">
+        <AvatarImage src={AVATAR_BROKEN} alt="Broken avatar" />
+        <AvatarFallback>BA</AvatarFallback>
+      </Avatar>
+      <Avatar size="lg">
+        <AvatarFallback>NO</AvatarFallback>
+      </Avatar>
+    </div>
+  );
+}
+
+export function SkeletonProfileDemo() {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.875rem',
+        maxWidth: '22rem',
+        padding: '1rem',
+        border: '1px solid var(--kern-border)',
+        borderRadius: 'var(--kern-radius-lg)',
+        backgroundColor: 'var(--kern-surface)',
+      }}
+    >
+      <Skeleton rounded="full" style={{ width: 48, height: 48, flex: 'none' }} />
+      <div className="demo-stack demo-stack--tight" style={{ flex: 1 }}>
+        <Skeleton rounded="md" style={{ width: '45%', height: 14 }} />
+        <Skeleton rounded="md" style={{ width: '70%', height: 12 }} />
+      </div>
+    </div>
+  );
+}
+
+export function SkeletonContentDemo() {
+  return (
+    <div className="demo-stack demo-stack--tight" style={{ maxWidth: '24rem' }}>
+      <Skeleton rounded="md" style={{ width: '100%', height: 12 }} />
+      <Skeleton rounded="md" style={{ width: '92%', height: 12 }} />
+      <Skeleton rounded="md" style={{ width: '76%', height: 12 }} />
+      <div className="demo-row" style={{ marginTop: '0.5rem' }}>
+        <Skeleton rounded="lg" style={{ width: '7rem', height: '2.25rem' }} />
+        <Skeleton rounded="full" style={{ width: '3.5rem', height: '1.25rem' }} />
+      </div>
+    </div>
+  );
+}
+
+export function SeparatorHorizontalDemo() {
+  return (
+    <div className="demo-stack demo-stack--tight" style={{ maxWidth: '24rem' }}>
+      <div className="demo-stack demo-stack--tight">
+        <strong>Account settings</strong>
+        <span className="demo__desc">Manage your profile, email and password.</span>
+      </div>
+      <Separator />
+      <div className="demo-stack demo-stack--tight">
+        <strong>Notifications</strong>
+        <span className="demo__desc">Choose which emails and alerts you receive.</span>
+      </div>
+    </div>
+  );
+}
+
+export function SeparatorVerticalDemo() {
+  return (
+    <div className="demo-row" style={{ height: '2.5rem' }}>
+      <span>Account</span>
+      <Separator orientation="vertical" />
+      <span>Billing</span>
+      <Separator orientation="vertical" decorative />
+      <span>Team</span>
+    </div>
+  );
+}
+
+export function TabsBasicDemo() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList aria-label="Settings">
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="billing" disabled>
+          Billing
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">
+        <Field label="Workspace name" description="Visible in the sidebar and emails.">
+          <Input defaultValue="Acme" />
+        </Field>
+      </TabsContent>
+      <TabsContent value="password">
+        <Field label="New password" description="At least 12 characters.">
+          <Input type="password" placeholder="Enter a new password" />
+        </Field>
+      </TabsContent>
+      <TabsContent value="billing">Billing is managed by the workspace owner.</TabsContent>
+    </Tabs>
+  );
+}
+
+export function TabsVerticalDemo() {
+  return (
+    <Tabs defaultValue="general" orientation="vertical" activationMode="manual">
+      <TabsList aria-label="Workspace settings">
+        <TabsTrigger value="general">General</TabsTrigger>
+        <TabsTrigger value="security">Security</TabsTrigger>
+        <TabsTrigger value="notifications">Notifications</TabsTrigger>
+      </TabsList>
+      <TabsContent value="general">
+        <div className="demo-stack demo-stack--tight">
+          <strong>General</strong>
+          <span className="demo__desc">Workspace name, region and default time zone.</span>
+        </div>
+      </TabsContent>
+      <TabsContent value="security">
+        <div className="demo-stack demo-stack--tight">
+          <strong>Security</strong>
+          <span className="demo__desc">Single sign-on, session length and API tokens.</span>
+        </div>
+      </TabsContent>
+      <TabsContent value="notifications">
+        <div className="demo-stack demo-stack--tight">
+          <strong>Notifications</strong>
+          <span className="demo__desc">Choose who receives outage alerts and weekly reports.</span>
+        </div>
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+export function AccordionSingleDemo() {
+  return (
+    <Accordion defaultValue="what" collapsible>
+      <AccordionItem value="what">
+        <AccordionTrigger>What is Kern UI?</AccordionTrigger>
+        <AccordionContent>
+          A React component pack with a CSS-first core — accessible, typed and themed with plain
+          custom properties.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="tokens">
+        <AccordionTrigger>Can I customize the theme?</AccordionTrigger>
+        <AccordionContent>
+          Override any --kern-* token on :root or on a subtree, then switch light, dark and system
+          modes with the data-kern-theme attribute.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="legacy" disabled>
+        <AccordionTrigger>Legacy plans</AccordionTrigger>
+        <AccordionContent>Legacy plan settings are no longer available.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+
+export function AccordionMultipleDemo() {
+  return (
+    <Accordion type="multiple" defaultValue={['domains', 'reports']}>
+      <AccordionItem value="domains">
+        <AccordionTrigger>Domain checks</AccordionTrigger>
+        <AccordionContent>
+          DNS, TLS and email records are checked every five minutes from three regions.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="reports">
+        <AccordionTrigger>Weekly reports</AccordionTrigger>
+        <AccordionContent>
+          Client-ready PDF summaries arrive every Monday at 09:00 in your workspace time zone.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="alerts">
+        <AccordionTrigger>Alert channels</AccordionTrigger>
+        <AccordionContent>
+          Route outages to email, SMS or a webhook and escalate when an incident stays open.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }

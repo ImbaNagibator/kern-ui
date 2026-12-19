@@ -1,0 +1,22 @@
+.kern-separator {
+  flex: none;
+  border: 0;
+  background-color: var(--kern-border);
+}
+
+.kern-separator[data-orientation='horizontal'] {
+  width: 100%;
+  height: 1px;
+}
+
+.kern-separator[data-orientation='vertical'] {
+  width: 1px;
+  min-height: 1em;
+  align-self: stretch;
+}
+
+@media (forced-colors: active) {
+  .kern-separator {
+    background-color: CanvasText;
+  }
+}

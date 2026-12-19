@@ -21,7 +21,7 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
 ## Status
 
-**Early preview (v0.1.0).** Twenty-six components are implemented, tested and documented; APIs may still
+**Early preview (v0.1.0).** Thirty-two components are implemented, tested and documented; APIs may still
 change before `1.0`.
 
 Published on npm as [`@kernui/ui`](https://www.npmjs.com/package/@kernui/ui).
@@ -112,6 +112,12 @@ TypeScript source, accessibility notes and theming hooks.
 | [Dialog](https://imbanagibator.github.io/kern-ui/components/dialog/)                | Modal dialog with focus trap, scroll lock and automatic ARIA title/description wiring.        |
 | [Textarea](https://imbanagibator.github.io/kern-ui/components/textarea/)            | Multi-line input with auto-resize and a character counter.                                    |
 | [Card](https://imbanagibator.github.io/kern-ui/components/card/)                    | Composable surface with three elevations, interactive and selected states, and `asChild`.     |
+| [Alert](https://imbanagibator.github.io/kern-ui/components/alert/)                  | Inline message with five semantic tones, optional icon, title and description.                |
+| [Tabs](https://imbanagibator.github.io/kern-ui/components/tabs/)                    | Tabbed panels with roving tabindex, keyboard navigation and automatic or manual activation.   |
+| [Accordion](https://imbanagibator.github.io/kern-ui/components/accordion/)          | Collapsible sections in single (optionally collapsible) or multiple mode.                     |
+| [Avatar](https://imbanagibator.github.io/kern-ui/components/avatar/)                | Circular identity badge with sizes, image loading and an initials fallback.                   |
+| [Skeleton](https://imbanagibator.github.io/kern-ui/components/skeleton/)            | Animated loading placeholder with reduced-motion support and five corner radii.               |
+| [Separator](https://imbanagibator.github.io/kern-ui/components/separator/)          | Horizontal or vertical divider, semantic by default or hidden when decorative.                |
 | [ThemeProvider](https://imbanagibator.github.io/kern-ui/components/theme-provider/) | Light, dark and system themes with persistence and `useTheme`.                                |
 
 <img src="./assets/docs-component.png" alt="Kern UI Button component page" width="100%" />
@@ -191,7 +197,7 @@ Requires Node 22+ and pnpm 10 (Corepack picks the pinned version from `packageMa
 ```bash
 pnpm install
 pnpm dev         # docs site at http://localhost:3000
-pnpm test        # unit and interaction tests (188)
+pnpm test        # unit and interaction tests (211)
 pnpm typecheck
 pnpm lint
 pnpm build

@@ -1,0 +1,54 @@
+.kern-skeleton {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  border-radius: var(--kern-radius-md);
+  background-color: var(--kern-surface-sunken);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--kern-border) 85%, transparent) 50%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  animation: kern-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.kern-skeleton[data-rounded='none'] {
+  border-radius: 0;
+}
+
+.kern-skeleton[data-rounded='sm'] {
+  border-radius: var(--kern-radius-sm);
+}
+
+.kern-skeleton[data-rounded='lg'] {
+  border-radius: var(--kern-radius-lg);
+}
+
+.kern-skeleton[data-rounded='full'] {
+  border-radius: var(--kern-radius-full);
+}
+
+@keyframes kern-skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kern-skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kern-skeleton {
+    border: 1px solid CanvasText;
+  }
+}

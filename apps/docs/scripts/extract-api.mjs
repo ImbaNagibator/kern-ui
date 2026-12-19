@@ -40,6 +40,12 @@ const PUBLIC_COMPONENTS = [
   'Select',
   'Combobox',
   'ToastProvider',
+  'Tabs',
+  'Accordion',
+  'Alert',
+  'Avatar',
+  'Skeleton',
+  'Separator',
 ];
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');

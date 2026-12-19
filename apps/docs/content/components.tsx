@@ -8,6 +8,12 @@ import {
   CardTitle,
 } from '@kernui/ui';
 import {
+  AccordionMultipleDemo,
+  AccordionSingleDemo,
+  AlertInlineDemo,
+  AlertTonesDemo,
+  AvatarImageDemo,
+  AvatarSizesDemo,
   BadgeChipsDemo,
   BadgeDotsDemo,
   BadgeTonesDemo,
@@ -58,12 +64,18 @@ import {
   SearchInputLoadingDemo,
   SearchInputStatesDemo,
   SelectBasicDemo,
+  SeparatorHorizontalDemo,
+  SeparatorVerticalDemo,
+  SkeletonContentDemo,
+  SkeletonProfileDemo,
   SelectStatesDemo,
   SpinnerSizesDemo,
   SwitchBasicDemo,
   SwitchLoadingDemo,
   SwitchSizesDemo,
   SwitchStatesDemo,
+  TabsBasicDemo,
+  TabsVerticalDemo,
   TextareaAutoResizeDemo,
   TextareaFieldDemo,
   ThemePlaygroundDemo,
@@ -2491,6 +2503,515 @@ const [theme, setTheme] = useState('system');
           The overlay fade and panel entrance are removed under{' '}
           <code>prefers-reduced-motion: reduce</code>; forced-colours mode draws system borders and
           focus outlines.
+        </li>
+      </ul>
+    ),
+  },
+
+  alert: {
+    intro:
+      'Alert shows a prominent message inline with the page. It comes in five semantic tones — neutral, info, success, warning and danger — supports an optional decorative icon and composes AlertTitle with AlertDescription. The root renders with role="alert" by default so assistive technology announces it when it appears.',
+    apiComponent: 'Alert',
+    propsNote:
+      'Alert renders a <div> with role="alert" by default; pass role="status" for non-urgent messages. tone selects the colour family and icon renders a decorative icon before the body. AlertTitle and AlertDescription are plain divs with their own classes, so long messages can use paragraphs and actions freely.',
+    demos: [
+      {
+        title: 'Tones, titles and descriptions',
+        description:
+          'Each tone resolves to a semantic token family for its soft background, border and title colour. Icons are optional and hidden from assistive technology.',
+        code: `<Alert tone="info">
+  <AlertTitle>New region available</AlertTitle>
+  <AlertDescription>Asia Pacific (Tokyo) can now be selected for new workspaces.</AlertDescription>
+</Alert>
+
+<Alert tone="success" icon={<CheckIcon />}>
+  <AlertTitle>Domain verified</AlertTitle>
+  <AlertDescription>acme.dev is now being monitored from three regions.</AlertDescription>
+</Alert>
+
+<Alert tone="warning">
+  <AlertTitle>Trial ends in three days</AlertTitle>
+  <AlertDescription>Add a payment method to keep checks running.</AlertDescription>
+</Alert>
+
+<Alert tone="danger">
+  <AlertTitle>Workspace suspended</AlertTitle>
+  <AlertDescription>Checks are paused until the overdue invoice is paid.</AlertDescription>
+</Alert>`,
+        preview: <AlertTonesDemo />,
+      },
+      {
+        title: 'Inline actions and status messages',
+        description:
+          'The body accepts buttons and links after the description. Override role="status" for a polite, non-urgent confirmation.',
+        code: `<Alert tone="warning">
+  <AlertTitle>Domain verification pending</AlertTitle>
+  <AlertDescription>
+    Add the TXT record we generated to finish verifying acme.dev.
+  </AlertDescription>
+  <Button size="sm" variant="outline">Re-run check</Button>
+  <Button size="sm" variant="ghost">Copy record</Button>
+</Alert>
+
+<Alert tone="success" role="status">
+  <AlertDescription>Changes saved and published.</AlertDescription>
+</Alert>`,
+        preview: <AlertInlineDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The root has <code>role=&quot;alert&quot;</code> by default, so screen readers announce it
+          when it appears. Use a plain component for static notices that are always on the page, or
+          pass <code>role=&quot;status&quot;</code> for polite, non-urgent confirmations.
+        </li>
+        <li>
+          Titles should say what happened in words — colour and icons are never the only signal. The{' '}
+          <code>icon</code> slot is wrapped in <code>aria-hidden</code> because it is decorative.
+        </li>
+        <li>
+          Alerts do not move focus. When an alert appears after a form submission, keep the trigger
+          in place and associate the error with the field using Field or{' '}
+          <code>aria-describedby</code> as well.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root carries <code>data-tone</code> (<code>neutral</code>, <code>info</code>,{' '}
+          <code>success</code>, <code>warning</code>, <code>danger</code>); title, description, icon
+          and body have dedicated element classes.
+        </li>
+        <li>
+          Each tone maps to its token family (<code>--kern-info</code>,{' '}
+          <code>--kern-info-soft</code>, and so on) for the border, accent edge, soft background and
+          title colour. Override a token family once to restyle alerts, badges and toasts together.
+        </li>
+        <li>
+          In forced-colours mode the alert swaps to CanvasText borders and a Highlight accent edge
+          so it stays distinguishable.
+        </li>
+      </ul>
+    ),
+  },
+
+  avatar: {
+    intro:
+      'Avatar is a circular identity badge that shows an image with an initials fallback. Compose it from AvatarImage and AvatarFallback: the fallback stays visible while the image loads and takes over again if the image fails, so there is never an empty circle.',
+    apiComponent: 'Avatar',
+    propsNote:
+      'Avatar renders a <span> and accepts HTML attributes; size sets the diameter and the fallback text size. AvatarImage accepts native img attributes — always pass alt — and reacts to load and error events. AvatarFallback accepts span attributes and unmounts once the image has loaded successfully.',
+    demos: [
+      {
+        title: 'Sizes and initials',
+        description:
+          'Three diameters are available. Fallback text is uppercased and centred, so initials or short counts like +3 work well.',
+        code: `<Avatar size="sm">
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+<Avatar size="md">
+  <AvatarFallback>KZ</AvatarFallback>
+</Avatar>
+<Avatar size="lg">
+  <AvatarFallback>MZ</AvatarFallback>
+</Avatar>
+<Avatar size="lg">
+  <AvatarFallback>+3</AvatarFallback>
+</Avatar>`,
+        preview: <AvatarSizesDemo />,
+      },
+      {
+        title: 'Image with fallback and error recovery',
+        description:
+          'The fallback shows while the image loads and stays if it fails: the first avatar loaded, the second image is broken, and the third has no image at all.',
+        code: `<Avatar size="lg">
+  <AvatarImage src="/avatars/ada.png" alt="Ada Lovelace" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+
+<Avatar size="lg">
+  <AvatarImage src="/avatars/missing.png" alt="Broken avatar" />
+  <AvatarFallback>BA</AvatarFallback>
+</Avatar>
+
+<Avatar size="lg">
+  <AvatarFallback>NO</AvatarFallback>
+</Avatar>`,
+        preview: <AvatarImageDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          Always provide a meaningful <code>alt</code> on <code>AvatarImage</code> — the person’s
+          name, not “avatar” or “profile picture”. When the avatar is purely decorative next to a
+          visible name, pass <code>alt=&quot;&quot;</code>.
+        </li>
+        <li>
+          The initials fallback is plain text; once the image loads it is removed from the DOM, so
+          screen readers hear one description rather than a name repeated twice.
+        </li>
+        <li>
+          If an avatar triggers a menu or link, put the interactive element around it and keep its
+          accessible name separate from the image — do not make the avatar itself the only target.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root carries <code>data-size</code> (<code>sm</code>, <code>md</code>, <code>lg</code>
+          ) and sets the diameter through a local CSS variable; images fill the circle with{' '}
+          <code>object-fit: cover</code>.
+        </li>
+        <li>
+          The fallback uses <code>--kern-surface-sunken</code> and <code>--kern-text-muted</code>{' '}
+          with the sans font at semibold weight; override those tokens to match your brand.
+        </li>
+        <li>
+          Forced-colours mode adds a CanvasText border so the circle remains visible on any
+          background.
+        </li>
+      </ul>
+    ),
+  },
+
+  skeleton: {
+    intro:
+      'Skeleton is an animated placeholder shown while content loads. It is a simple div hidden from assistive technology; set its width and height through style or className and pick a corner radius to mirror the shape of the content that will replace it.',
+    apiComponent: 'Skeleton',
+    propsNote:
+      'Skeleton renders a <div> with aria-hidden="true" and accepts standard HTML attributes. width and height come from style or className. rounded picks the corner radius: none, sm, md, lg or full (for circles and pills).',
+    demos: [
+      {
+        title: 'Profile card placeholder',
+        description:
+          'A circular skeleton for an avatar sits beside two lines of text. Match the placeholder to the real layout so content does not jump when it loads.',
+        code: `<div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', maxWidth: '22rem' }}>
+  <Skeleton rounded="full" style={{ width: 48, height: 48, flex: 'none' }} />
+  <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: '0.5rem' }}>
+    <Skeleton rounded="md" style={{ width: '45%', height: 14 }} />
+    <Skeleton rounded="md" style={{ width: '70%', height: 12 }} />
+  </div>
+</div>`,
+        preview: <SkeletonProfileDemo />,
+      },
+      {
+        title: 'Text lines, buttons and badges',
+        description:
+          'Combine radii and heights for different elements: full-width lines for copy, a rounded-lg block for a button and a full pill for a badge.',
+        code: `<div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxWidth: '24rem' }}>
+  <Skeleton rounded="md" style={{ width: '100%', height: 12 }} />
+  <Skeleton rounded="md" style={{ width: '92%', height: 12 }} />
+  <Skeleton rounded="md" style={{ width: '76%', height: 12 }} />
+  <Skeleton rounded="lg" style={{ width: '7rem', height: '2.25rem' }} />
+  <Skeleton rounded="full" style={{ width: '3.5rem', height: '1.25rem' }} />
+</div>`,
+        preview: <SkeletonContentDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          Skeletons are visual only and carry <code>aria-hidden=&quot;true&quot;</code>. They do not
+          announce loading by themselves: put <code>aria-busy=&quot;true&quot;</code> on the region
+          that is loading and use a live region or status message for the outcome.
+        </li>
+        <li>
+          When a skeleton replaces content that takes a long time, keep the loading state readable
+          for screen readers — for example a visually hidden “Loading domains…” text next to the
+          placeholders.
+        </li>
+        <li>
+          Under <code>prefers-reduced-motion: reduce</code> the shimmer stops and the skeleton
+          becomes a static block, so it stays informative without motion.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root carries <code>data-rounded</code>; sizes come from your style or className. The
+          default is a 0.75rem high block with the <code>md</code> radius.
+        </li>
+        <li>
+          The base uses <code>--kern-surface-sunken</code> and the shimmer gradient mixes{' '}
+          <code>--kern-border</code> into the background with <code>background-position</code>{' '}
+          animation.
+        </li>
+        <li>
+          Forced-colours mode adds a CanvasText border so placeholders remain visible when
+          backgrounds are overridden.
+        </li>
+      </ul>
+    ),
+  },
+
+  separator: {
+    intro:
+      'Separator draws a thin dividing line between groups of content. By default it is a semantic role="separator" with aria-orientation; pass decorative when the division is purely visual, and it is hidden from assistive technology while still rendering the line.',
+    apiComponent: 'Separator',
+    propsNote:
+      'Separator renders a <div> and accepts HTML attributes. orientation picks horizontal or vertical. decorative turns the semantic separator into a purely visual divider (role="none" and aria-hidden="true").',
+    demos: [
+      {
+        title: 'Horizontal divider',
+        description: 'Separates groups of content in a column with a subtle 1px border token.',
+        code: `<div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '24rem' }}>
+  <div>
+    <strong>Account settings</strong>
+    <p>Manage your profile, email and password.</p>
+  </div>
+  <Separator />
+  <div>
+    <strong>Notifications</strong>
+    <p>Choose which emails and alerts you receive.</p>
+  </div>
+</div>`,
+        preview: <SeparatorHorizontalDemo />,
+      },
+      {
+        title: 'Vertical divider in a toolbar',
+        description:
+          'In a flex row the vertical separator stretches to the row height; the second one is decorative and only contributes the visual line.',
+        code: `<div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', height: '2.5rem' }}>
+  <span>Account</span>
+  <Separator orientation="vertical" />
+  <span>Billing</span>
+  <Separator orientation="vertical" decorative />
+  <span>Team</span>
+</div>`,
+        preview: <SeparatorVerticalDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          By default the element has <code>role=&quot;separator&quot;</code> and{' '}
+          <code>aria-orientation</code> set to match <code>orientation</code>, so assistive
+          technology can perceive the division between groups.
+        </li>
+        <li>
+          Use <code>decorative</code> when the spacing already communicates the grouping (for
+          example between icon buttons in a toolbar). The element then gets{' '}
+          <code>role=&quot;none&quot;</code> and <code>aria-hidden=&quot;true&quot;</code>.
+        </li>
+        <li>
+          A vertical separator needs a sized cross axis; inside a flex row{' '}
+          <code>align-self: stretch</code> lets it fill the row height. It never adds a tab stop.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root carries <code>kern-separator</code> and <code>data-orientation</code>; horizontal
+          dividers are 1px tall and full width, vertical ones are 1px wide with a minimum height of
+          1em.
+        </li>
+        <li>
+          The line colour is <code>--kern-border</code>; override that token or the element class to
+          make separators stronger or softer.
+        </li>
+        <li>
+          Forced-colours mode swaps the line to CanvasText so it remains visible in high-contrast
+          themes.
+        </li>
+      </ul>
+    ),
+  },
+
+  tabs: {
+    intro:
+      'Tabs switch between panels of content. Compose TabsList, TabsTrigger and TabsContent; triggers use roving tabindex so only the active tab is in the page tab order, Arrow keys and Home/End move between enabled triggers, and each panel is wired to its trigger with aria-controls and aria-labelledby.',
+    apiComponent: 'Tabs',
+    propsNote:
+      'Tabs controls value / defaultValue / onValueChange, orientation (horizontal or vertical) and activationMode (automatic selects as focus moves; manual waits for Enter or Space). TabsList and TabsContent accept div attributes; TabsTrigger accepts button attributes and requires value, which links it to the TabsContent with the same value. Ids are generated automatically.',
+    demos: [
+      {
+        title: 'Horizontal tabs with form panels',
+        description:
+          'The active trigger is selected and in the tab order; others have tabIndex -1. Panel content is hidden when inactive, so focus never lands in an invisible field.',
+        code: `<Tabs defaultValue="account">
+  <TabsList aria-label="Settings">
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value="billing" disabled>Billing</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">
+    <Field label="Workspace name" description="Visible in the sidebar and emails.">
+      <Input defaultValue="Acme" />
+    </Field>
+  </TabsContent>
+  <TabsContent value="password">
+    <Field label="New password" description="At least 12 characters.">
+      <Input type="password" placeholder="Enter a new password" />
+    </Field>
+  </TabsContent>
+  <TabsContent value="billing">Billing is managed by the workspace owner.</TabsContent>
+</Tabs>`,
+        preview: <TabsBasicDemo />,
+      },
+      {
+        title: 'Vertical tabs with manual activation',
+        description:
+          'orientation="vertical" lays the tablist beside the panels. With activationMode="manual", arrow keys move focus and Enter or Space selects the focused tab.',
+        code: `<Tabs defaultValue="general" orientation="vertical" activationMode="manual">
+  <TabsList aria-label="Workspace settings">
+    <TabsTrigger value="general">General</TabsTrigger>
+    <TabsTrigger value="security">Security</TabsTrigger>
+    <TabsTrigger value="notifications">Notifications</TabsTrigger>
+  </TabsList>
+  <TabsContent value="general">Workspace name, region and default time zone.</TabsContent>
+  <TabsContent value="security">Single sign-on, session length and API tokens.</TabsContent>
+  <TabsContent value="notifications">Who receives outage alerts and weekly reports.</TabsContent>
+</Tabs>`,
+        preview: <TabsVerticalDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The list is a <code>role=&quot;tablist&quot;</code> with <code>aria-orientation</code>;
+          triggers are buttons with <code>role=&quot;tab&quot;</code>, <code>aria-selected</code>{' '}
+          and <code>aria-controls</code>, and panels have <code>role=&quot;tabpanel&quot;</code>{' '}
+          with <code>aria-labelledby</code> pointing back at the trigger. Give the tablist an{' '}
+          <code>aria-label</code> or <code>aria-labelledby</code>.
+        </li>
+        <li>
+          Roving tabindex keeps one tab stop per list: the selected trigger has{' '}
+          <code>tabIndex=0</code>, the rest <code>-1</code>. ArrowRight/ArrowLeft (or ArrowDown/Up)
+          wrap between enabled triggers, Home and End jump to the first and last, and disabled tabs
+          are skipped.
+        </li>
+        <li>
+          In the default <code>automatic</code> activation mode moving focus also selects the tab.
+          Use <code>manual</code> when switching panels is expensive, so people can browse tabs and
+          activate one with Enter or Space.
+        </li>
+        <li>
+          Inactive panels are hidden with the native <code>hidden</code> attribute and panels are
+          focusable (<code>tabIndex=0</code>) so keyboard users can scroll long content after the
+          tablist.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root carries <code>kern-tabs</code> and <code>data-orientation</code>; the list sits
+          on <code>--kern-surface-sunken</code> with a border and rounded corners, and each trigger
+          exposes its active state through <code>aria-selected</code>.
+        </li>
+        <li>
+          The active trigger lifts onto <code>--kern-surface</code> with <code>--kern-border</code>{' '}
+          and <code>--kern-shadow-sm</code>; inactive triggers use <code>--kern-text-muted</code>.
+          Focus rings come from <code>--kern-focus-ring</code>.
+        </li>
+        <li>
+          Orientation switches the root, list and layout automatically. Transitions are removed
+          under <code>prefers-reduced-motion: reduce</code>, and forced-colours mode outlines
+          focused and selected triggers.
+        </li>
+      </ul>
+    ),
+  },
+
+  accordion: {
+    intro:
+      'Accordion stacks collapsible sections. In single mode at most one item is open — set collapsible to let people close it — while multiple mode toggles items independently. Triggers are native buttons wired to their regions with aria-expanded and aria-controls, so Enter and Space work without custom key handling.',
+    apiComponent: 'Accordion',
+    propsNote:
+      'Accordion controls type (single or multiple), value / defaultValue / onValueChange, collapsible (single mode only), disabled and className. In single mode the value is string | null; in multiple mode it is string[]. AccordionItem requires value and accepts disabled; AccordionTrigger and AccordionContent are button and div elements wired with generated ids.',
+    demos: [
+      {
+        title: 'Single collapsible accordion',
+        description:
+          'One item is open at a time. Because collapsible is set, clicking the open trigger closes it; the disabled item stays visible but cannot be opened.',
+        code: `<Accordion defaultValue="what" collapsible>
+  <AccordionItem value="what">
+    <AccordionTrigger>What is Kern UI?</AccordionTrigger>
+    <AccordionContent>
+      A React component pack with a CSS-first core — accessible, typed and themed with plain custom properties.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="tokens">
+    <AccordionTrigger>Can I customize the theme?</AccordionTrigger>
+    <AccordionContent>
+      Override any --kern-* token on :root or on a subtree, then switch light, dark and system modes
+      with the data-kern-theme attribute.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="legacy" disabled>
+    <AccordionTrigger>Legacy plans</AccordionTrigger>
+    <AccordionContent>Legacy plan settings are no longer available.</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+        preview: <AccordionSingleDemo />,
+      },
+      {
+        title: 'Multiple open items',
+        description:
+          'With type="multiple" the value is a string[] and each item toggles independently — useful for FAQs where comparing sections helps.',
+        code: `<Accordion type="multiple" defaultValue={['domains', 'reports']}>
+  <AccordionItem value="domains">
+    <AccordionTrigger>Domain checks</AccordionTrigger>
+    <AccordionContent>DNS, TLS and email records are checked every five minutes from three regions.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="reports">
+    <AccordionTrigger>Weekly reports</AccordionTrigger>
+    <AccordionContent>Client-ready PDF summaries arrive every Monday at 09:00 in your workspace time zone.</AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="alerts">
+    <AccordionTrigger>Alert channels</AccordionTrigger>
+    <AccordionContent>Route outages to email, SMS or a webhook and escalate when an incident stays open.</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+        preview: <AccordionMultipleDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          Triggers are native <code>&lt;button&gt;</code> elements with <code>aria-expanded</code>{' '}
+          and <code>aria-controls</code> pointing at the content region; the region has{' '}
+          <code>role=&quot;region&quot;</code> and <code>aria-labelledby</code> pointing back at the
+          trigger. Enter and Space toggle natively.
+        </li>
+        <li>
+          Closed content uses the native <code>hidden</code> attribute, so it is removed from the
+          accessibility tree and from the tab order while inactive. Moving between open sections is
+          not hijacked — Tab goes through triggers in document order.
+        </li>
+        <li>
+          In single mode clicking the open item keeps it open unless <code>collapsible</code> is
+          set. Use <code>collapsible</code> with no <code>defaultValue</code> to start with every
+          section closed.
+        </li>
+        <li>
+          <code>disabled</code> on the accordion disables every trigger, while <code>disabled</code>{' '}
+          on an item disables only that trigger and marks the item with <code>data-disabled</code>.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root carries <code>kern-accordion</code> and <code>data-disabled</code>; each item
+          wraps a border-bottom and exposes <code>data-state</code> (<code>open</code> or{' '}
+          <code>closed</code>) plus <code>data-disabled</code>.
+        </li>
+        <li>
+          The trigger shows a chevron that rotates via <code>[aria-expanded=&apos;true&apos;]</code>
+          . Text uses <code>--kern-text</code>, hover uses <code>--kern-accent</code>, and content
+          uses <code>--kern-text-muted</code>.
+        </li>
+        <li>
+          Open content fades in with a short animation, removed under{' '}
+          <code>prefers-reduced-motion: reduce</code>. Forced-colours mode outlines the focused
+          trigger.
         </li>
       </ul>
     ),

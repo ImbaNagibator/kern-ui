@@ -44,7 +44,7 @@ export function AddDomainCard() {
 `NumberInput`, `PasswordInput`, `SearchInput`, `Textarea`, `Checkbox`, `CheckboxGroup`, `Radio`,
 `RadioGroup`, `Switch`, `ToggleGroup`, `Select`, `Combobox`, `Card`, `Badge`, `ThemeProvider`,
 `Popover`, `Tooltip`, `DropdownMenu`, `Dialog` and `Toast` (`ToastProvider`, `useToast`,
-`ToastTrigger`).
+`ToastTrigger`), `Tabs`, `Accordion`, `Alert`, `Avatar`, `Skeleton` and `Separator`.
 
 Everything is themed with `--kern-*` custom properties, so light, dark and system modes work out of
 the box and a handful of overrides on `:root` make the pack yours.

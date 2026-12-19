@@ -24,3 +24,9 @@
 @import '../components/Select/Select.css';
 @import '../components/Combobox/Combobox.css';
 @import '../components/Toast/Toast.css';
+@import '../components/Tabs/Tabs.css';
+@import '../components/Accordion/Accordion.css';
+@import '../components/Alert/Alert.css';
+@import '../components/Avatar/Avatar.css';
+@import '../components/Skeleton/Skeleton.css';
+@import '../components/Separator/Separator.css';

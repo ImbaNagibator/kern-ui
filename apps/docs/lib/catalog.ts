@@ -4,6 +4,8 @@ export const CATEGORIES = [
   'Feedback',
   'Forms',
   'Overlays',
+  'Navigation',
+  'Display',
   'Layout',
 ] as const;
 
@@ -61,6 +63,14 @@ export const CATALOG = [
     summary:
       'ToastProvider and useToast for stacked, auto-dismissing notifications with actions and tones.',
     source: 'packages/ui/src/components/Toast/Toast.tsx',
+  },
+  {
+    slug: 'alert',
+    name: 'Alert',
+    category: 'Feedback',
+    summary:
+      'Inline message with five semantic tones, optional icon, title and description and role="alert".',
+    source: 'packages/ui/src/components/Alert/Alert.tsx',
   },
   {
     slug: 'field',
@@ -204,6 +214,44 @@ export const CATALOG = [
     summary:
       'Modal dialog with focus trap, scroll lock, Escape and overlay dismissal, ARIA title wiring and focus return.',
     source: 'packages/ui/src/components/Dialog/Dialog.tsx',
+  },
+  {
+    slug: 'tabs',
+    name: 'Tabs',
+    category: 'Navigation',
+    summary:
+      'Tabbed panels with roving tabindex, arrow-key navigation, automatic or manual activation and ARIA wiring.',
+    source: 'packages/ui/src/components/Tabs/Tabs.tsx',
+  },
+  {
+    slug: 'accordion',
+    name: 'Accordion',
+    category: 'Navigation',
+    summary:
+      'Collapsible sections in single (optionally collapsible) or multiple mode with aria-expanded and region wiring.',
+    source: 'packages/ui/src/components/Accordion/Accordion.tsx',
+  },
+  {
+    slug: 'avatar',
+    name: 'Avatar',
+    category: 'Display',
+    summary:
+      'Circular identity badge with an image, sizes and an initials fallback for loading or errors.',
+    source: 'packages/ui/src/components/Avatar/Avatar.tsx',
+  },
+  {
+    slug: 'skeleton',
+    name: 'Skeleton',
+    category: 'Display',
+    summary: 'Animated loading placeholder with reduced-motion support and five corner radii.',
+    source: 'packages/ui/src/components/Skeleton/Skeleton.tsx',
+  },
+  {
+    slug: 'separator',
+    name: 'Separator',
+    category: 'Display',
+    summary: 'Horizontal or vertical divider, semantic by default or hidden when decorative.',
+    source: 'packages/ui/src/components/Separator/Separator.tsx',
   },
   {
     slug: 'card',
