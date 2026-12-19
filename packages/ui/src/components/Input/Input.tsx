@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { composeRefs } from '../../utils/composeRefs';
 import { cx } from '../../utils/cx';
-import { useFieldControl } from '../Field/Field';
+import { useFieldControl } from '../Field/context';
 
 export type InputSize = 'sm' | 'md' | 'lg';
 
