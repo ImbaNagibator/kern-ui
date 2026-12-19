@@ -1,0 +1,430 @@
+{
+  "Badge": {
+    "description": "",
+    "props": [
+      {
+        "name": "tone",
+        "description": "Semantic colour.",
+        "required": false,
+        "type": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+        "defaultValue": "neutral"
+      },
+      {
+        "name": "variant",
+        "description": "Fill style.",
+        "required": false,
+        "type": "\"soft\" | \"solid\" | \"outline\"",
+        "defaultValue": "soft"
+      },
+      {
+        "name": "size",
+        "description": "Badge height and font size.",
+        "required": false,
+        "type": "\"sm\" | \"md\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "dot",
+        "description": "Show a small status dot before the label. It inherits the tone colour.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onRemove",
+        "description": "When provided, renders a remove button after the label — useful for filter\nchips and multi-select values.",
+        "required": false,
+        "type": "(() => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "removeLabel",
+        "description": "Accessible label for the remove button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Remove"
+      }
+    ]
+  },
+  "Button": {
+    "description": "",
+    "props": [
+      {
+        "name": "variant",
+        "description": "Visual emphasis.",
+        "required": false,
+        "type": "\"soft\" | \"solid\" | \"outline\" | \"link\" | \"ghost\" | \"destructive\"",
+        "defaultValue": "solid"
+      },
+      {
+        "name": "size",
+        "description": "Control height, padding and font size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "asChild",
+        "description": "Render the single child element instead of a `<button>`, merging the\nbutton's props, styles and behaviour into it. Handy for links that should\nlook like buttons. The child owns the content, so icon and spinner slots\nare not injected in this mode.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "loading",
+        "description": "Marks the action as in flight: shows a spinner, sets `aria-busy` and\nblocks clicks. Native buttons are also disabled while loading.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "leftIcon",
+        "description": "Decorative icon rendered before the label.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "rightIcon",
+        "description": "Decorative icon rendered after the label.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "fullWidth",
+        "description": "Stretch the button to the width of its container.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "Card": {
+    "description": "",
+    "props": [
+      {
+        "name": "variant",
+        "description": "Surface treatment.",
+        "required": false,
+        "type": "\"outline\" | \"elevated\" | \"sunken\"",
+        "defaultValue": "elevated"
+      },
+      {
+        "name": "interactive",
+        "description": "Marks the whole card as interactive: pointer cursor, hover elevation and a\nfocus-visible ring. Use it when the card itself is clickable, or together\nwith `asChild` to render a link or button.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "selected",
+        "description": "Highlights the card as selected, for example inside a picker.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "flush",
+        "description": "Removes the inner padding so media or tables can span edge to edge.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "asChild",
+        "description": "Render the single child element instead of a `<div>`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "CardHeader": {
+    "description": "",
+    "props": []
+  },
+  "CardTitle": {
+    "description": "",
+    "props": [
+      {
+        "name": "asChild",
+        "description": "Render the single child element (for example `<h2>`) instead of the default `<h3>`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "CardDescription": {
+    "description": "",
+    "props": []
+  },
+  "CardContent": {
+    "description": "",
+    "props": []
+  },
+  "CardFooter": {
+    "description": "",
+    "props": []
+  },
+  "Field": {
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "description": "Visible label text. The label is associated with the control automatically.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown below the control. Hidden while an error is present.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. When set, the field becomes invalid and the message replaces the description.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "required",
+        "description": "Marks the control as required and appends an asterisk to the label.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "Disables the control and dims the field.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "hideLabel",
+        "description": "Keep the label available to screen readers but hide it visually.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "children",
+        "description": "The control. `Input`, `Textarea` and anything using `useFieldControl` pick the field up automatically.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "id",
+        "description": "Id for the control. Generated when omitted.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the field wrapper.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "Label": {
+    "description": "",
+    "props": [
+      {
+        "name": "required",
+        "description": "Adds a decorative asterisk and marks the field as required for assistive technology.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "IconButton": {
+    "description": "",
+    "props": [
+      {
+        "name": "label",
+        "description": "Accessible name for the action. Applied as `aria-label` — icon-only buttons have no visible text.",
+        "required": true,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "The icon to render. It is treated as decorative and hidden from assistive technology.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "variant",
+        "description": "Visual emphasis.",
+        "required": false,
+        "type": "\"soft\" | \"solid\" | \"outline\" | \"link\" | \"ghost\" | \"destructive\"",
+        "defaultValue": "'solid'"
+      },
+      {
+        "name": "size",
+        "description": "Control height, padding and font size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "'md'"
+      },
+      {
+        "name": "loading",
+        "description": "Marks the action as in flight: shows a spinner, sets `aria-busy` and\nblocks clicks. Native buttons are also disabled while loading.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      }
+    ]
+  },
+  "Input": {
+    "description": "",
+    "props": [
+      {
+        "name": "size",
+        "description": "Control height, padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the control as invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "prefix",
+        "description": "Decorative content inside the control before the text, for example an icon or a currency symbol.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "suffix",
+        "description": "Decorative content inside the control after the text.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "clearable",
+        "description": "Show a clear button while the input has a value. With a controlled `value`,\npair it with `onClear` and reset the value there.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onClear",
+        "description": "Called when the clear button is pressed. Uncontrolled inputs are emptied automatically.",
+        "required": false,
+        "type": "(() => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "clearLabel",
+        "description": "Accessible label for the clear button.",
+        "required": false,
+        "type": "string",
+        "defaultValue": "Clear"
+      }
+    ]
+  },
+  "Spinner": {
+    "description": "",
+    "props": [
+      {
+        "name": "size",
+        "description": "Visual diameter of the indicator.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\" | \"xs\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "label",
+        "description": "Text announced to assistive technology. Defaults to `Loading`. Pass `null`\nwhen the spinner is purely decorative — for example next to a label that\nalready says what is happening.",
+        "required": false,
+        "type": "string | null",
+        "defaultValue": "Loading"
+      }
+    ]
+  },
+  "Textarea": {
+    "description": "",
+    "props": [
+      {
+        "name": "size",
+        "description": "Control padding and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the control as invalid. Overrides the state inherited from a `Field`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "autoResize",
+        "description": "Grow and shrink the textarea with its content instead of showing a resize handle.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "showCount",
+        "description": "Show a character counter. Pair with `maxLength` to display `typed / limit`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      }
+    ]
+  },
+  "ThemeProvider": {
+    "description": "Applies the Kern UI theme to the document and exposes it through `useTheme`.\nThe provider writes `data-kern-theme` on `<html>`, which is all the bundled\nstylesheet needs to switch between light and dark tokens.",
+    "props": [
+      {
+        "name": "theme",
+        "description": "Controlled theme. When provided, the provider does not manage the value itself.",
+        "required": false,
+        "type": "\"light\" | \"dark\" | \"system\"",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultTheme",
+        "description": "Initial theme for uncontrolled usage. Defaults to `system`.",
+        "required": false,
+        "type": "\"light\" | \"dark\" | \"system\"",
+        "defaultValue": "system"
+      },
+      {
+        "name": "onThemeChange",
+        "description": "Called whenever `setTheme` is invoked, in both controlled and uncontrolled modes.",
+        "required": false,
+        "type": "((theme: Theme) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "storageKey",
+        "description": "localStorage key used to remember the user's choice. Pass `null` to keep\nthe theme in memory only.",
+        "required": false,
+        "type": "string | null",
+        "defaultValue": "kern-theme"
+      }
+    ]
+  }
+}
