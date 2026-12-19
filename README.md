@@ -7,6 +7,7 @@
 Accessible, typed and fully styled out of the box — themed with plain CSS custom properties.
 No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
+[![npm version](https://img.shields.io/npm/v/@kernui/ui.svg?label=@kernui/ui)](https://www.npmjs.com/package/@kernui/ui)
 [![CI](https://github.com/ImbaNagibator/kern-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/kern-ui/actions/workflows/ci.yml)
 [![Docs](https://github.com/ImbaNagibator/kern-ui/actions/workflows/docs.yml/badge.svg)](https://github.com/ImbaNagibator/kern-ui/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
@@ -43,6 +44,7 @@ primitives that leave every state to you. Kern UI sits in between:
 
 ```bash
 pnpm add @kernui/ui
+# npm install @kernui/ui · yarn add @kernui/ui · bun add @kernui/ui
 ```
 
 ```tsx
@@ -151,9 +153,9 @@ markup like `<section data-kern-theme="dark">` works on its own, without the pro
 ## Sibling project: Kern Datepicker
 
 Need dates, ranges and time zones? [Kern Datepicker](https://github.com/ImbaNagibator/kern-datepicker)
-lives in its own repository: a dependency-free date and time picker toolkit with a pure TypeScript
-engine already shipping. It speaks the same `--kern-*` tokens, so it inherits your Kern UI theme
-automatically.
+lives in its own repository: a dependency-free toolkit with `Calendar` and `DatePicker` components
+on top of a pure TypeScript engine. It speaks the same `--kern-*` tokens, so it inherits your Kern
+UI theme automatically.
 
 ## Repository layout
 

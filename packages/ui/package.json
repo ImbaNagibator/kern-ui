@@ -1,17 +1,21 @@
 {
   "name": "@kernui/ui",
   "version": "0.1.0",
-  "description": "Batteries-included React components with a CSS-first theming layer.",
+  "description": "Batteries-included React components with a CSS-first core: accessible, typed, zero runtime dependencies and themed with --kern-* custom properties.",
   "keywords": [
     "react",
+    "react-components",
     "ui",
     "components",
     "design-system",
-    "css",
+    "design-tokens",
+    "css-variables",
+    "theming",
     "accessibility",
+    "a11y",
     "typescript"
   ],
-  "homepage": "https://github.com/ImbaNagibator/kern-ui#readme",
+  "homepage": "https://imbanagibator.github.io/kern-ui/",
   "bugs": {
     "url": "https://github.com/ImbaNagibator/kern-ui/issues"
   },

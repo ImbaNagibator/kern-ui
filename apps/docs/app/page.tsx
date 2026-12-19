@@ -5,12 +5,7 @@ import { CodeBlock } from '../components/CodeBlock';
 import { Swatches } from '../components/Swatches';
 import { CATALOG } from '../lib/catalog';
 
-const installSnippet = `# @kernui/ui is not on npm yet — build the package from the repository
-git clone https://github.com/ImbaNagibator/kern-ui.git
-cd kern-ui && pnpm install && pnpm build
-
-# package.json of your app
-"dependencies": { "@kernui/ui": "file:../kern-ui/packages/ui" }
+const installSnippet = `pnpm add @kernui/ui
 
 // app/layout.tsx
 import { ThemeProvider } from '@kernui/ui';
@@ -194,7 +189,7 @@ export default function HomePage() {
         <div className="docs-container docs-hero__inner">
           <span className="docs-eyebrow">
             <span className="docs-eyebrow__dot" aria-hidden="true" />
-            Early preview · v0.1.0 · npm release coming · MIT
+            Early preview · v0.1.0 · available on npm · MIT
           </span>
           <h1 className="docs-hero__title">
             React components with a <span className="docs-hero__accent">CSS-first core</span>
@@ -220,15 +215,6 @@ export default function HomePage() {
             label="terminal + app/layout.tsx"
             code={installSnippet}
           />
-          <p className="docs-hero__note">
-            <Badge tone="warning" variant="soft" size="sm">
-              Heads-up
-            </Badge>
-            <span>
-              @kernui/ui is not published to npm yet. The snippet above links the built package
-              straight from the repository; an npm release is on the roadmap.
-            </span>
-          </p>
         </div>
       </section>
 
