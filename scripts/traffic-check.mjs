@@ -118,7 +118,7 @@ async function main() {
           const assets = assetPaths(result.html);
           let assetBytes = 0;
           for (const path of assets) {
-            const response = await fetch(new URL(path, SITE_URL), {
+            const response = await fetch(new URL(`${BASE_PATH}${path}`, SITE_URL), {
               signal: AbortSignal.timeout(15_000),
             });
             if (response.status !== 200) fail(`asset ${path} returned HTTP ${response.status}`);
