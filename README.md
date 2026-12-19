@@ -32,7 +32,7 @@ Kern UI is being assembled in waves. Items get checked off as they land on `main
 
 - [x] Design tokens and `ThemeProvider`
 - [x] `Button`, `IconButton`, `Spinner`
-- [ ] `Input`, `Textarea`, `Field`
+- [x] `Input`, `Textarea`, `Field`, `Label`
 - [ ] `Card`, `Badge`
 - [ ] Overlays: `Tooltip`, `Popover`, `Dialog`, `Sheet`, `DropdownMenu`
 - [ ] Feedback: `Toast`, `Alert`
