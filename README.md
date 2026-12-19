@@ -1,50 +1,178 @@
+<div align="center">
+
 # Kern UI
 
-Batteries-included React components with a CSS-first theming layer.
+**Batteries-included React components with a CSS-first core.**
 
-Kern UI is a component pack for React: accessible, typed and fully styled out of the box, but themed
-with plain CSS custom properties (`--kern-*`). No Tailwind lock-in, no runtime CSS-in-JS, no config
-file to babysit — import one stylesheet and start composing.
+Accessible, typed and fully styled out of the box — themed with plain CSS custom properties.
+No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
-**Docs and live examples:** https://imbanagibator.github.io/kern-ui/
+[![CI](https://github.com/ImbaNagibator/kern-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/kern-ui/actions/workflows/ci.yml)
+[![Docs](https://github.com/ImbaNagibator/kern-ui/actions/workflows/docs.yml/badge.svg)](https://github.com/ImbaNagibator/kern-ui/actions/workflows/docs.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Status: early preview](https://img.shields.io/badge/status-early%20preview-orange.svg)](#status)
 
-> **Status: early development.** The repository is being built in the open. APIs will move until
-> `1.0`, so pin exact versions if you are reaching for it today.
+[Documentation](https://imbanagibator.github.io/kern-ui/) · [Components](https://imbanagibator.github.io/kern-ui/components/) · [kern-datepicker](https://github.com/ImbaNagibator/kern-datepicker)
 
-## Why another component pack?
+<img src="./assets/docs-landing.png" alt="Kern UI documentation landing page" width="100%" />
 
-Most kits make you choose between two extremes: a heavy framework that owns your app, or unstyled
-primitives that leave every state (focus, invalid, loading, RTL) to you. Kern UI sits in between:
+</div>
 
-- **Themed by tokens, not by build tools.** Every visual decision goes through a `--kern-*`
-  variable. Override a handful on `:root` and the whole pack follows. Light, dark, system and
-  forced-colors are handled.
-- **Complete states by default.** Hover, active, focus-visible, invalid, loading, disabled and
-  read-only are designed and tested, not left as an exercise.
-- **Ergonomic, typed APIs.** Controlled and uncontrolled modes, `asChild` composition, `ref`
-  forwarding, strict TypeScript.
-- **Accessible first.** Keyboard behaviour follows the WAI-ARIA Authoring Practices, and
-  accessibility checks are part of the test suite.
-- **Small surface, no runtime dependencies.** Plain CSS and React — no CSS-in-JS runtime and no
-  utility library pulled in behind your back.
+## Status
 
-## What is in the box
+**Early preview (v0.1.0).** Ten components are implemented, tested and documented; APIs may still
+change before `1.0`.
 
-Kern UI is being assembled in waves. Items get checked off as they land on `main`:
+> **Not on npm yet.** `@kern-ui/ui` is not published to npm — the npm release is the first item on the
+> [roadmap](#roadmap). Until then, use the package straight from this repository (see
+> [Quick start](#quick-start)).
 
-- [x] Design tokens and `ThemeProvider`
-- [x] `Button`, `IconButton`, `Spinner`
-- [x] `Input`, `Textarea`, `Field`, `Label`
-- [x] `Card`, `Badge`
-- [ ] Overlays: `Tooltip`, `Popover`, `Dialog`, `Sheet`, `DropdownMenu`
-- [ ] Feedback: `Toast`, `Alert`
-- [ ] Navigation: `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`
-- [ ] Advanced: `Combobox`, `Command`, `DataTable`
-- [x] Documentation site with live examples
+## Why Kern UI
 
-Need a date and time picker? It lives in its own repository:
-[kern-datepicker](https://github.com/ImbaNagibator/kern-datepicker). It speaks the same `--kern-*`
-tokens, so it picks up your Kern UI theme automatically.
+Most component kits make you choose between a heavy framework that owns your app and unstyled
+primitives that leave every state to you. Kern UI sits in between:
+
+- **Tokens, not Tailwind.** Every colour, radius and shadow is a `--kern-*` custom property. Override
+  a handful on `:root` — or on a single subtree — and the whole pack follows.
+- **Light, dark, system — without duplication.** Palettes are declared with `light-dark()` and follow
+  `color-scheme`, so one `data-kern-theme` attribute switches the whole tree.
+- **Every state, designed.** Hover, active, focus-visible, invalid, loading, disabled and read-only
+  are styled and tested, not left as an exercise.
+- **Composable, typed APIs.** Controlled and uncontrolled modes, `asChild` composition, forwarded
+  refs, strict TypeScript and a tiny surface with zero runtime dependencies.
+- **Accessibility in the definition of done.** Native elements first, ARIA wiring through context,
+  WCAG 2.2 AA colour tokens, reduced-motion and forced-colours styles.
+
+## Quick start
+
+The package is not on npm yet, so link it from a local checkout:
+
+```bash
+# 1. Clone, install and build the package
+git clone https://github.com/ImbaNagibator/kern-ui.git
+cd kern-ui
+pnpm install
+pnpm build
+```
+
+```jsonc
+// 2. package.json of your app
+{
+  "dependencies": {
+    "@kern-ui/ui": "file:../kern-ui/packages/ui",
+  },
+}
+```
+
+```tsx
+// 3. app/layout.tsx — wrap the app once
+import { ThemeProvider } from '@kern-ui/ui';
+import '@kern-ui/ui/styles.css';
+
+export default function RootLayout({ children }) {
+  return <ThemeProvider>{children}</ThemeProvider>;
+}
+```
+
+Then compose. Components are client-side and tree-shakable, and every import comes from the same
+entry:
+
+```tsx
+import { Button, Card, CardHeader, CardTitle, Field, Input } from '@kern-ui/ui';
+
+export function AddDomainCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Add a domain</CardTitle>
+      </CardHeader>
+      <Field label="Domain" description="Without https://" required>
+        <Input placeholder="example.com" />
+      </Field>
+      <Button type="submit">Start monitoring</Button>
+    </Card>
+  );
+}
+```
+
+## Components
+
+Every component has its own documentation page with live examples, a props table generated from its
+TypeScript source, accessibility notes and theming hooks.
+
+| Component                                                                           | What it does                                                                              |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Button](https://imbanagibator.github.io/kern-ui/components/button/)                | Six variants, three sizes, icons, loading state and `asChild` for links.                  |
+| [IconButton](https://imbanagibator.github.io/kern-ui/components/icon-button/)       | Square icon-only action with a required accessible `label`.                               |
+| [Spinner](https://imbanagibator.github.io/kern-ui/components/spinner/)              | SVG loading indicator in four sizes, announced as a status or decorative.                 |
+| [Badge](https://imbanagibator.github.io/kern-ui/components/badge/)                  | Status label in six tones and three variants, with dots and removable chips.              |
+| [Field](https://imbanagibator.github.io/kern-ui/components/field/)                  | Wires label, description, error, required and disabled state to any control by context.   |
+| [Label](https://imbanagibator.github.io/kern-ui/components/label/)                  | Standalone label with a decorative required indicator.                                    |
+| [Input](https://imbanagibator.github.io/kern-ui/components/input/)                  | Sizes, prefix/suffix slots, invalid state and a clear button.                             |
+| [Textarea](https://imbanagibator.github.io/kern-ui/components/textarea/)            | Multi-line input with auto-resize and a character counter.                                |
+| [Card](https://imbanagibator.github.io/kern-ui/components/card/)                    | Composable surface with three elevations, interactive and selected states, and `asChild`. |
+| [ThemeProvider](https://imbanagibator.github.io/kern-ui/components/theme-provider/) | Light, dark and system themes with persistence and `useTheme`.                            |
+
+<img src="./assets/docs-component.png" alt="Kern UI Button component page" width="100%" />
+
+### A few recipes
+
+**A link that looks like a button**
+
+```tsx
+<Button asChild variant="outline">
+  <a href="/docs">Read the docs</a>
+</Button>
+```
+
+**A form field with validation**
+
+```tsx
+<Field label="Email" error={error} required>
+  <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} />
+</Field>
+```
+
+**A removable filter chip**
+
+```tsx
+<Badge tone="accent" onRemove={() => remove('DNS')} removeLabel="Remove filter: DNS">
+  DNS
+</Badge>
+```
+
+## Theming
+
+Import `@kern-ui/ui/styles.css` once, then override any token — on `:root` for the whole app, or on
+a container to theme a subtree:
+
+```css
+:root {
+  --kern-accent: #0ea5e9;
+  --kern-radius-md: 0.625rem;
+}
+```
+
+`ThemeProvider` writes `data-kern-theme` (`light`, `dark` or `system`) on `<html>` and exposes
+`theme`, `resolvedTheme` and `setTheme` through `useTheme()`. Because tokens follow `color-scheme`,
+markup like `<section data-kern-theme="dark">` works on its own, without the provider.
+
+## Accessibility
+
+- Native `<button>`, `<input>`, `<textarea>` and `<label>` elements wherever possible.
+- `Field` connects labels, descriptions, errors and `aria-invalid` through context, so ids and
+  `aria-describedby` cannot drift apart; caller-provided values are merged, never replaced.
+- Visible `:focus-visible` rings built from tokens, AA contrast in light and dark, and colour is
+  never the only signal.
+- `prefers-reduced-motion` disables or slows animations; forced-colours mode falls back to system
+  outlines and borders.
+
+## Sibling project: Kern Datepicker
+
+Need dates, ranges and time zones? [Kern Datepicker](https://github.com/ImbaNagibator/kern-datepicker)
+lives in its own repository: a dependency-free date and time picker toolkit with a pure TypeScript
+engine already shipping. It speaks the same `--kern-*` tokens, so it inherits your Kern UI theme
+automatically.
 
 ## Repository layout
 
@@ -52,7 +180,7 @@ tokens, so it picks up your Kern UI theme automatically.
 packages/
   ui/          @kern-ui/ui — components, tokens and stylesheets
 apps/
-  docs/        Documentation site (Next.js, static export)
+  docs/        Documentation site (Next.js, static export) with per-component pages
 ```
 
 ## Development
@@ -61,17 +189,37 @@ Requires Node 22+ and pnpm 10 (Corepack picks the pinned version from `packageMa
 
 ```bash
 pnpm install
-pnpm dev         # docs site with live examples
-pnpm test        # unit and interaction tests
+pnpm dev         # docs site at http://localhost:3000
+pnpm test        # unit and interaction tests (63)
 pnpm typecheck
 pnpm lint
 pnpm build
 ```
 
+Documentation is a first-class part of the codebase:
+
+- Component pages live in `apps/docs/content/components.tsx`; their live previews are in
+  `apps/docs/components/demos.tsx`.
+- Props tables are generated from the TypeScript sources — run `pnpm --filter @kern-ui/docs api` (or
+  any docs build) after changing a public prop or its JSDoc.
+
 ## Contributing
 
-Issues and pull requests are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before
-opening a PR — it covers branch naming, commit style and what a component PR is expected to include.
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) first — it covers
+branch naming, commit style, the accessibility checklist and what a component PR is expected to
+include.
+
+## Roadmap
+
+- [x] Design tokens (`--kern-*`), `ThemeProvider` and `useTheme`
+- [x] `Button`, `IconButton`, `Spinner`
+- [x] `Field`, `Label`, `Input`, `Textarea`
+- [x] `Card`, `Badge`
+- [x] Per-component documentation with generated props tables
+- [ ] Publish `@kern-ui/ui` to npm
+- [ ] Overlays: `Tooltip`, `Popover`, `Dialog`, `AlertDialog`, `Sheet`, `DropdownMenu`
+- [ ] Feedback and navigation: `Toast`, `Alert`, `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`
+- [ ] Advanced: `Combobox`, `Command`, `DataTable`
 
 ## License
 
