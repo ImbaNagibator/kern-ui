@@ -48,10 +48,10 @@ jobs:
         run: pnpm build
 
       - name: Check package exports and type declarations
-        run: pnpm --filter @kern-ui/ui run check:package
+        run: pnpm --filter @kernui/ui run check:package
 
       - name: Check bundle size budget
-        run: pnpm --filter @kern-ui/ui run size
+        run: pnpm --filter @kernui/ui run size
 
   compat:
     name: React 18 compatibility
@@ -77,12 +77,12 @@ jobs:
           # pnpm treats CI=true as --frozen-lockfile, which blocks `pnpm add`.
           npm_config_frozen_lockfile: 'false'
         run: >-
-          pnpm --filter @kern-ui/ui add -D
+          pnpm --filter @kernui/ui add -D
           react@18.3.1 react-dom@18.3.1
           @types/react@18.3.33 @types/react-dom@18.3.7
 
       - name: Test against React 18
-        run: pnpm --filter @kern-ui/ui test
+        run: pnpm --filter @kernui/ui test
 
       - name: Typecheck against React 18
-        run: pnpm --filter @kern-ui/ui typecheck
+        run: pnpm --filter @kernui/ui typecheck

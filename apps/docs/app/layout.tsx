@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { ThemeProvider } from '@kern-ui/ui';
-import '@kern-ui/ui/styles.css';
+import { ThemeProvider } from '@kernui/ui';
+import '@kernui/ui/styles.css';
 import './globals.css';
 import { SiteHeader } from '../components/SiteHeader';
 import { SITE_URL } from '../lib/site';

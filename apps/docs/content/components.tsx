@@ -6,7 +6,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@kern-ui/ui';
+} from '@kernui/ui';
 import {
   BadgeChipsDemo,
   BadgeDotsDemo,
@@ -44,7 +44,7 @@ export const COMPONENT_CONTENT: ComponentContentMap = {
         title: 'Switch themes at runtime',
         description:
           'theme is the requested value; resolvedTheme is what is in effect once system has been evaluated.',
-        code: `import { useTheme } from '@kern-ui/ui';
+        code: `import { useTheme } from '@kernui/ui';
 
 function ThemeSwitch() {
   const { theme, resolvedTheme, setTheme } = useTheme();
@@ -451,7 +451,7 @@ function ThemeSwitch() {
         title: 'Custom controls with useFieldControl',
         description:
           'Spread the hook result onto any focusable element to join the same label, description, error and required wiring.',
-        code: `import { Field, useFieldControl } from '@kern-ui/ui';
+        code: `import { Field, useFieldControl } from '@kernui/ui';
 
 function TagInput() {
   const { id, 'aria-describedby': describedBy, 'aria-invalid': invalid } = useFieldControl();

@@ -41,7 +41,7 @@ importers:
 
   apps/docs:
     dependencies:
-      '@kern-ui/ui':
+      '@kernui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       next:

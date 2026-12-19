@@ -1,5 +1,5 @@
 {
-  "name": "@kern-ui/ui",
+  "name": "@kernui/ui",
   "version": "0.1.0",
   "description": "Batteries-included React components with a CSS-first theming layer.",
   "keywords": [

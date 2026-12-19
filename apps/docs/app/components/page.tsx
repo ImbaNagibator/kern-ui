@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Card } from '@kern-ui/ui';
+import { Card } from '@kernui/ui';
 import { groupCatalogByCategory } from '../../lib/catalog';
 
 export const metadata: Metadata = {
