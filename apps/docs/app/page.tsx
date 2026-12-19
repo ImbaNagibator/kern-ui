@@ -2,8 +2,15 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@kern-ui/ui';
 import { CodeBlock } from '../components/CodeBlock';
+import { Swatches } from '../components/Swatches';
+import { CATALOG } from '../lib/catalog';
 
-const installSnippet = `pnpm add @kern-ui/ui
+const installSnippet = `# @kern-ui/ui is not on npm yet — build the package from the repository
+git clone https://github.com/ImbaNagibator/kern-ui.git
+cd kern-ui && pnpm install && pnpm build
+
+# package.json of your app
+"dependencies": { "@kern-ui/ui": "file:../kern-ui/packages/ui" }
 
 // app/layout.tsx
 import { ThemeProvider } from '@kern-ui/ui';
@@ -12,6 +19,18 @@ import '@kern-ui/ui/styles.css';
 export default function RootLayout({ children }) {
   return <ThemeProvider>{children}</ThemeProvider>;
 }`;
+
+const tokensSnippet = `/* 1. Import the stylesheet once */
+import '@kern-ui/ui/styles.css';
+
+/* 2. Override any token on :root, or on a subtree to theme a part of the page */
+:root {
+  --kern-accent: #0ea5e9;
+  --kern-radius-md: 0.625rem;
+}
+
+/* 3. Switch themes in markup, or call setTheme() from useTheme() */
+<html data-kern-theme="dark">`;
 
 const usageSnippet = `import { Button, Card, CardHeader, CardTitle, Field, Input } from '@kern-ui/ui';
 
@@ -124,56 +143,29 @@ const FEATURES: Feature[] = [
   },
 ];
 
-const COMPONENTS = [
+const stats = [
+  { value: '10', label: 'components' },
+  { value: '0', label: 'runtime dependencies' },
+  { value: '63', label: 'tests' },
+  { value: 'AA', label: 'WCAG 2.2 target' },
+];
+
+const accessibilityNotes = [
   {
-    name: 'ThemeProvider',
-    href: '/components/theme-provider/',
-    description: 'Light, dark and system themes with persistence.',
+    title: 'Keyboard & focus',
+    text: 'Native controls wherever possible, visible focus rings built from tokens, and overlays that return focus where it came from.',
   },
   {
-    name: 'Button',
-    href: '/components/button/',
-    description: 'Six variants, three sizes, icons, loading and asChild.',
+    title: 'ARIA wiring by context',
+    text: 'Field connects labels, descriptions, errors and invalid state to any control — ids and aria-describedby cannot drift apart.',
   },
   {
-    name: 'IconButton',
-    href: '/components/icon-button/',
-    description: 'Square icon-only action with a required accessible label.',
+    title: 'Contrast in both themes',
+    text: 'Text and status colours meet WCAG 2.2 AA in light and dark, and colour is never the only carrier of meaning.',
   },
   {
-    name: 'Spinner',
-    href: '/components/spinner/',
-    description: 'Four sizes with a status role that can be decorative.',
-  },
-  {
-    name: 'Badge',
-    href: '/components/badge/',
-    description: 'Six tones, three variants, status dots and removable chips.',
-  },
-  {
-    name: 'Field',
-    href: '/components/field/',
-    description: 'Label, description and error wiring for any control.',
-  },
-  {
-    name: 'Label',
-    href: '/components/label/',
-    description: 'Standalone label with an optional required indicator.',
-  },
-  {
-    name: 'Input',
-    href: '/components/input/',
-    description: 'Sizes, prefix and suffix slots, invalid state and clear button.',
-  },
-  {
-    name: 'Textarea',
-    href: '/components/textarea/',
-    description: 'Auto-resize, character counter and Field integration.',
-  },
-  {
-    name: 'Card',
-    href: '/components/card/',
-    description: 'Composition parts, three surfaces, interactive and selected states.',
+    title: 'Motion & forced colours',
+    text: 'prefers-reduced-motion disables or slows animations, and forced-colors mode falls back to system outlines and borders.',
   },
 ];
 
@@ -202,7 +194,7 @@ export default function HomePage() {
         <div className="docs-container docs-hero__inner">
           <span className="docs-eyebrow">
             <span className="docs-eyebrow__dot" aria-hidden="true" />
-            Early preview · v0.1.0 · MIT
+            Early preview · v0.1.0 · npm release coming · MIT
           </span>
           <h1 className="docs-hero__title">
             React components with a <span className="docs-hero__accent">CSS-first core</span>
@@ -228,6 +220,26 @@ export default function HomePage() {
             label="terminal + app/layout.tsx"
             code={installSnippet}
           />
+          <p className="docs-hero__note">
+            <Badge tone="warning" variant="soft" size="sm">
+              Heads-up
+            </Badge>
+            <span>
+              @kern-ui/ui is not published to npm yet. The snippet above links the built package
+              straight from the repository; an npm release is on the roadmap.
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <section className="docs-stats" aria-label="Project facts">
+        <div className="docs-container docs-stats__inner">
+          {stats.map((stat) => (
+            <div className="docs-stats__item" key={stat.label}>
+              <span className="docs-stats__value">{stat.value}</span>
+              <span className="docs-stats__label">{stat.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -249,9 +261,7 @@ export default function HomePage() {
                   <CardTitle>{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p style={{ margin: 0, color: 'var(--kern-text-muted)' }}>
-                    {feature.description}
-                  </p>
+                  <p className="docs-feature__text">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -263,32 +273,33 @@ export default function HomePage() {
         <div className="docs-container">
           <div className="docs-section__head">
             <p className="docs-kicker">In the box</p>
-            <h2 className="docs-section__title">Ten building blocks, each finished properly</h2>
+            <h2 className="docs-section__title">Ten building blocks, each with its own page</h2>
             <p className="docs-section__lead">
-              Every component ships with its stylesheet, types, tests and docs. Click any card to
-              see it in action.
+              Every component comes with live examples, a props table generated from its TypeScript
+              source, accessibility notes and theming hooks. Open one to see how it works.
             </p>
           </div>
-          <ul className="docs-component-list">
-            {COMPONENTS.map((component) => (
-              <li key={component.name}>
+          <ul className="docs-catalog__grid">
+            {CATALOG.map((entry) => (
+              <li key={entry.slug}>
                 <Card asChild interactive variant="outline" className="docs-component-link">
-                  <Link href={component.href}>
-                    <span className="docs-component-link__name">{component.name}</span>
-                    <span className="docs-component-link__desc">{component.description}</span>
+                  <Link href={`/components/${entry.slug}/`}>
+                    <span className="docs-component-link__head">
+                      <span className="docs-component-link__name">{entry.name}</span>
+                      <span className="docs-component-link__arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </span>
+                    <span className="docs-component-link__desc">{entry.summary}</span>
                   </Link>
                 </Card>
               </li>
             ))}
           </ul>
 
-          <div
-            style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}
-          >
-            <p className="demo-label" style={{ margin: 0 }}>
-              Next up
-            </p>
-            <ul className="docs-next-list">
+          <div className="docs-next">
+            <p className="demo-label docs-next__label">Next up</p>
+            <ul className="docs-next__list">
               {NEXT_UP.map((name) => (
                 <li key={name}>
                   <Badge tone="neutral" variant="outline">
@@ -303,12 +314,72 @@ export default function HomePage() {
 
       <section className="docs-section">
         <div className="docs-container">
+          <div className="docs-section__head">
+            <p className="docs-kicker">Theming</p>
+            <h2 className="docs-section__title">One attribute switches the palette</h2>
+            <p className="docs-section__lead">
+              Colours are declared with <code>light-dark()</code> and follow{' '}
+              <code>color-scheme</code>, so a single <code>data-kern-theme</code> value — on{' '}
+              <code>&lt;html&gt;</code> or on any container — switches light, dark and system modes
+              without duplicated stylesheets.
+            </p>
+          </div>
+          <div className="docs-tokens">
+            <div className="docs-tokens__panel">
+              <p className="demo-label">Tokens follow the theme switch in the header</p>
+              <Swatches />
+              <p className="docs-tokens__hint">
+                Override any variable on <code>:root</code> or scope it to a subtree with{' '}
+                <code>data-kern-theme=&quot;dark&quot;</code>. <code>ThemeProvider</code> persists
+                the choice and resolves <code>system</code>.
+              </p>
+            </div>
+            <CodeBlock label="app/theme.css + layout" code={tokensSnippet} />
+          </div>
+        </div>
+      </section>
+
+      <section className="docs-section">
+        <div className="docs-container">
+          <div className="docs-section__head">
+            <p className="docs-kicker">Accessibility</p>
+            <h2 className="docs-section__title">Built into the components, not bolted on</h2>
+            <p className="docs-section__lead">
+              Each component page ends with the specifics — roles, keyboard behaviour, ARIA
+              attributes and focus handling. These are the rules every component follows.
+            </p>
+          </div>
+          <ul className="docs-a11y">
+            {accessibilityNotes.map((note) => (
+              <li className="docs-a11y__item" key={note.title}>
+                <h3 className="docs-a11y__title">{note.title}</h3>
+                <p className="docs-a11y__text">{note.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="docs-section">
+        <div className="docs-container">
+          <div className="docs-section__head">
+            <p className="docs-kicker">Usage</p>
+            <h2 className="docs-section__title">A card in twenty seconds</h2>
+            <p className="docs-section__lead">
+              Components are client-side, tree-shakable and import nothing but React. Wrap your app
+              once in <code>ThemeProvider</code>, then compose.
+            </p>
+          </div>
+          <CodeBlock code={usageSnippet} label="app/add-domain-card.tsx" />
+        </div>
+      </section>
+
+      <section className="docs-section">
+        <div className="docs-container">
           <Card variant="sunken">
             <div className="docs-callout">
               <div className="docs-callout__text">
-                <h2 className="docs-section__title" style={{ fontSize: '1.375rem' }}>
-                  Need a date and time picker?
-                </h2>
+                <h2 className="docs-callout__title">Need a date and time picker?</h2>
                 <p>
                   Kern Datepicker is developed in its own repository: zero date dependencies,
                   presets, time zones, DST-aware and localised. It speaks the same{' '}
@@ -326,20 +397,6 @@ export default function HomePage() {
               </Button>
             </div>
           </Card>
-        </div>
-      </section>
-
-      <section className="docs-section">
-        <div className="docs-container">
-          <div className="docs-section__head">
-            <p className="docs-kicker">Usage</p>
-            <h2 className="docs-section__title">A card in twenty seconds</h2>
-            <p className="docs-section__lead">
-              Components are client-side, tree-shakable and import nothing but React. Wrap your app
-              once in <code>ThemeProvider</code>, then compose.
-            </p>
-          </div>
-          <CodeBlock code={usageSnippet} label="app/add-domain-card.tsx" />
         </div>
       </section>
     </>
