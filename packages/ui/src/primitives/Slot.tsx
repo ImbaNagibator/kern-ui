@@ -5,31 +5,17 @@ import {
   forwardRef,
   isValidElement,
   type HTMLAttributes,
-  type MutableRefObject,
   type ReactElement,
   type ReactNode,
   type Ref,
 } from 'react';
+import { composeRefs } from '../utils/composeRefs';
 
 type AnyProps = Record<string, unknown>;
 
 export interface SlotProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
   [key: string]: unknown;
-}
-
-function setRef<T>(ref: Ref<T> | undefined, value: T | null): void {
-  if (typeof ref === 'function') {
-    ref(value);
-  } else if (ref) {
-    (ref as MutableRefObject<T | null>).current = value;
-  }
-}
-
-function composeRefs<T>(...refs: Array<Ref<T> | undefined>): (node: T | null) => void {
-  return (node) => {
-    for (const ref of refs) setRef(ref, node);
-  };
 }
 
 /**
