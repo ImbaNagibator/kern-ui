@@ -1,10 +1,15 @@
 # @kernui/ui
 
+[![npm version](https://img.shields.io/npm/v/@kernui/ui.svg?label=@kernui/ui)](https://www.npmjs.com/package/@kernui/ui)
+[![CI](https://github.com/ImbaNagibator/kern-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/kern-ui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 Batteries-included React components with a CSS-first core — accessible, typed and free of runtime
 dependencies.
 
 ```bash
 pnpm add @kernui/ui
+# npm install @kernui/ui · yarn add @kernui/ui · bun add @kernui/ui
 ```
 
 ```tsx
