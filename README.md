@@ -15,6 +15,8 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
 [Documentation](https://imbanagibator.github.io/kern-ui/) · [Components](https://imbanagibator.github.io/kern-ui/components/) · [kern-datepicker](https://github.com/ImbaNagibator/kern-datepicker)
 
+<img src="./assets/docs-landing.png" alt="Kern UI documentation landing page" width="100%" />
+
 </div>
 
 ## Status
