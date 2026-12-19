@@ -1,0 +1,137 @@
+/*
+ * Kern UI design tokens.
+ *
+ * Every visual decision in the component pack resolves to one of these custom
+ * properties. Override them on :root — or on any ancestor element to theme a
+ * subtree — without touching a single component selector.
+ *
+ * Colours are declared with `light-dark()` and follow the `color-scheme`
+ * property, which is switched by the `data-kern-theme` attribute:
+ *
+ *   <html data-kern-theme="light">    always light
+ *   <html data-kern-theme="dark">     always dark
+ *   <html data-kern-theme="system">   follows prefers-color-scheme
+ *
+ * You can also set the attribute on a nested element to scope a theme to a
+ * part of the page.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --kern-font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --kern-font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --kern-text-xs: 0.75rem;
+  --kern-text-sm: 0.875rem;
+  --kern-text-md: 1rem;
+  --kern-text-lg: 1.125rem;
+  --kern-text-xl: 1.25rem;
+  --kern-text-2xl: 1.5rem;
+
+  --kern-leading-tight: 1.25;
+  --kern-leading-normal: 1.5;
+
+  --kern-font-regular: 400;
+  --kern-font-medium: 500;
+  --kern-font-semibold: 600;
+
+  /* Radii */
+  --kern-radius-xs: 0.25rem;
+  --kern-radius-sm: 0.375rem;
+  --kern-radius-md: 0.5rem;
+  --kern-radius-lg: 0.75rem;
+  --kern-radius-xl: 1rem;
+  --kern-radius-full: 9999px;
+
+  /* Elevation. `light-dark()` resolves to a <color>, so it is used for the
+   * colour slot of every shadow layer. */
+  --kern-shadow-sm: 0 1px 2px 0 light-dark(rgb(15 15 20 / 0.06), rgb(0 0 0 / 0.4));
+  --kern-shadow-md:
+    0 4px 12px -2px light-dark(rgb(15 15 20 / 0.1), rgb(0 0 0 / 0.5)),
+    0 2px 4px -2px light-dark(rgb(15 15 20 / 0.06), rgb(0 0 0 / 0.35));
+  --kern-shadow-lg:
+    0 16px 40px -12px light-dark(rgb(15 15 20 / 0.18), rgb(0 0 0 / 0.6)),
+    0 4px 12px -4px light-dark(rgb(15 15 20 / 0.08), rgb(0 0 0 / 0.45));
+
+  /* Motion */
+  --kern-duration-fast: 120ms;
+  --kern-duration-base: 180ms;
+  --kern-duration-slow: 280ms;
+  --kern-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --kern-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layering */
+  --kern-z-popover: 40;
+  --kern-z-dialog: 50;
+  --kern-z-toast: 60;
+
+  /* Focus */
+  --kern-focus-ring: light-dark(#4f46e5, #a5b4fc);
+  --kern-focus-ring-width: 3px;
+  --kern-focus-ring-offset: 2px;
+  --kern-ring: 0 0 0 var(--kern-focus-ring-width)
+    color-mix(in srgb, var(--kern-focus-ring) 35%, transparent);
+
+  /* Surfaces */
+  --kern-bg: light-dark(#fafafa, #09090b);
+  --kern-surface: light-dark(#ffffff, #111114);
+  --kern-surface-raised: light-dark(#ffffff, #18181b);
+  --kern-surface-sunken: light-dark(#f4f4f5, #0c0c0f);
+  --kern-border: light-dark(#e4e4e7, #27272a);
+  --kern-border-strong: light-dark(#d4d4d8, #3f3f46);
+  --kern-overlay: light-dark(rgb(9 9 11 / 0.5), rgb(0 0 0 / 0.65));
+
+  /* Text */
+  --kern-text: light-dark(#18181b, #fafafa);
+  --kern-text-muted: light-dark(#52525b, #a1a1aa);
+  --kern-text-faint: light-dark(#71717a, #85858f);
+  --kern-text-inverse: light-dark(#fafafa, #18181b);
+
+  /* Accent */
+  --kern-accent: light-dark(#4f46e5, #818cf8);
+  --kern-accent-hover: light-dark(#4338ca, #a5b4fc);
+  --kern-accent-active: light-dark(#3730a3, #c7d2fe);
+  --kern-accent-soft: light-dark(#eef2ff, rgb(99 102 241 / 0.16));
+  --kern-accent-soft-hover: light-dark(#e0e7ff, rgb(99 102 241 / 0.26));
+  --kern-accent-fg: light-dark(#ffffff, #09090b);
+
+  /* Status colours: solid background, soft background and foreground-on-solid */
+  --kern-danger: light-dark(#dc2626, #f87171);
+  --kern-danger-hover: light-dark(#b91c1c, #fca5a5);
+  --kern-danger-soft: light-dark(#fef2f2, rgb(248 113 113 / 0.14));
+  --kern-danger-fg: light-dark(#ffffff, #18181b);
+
+  --kern-success: light-dark(#15803d, #4ade80);
+  --kern-success-hover: light-dark(#166534, #86efac);
+  --kern-success-soft: light-dark(#f0fdf4, rgb(74 222 128 / 0.14));
+  --kern-success-fg: light-dark(#ffffff, #052e16);
+
+  --kern-warning: light-dark(#b45309, #fbbf24);
+  --kern-warning-hover: light-dark(#92400e, #fcd34d);
+  --kern-warning-soft: light-dark(#fffbeb, rgb(251 191 36 / 0.14));
+  --kern-warning-fg: light-dark(#ffffff, #1c1917);
+
+  --kern-info: light-dark(#1d4ed8, #60a5fa);
+  --kern-info-hover: light-dark(#1e40af, #93c5fd);
+  --kern-info-soft: light-dark(#eff6ff, rgb(96 165 250 / 0.14));
+  --kern-info-fg: light-dark(#ffffff, #0b1220);
+}
+
+/* Theme switching. `color-scheme: light dark` lets the browser resolve
+ * `light-dark()` from the user's system preference without a media query. */
+[data-kern-theme='light'] {
+  color-scheme: light;
+}
+
+[data-kern-theme='dark'] {
+  color-scheme: dark;
+}
+
+[data-kern-theme='system'] {
+  color-scheme: light dark;
+}

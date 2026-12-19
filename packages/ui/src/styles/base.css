@@ -1,0 +1,23 @@
+/* Shared primitives that components rely on. Kept intentionally small so the
+ * pack can be dropped into any reset or CSS framework without collisions. */
+
+.kern-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Windows High Contrast and other forced-colours modes: make sure focus is
+ * still visible when background colours are overridden by the OS. */
+@media (forced-colors: active) {
+  :where([class^='kern-'], [class*=' kern-']):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
