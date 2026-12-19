@@ -1,0 +1,4 @@
+.kern-icon-button {
+  width: var(--_kern-button-height);
+  padding-inline: 0;
+}
