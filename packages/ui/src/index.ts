@@ -27,8 +27,27 @@ export type { IconButtonProps } from './components/IconButton';
 export { Spinner } from './components/Spinner';
 export type { SpinnerProps, SpinnerSize } from './components/Spinner';
 
-export { Field, Label, useFieldControl } from './components/Field';
-export type { FieldControlAriaProps, FieldProps, LabelProps } from './components/Field';
+export {
+  Field,
+  FieldGroup,
+  Label,
+  useFieldControl,
+  useFieldGroupControl,
+} from './components/Field';
+export type {
+  FieldControlAriaProps,
+  FieldGroupControlProps,
+  FieldGroupOrientation,
+  FieldGroupProps,
+  FieldProps,
+  LabelProps,
+} from './components/Field';
+export { Checkbox, CheckboxGroup } from './components/Checkbox';
+export type { CheckboxGroupProps, CheckboxProps, CheckboxSize } from './components/Checkbox';
+export { Radio, RadioGroup } from './components/Radio';
+export type { RadioGroupProps, RadioProps, RadioSize } from './components/Radio';
+export { Switch } from './components/Switch';
+export type { SwitchProps, SwitchSize } from './components/Switch';
 export { Input } from './components/Input';
 export type { InputProps, InputSize } from './components/Input';
 export { Textarea } from './components/Textarea';

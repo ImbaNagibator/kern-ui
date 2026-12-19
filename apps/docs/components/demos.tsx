@@ -10,13 +10,20 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Checkbox,
+  CheckboxGroup,
   Field,
+  FieldGroup,
   IconButton,
   Input,
   Label,
+  Radio,
+  RadioGroup,
   Spinner,
+  Switch,
   Textarea,
   useFieldControl,
+  useFieldGroupControl,
   useTheme,
   type BadgeTone,
   type BadgeVariant,
@@ -435,6 +442,350 @@ export function ThemePlaygroundDemo() {
         theme: <code>{theme}</code> · resolved: <code>{resolvedTheme}</code>
       </p>
       <Swatches tokens={['accent', 'success', 'warning', 'danger', 'surface', 'bg']} />
+    </div>
+  );
+}
+
+/* FieldGroup */
+
+function GroupInput({ label, placeholder }: { label: string; placeholder?: string }) {
+  const group = useFieldGroupControl();
+  return (
+    <input {...group} aria-label={label} className="demo-native-input" placeholder={placeholder} />
+  );
+}
+
+export function FieldGroupCustomDemo() {
+  return (
+    <FieldGroup
+      label="Billing window"
+      description="Invoices are generated inside this window."
+      required
+    >
+      <div className="demo-grid">
+        <GroupInput label="From" placeholder="1st of the month" />
+        <GroupInput label="To" placeholder="Last day of the month" />
+      </div>
+    </FieldGroup>
+  );
+}
+
+export function FieldGroupSwitchesDemo() {
+  return (
+    <FieldGroup label="Privacy" description="Applies to your public profile.">
+      <div className="demo-stack demo-stack--tight">
+        <Switch label="Public profile" description="Anyone can see your domains." />
+        <Switch label="Show email" description="Displayed next to your name." />
+        <Switch label="Search indexing" disabled />
+      </div>
+    </FieldGroup>
+  );
+}
+
+export function FieldGroupValidationDemo() {
+  return (
+    <FieldGroup
+      label="Alert channels"
+      description="Where urgent alerts are sent."
+      error="Choose at least one channel."
+      required
+    >
+      <div className="demo-row">
+        <Checkbox label="Email" />
+        <Checkbox label="SMS" />
+        <Checkbox label="Webhook" disabled />
+      </div>
+    </FieldGroup>
+  );
+}
+
+/* Checkbox */
+
+export function CheckboxBasicDemo() {
+  return (
+    <div className="demo-stack demo-stack--tight">
+      <Checkbox label="Email updates" description="Weekly digest, no spam." defaultChecked />
+      <Checkbox label="Product news" />
+      <Checkbox label="Security alerts" description="Only for new sign-ins." required />
+    </div>
+  );
+}
+
+export function CheckboxSizesDemo() {
+  return (
+    <div className="demo-stack demo-stack--tight">
+      <Checkbox size="sm" label="Small" defaultChecked />
+      <Checkbox size="md" label="Medium" defaultChecked />
+      <Checkbox size="lg" label="Large" defaultChecked />
+    </div>
+  );
+}
+
+const CHECKBOX_CHANNELS = [
+  { value: 'email', label: 'Email' },
+  { value: 'sms', label: 'SMS' },
+  { value: 'push', label: 'Push' },
+];
+
+export function CheckboxSelectAllDemo() {
+  const [selected, setSelected] = useState<string[]>(['email']);
+  const all = CHECKBOX_CHANNELS.length;
+
+  return (
+    <FieldGroup label="Notifications" description="Pick the channels you read.">
+      <div className="demo-check-stack">
+        <Checkbox
+          label="Select all"
+          checked={selected.length === all}
+          indeterminate={selected.length > 0 && selected.length < all}
+          onCheckedChange={(next) =>
+            setSelected(next ? CHECKBOX_CHANNELS.map((channel) => channel.value) : [])
+          }
+        />
+        <div className="demo-check-stack demo-check-stack--nested">
+          {CHECKBOX_CHANNELS.map((channel) => (
+            <Checkbox
+              key={channel.value}
+              label={channel.label}
+              checked={selected.includes(channel.value)}
+              onCheckedChange={(next) =>
+                setSelected((previous) =>
+                  next
+                    ? [...previous, channel.value]
+                    : previous.filter((value) => value !== channel.value),
+                )
+              }
+            />
+          ))}
+        </div>
+      </div>
+    </FieldGroup>
+  );
+}
+
+export function CheckboxStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field
+        label="Accept terms"
+        description="You can withdraw your consent at any time."
+        error="You must accept the terms to continue."
+        required
+      >
+        <Checkbox />
+      </Field>
+      <div className="demo-row">
+        <Checkbox label="Disabled, checked" defaultChecked disabled />
+        <Checkbox label="Disabled" disabled />
+        <Checkbox label="Invalid" invalid defaultChecked />
+      </div>
+    </div>
+  );
+}
+
+/* CheckboxGroup */
+
+const GROUP_CHANNELS = [
+  { value: 'email', label: 'Email', description: 'Release notes and receipts.' },
+  { value: 'sms', label: 'SMS', description: 'Only for security alerts.' },
+  { value: 'push', label: 'Push' },
+];
+
+export function CheckboxGroupBasicDemo() {
+  const [selected, setSelected] = useState(['email']);
+
+  return (
+    <div className="demo-stack">
+      <CheckboxGroup
+        label="Notifications"
+        description="Pick the channels you read."
+        value={selected}
+        onValueChange={setSelected}
+      >
+        {GROUP_CHANNELS.map((channel) => (
+          <Checkbox
+            key={channel.value}
+            value={channel.value}
+            label={channel.label}
+            description={channel.description}
+          />
+        ))}
+      </CheckboxGroup>
+      <p className="demo__desc">
+        value: <code>{JSON.stringify(selected)}</code>
+      </p>
+    </div>
+  );
+}
+
+export function CheckboxGroupHorizontalDemo() {
+  return (
+    <CheckboxGroup
+      label="Deploy targets"
+      orientation="horizontal"
+      defaultValue={['preview', 'production']}
+    >
+      <Checkbox value="preview" label="Preview" />
+      <Checkbox value="staging" label="Staging" disabled />
+      <Checkbox value="production" label="Production" />
+    </CheckboxGroup>
+  );
+}
+
+export function CheckboxGroupErrorDemo() {
+  const [selected, setSelected] = useState<string[]>([]);
+
+  return (
+    <CheckboxGroup
+      label="Alert channels"
+      description="We need at least one place to reach you."
+      error={selected.length === 0 ? 'Choose at least one channel.' : undefined}
+      required
+      value={selected}
+      onValueChange={setSelected}
+    >
+      <Checkbox value="email" label="Email" />
+      <Checkbox value="sms" label="SMS" />
+      <Checkbox value="webhook" label="Webhook" description="POST to your own endpoint." />
+    </CheckboxGroup>
+  );
+}
+
+/* RadioGroup */
+
+export function RadioGroupBasicDemo() {
+  const [plan, setPlan] = useState('pro');
+
+  return (
+    <div className="demo-stack">
+      <RadioGroup
+        label="Plan"
+        description="Change or cancel any time."
+        value={plan}
+        onValueChange={setPlan}
+      >
+        <Radio value="free" label="Free" description="One domain, weekly checks." />
+        <Radio value="pro" label="Pro" description="Ten domains and client reports." />
+        <Radio value="team" label="Team" description="Unlimited domains and SSO." />
+      </RadioGroup>
+      <p className="demo__desc">
+        selected: <code>{plan}</code>
+      </p>
+    </div>
+  );
+}
+
+export function RadioGroupHorizontalDemo() {
+  return (
+    <RadioGroup label="Report format" orientation="horizontal" defaultValue="pdf">
+      <Radio value="csv" label="CSV" />
+      <Radio value="pdf" label="PDF" />
+      <Radio value="json" label="JSON" disabled />
+    </RadioGroup>
+  );
+}
+
+export function RadioGroupStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <RadioGroup
+        label="Workspace region"
+        description="Data stays in the region you choose."
+        error="Pick a region to create the workspace."
+        required
+      >
+        <Radio value="us" label="United States" />
+        <Radio value="eu" label="European Union" />
+        <Radio value="ap" label="Asia Pacific" disabled />
+      </RadioGroup>
+      <RadioGroup label="Legacy mode" defaultValue="off" disabled>
+        <Radio value="off" label="Off" />
+        <Radio value="on" label="On" />
+      </RadioGroup>
+    </div>
+  );
+}
+
+/* Switch */
+
+export function SwitchBasicDemo() {
+  const [digest, setDigest] = useState(true);
+  const [mentions, setMentions] = useState(false);
+
+  return (
+    <div className="demo-stack">
+      <Switch
+        label="Weekly digest"
+        description="A summary of activity every Friday."
+        checked={digest}
+        onCheckedChange={setDigest}
+      />
+      <Switch
+        label="Mention notifications"
+        description="Email me when someone mentions my team."
+        checked={mentions}
+        onCheckedChange={setMentions}
+      />
+      <p className="demo__desc">
+        digest: <code>{String(digest)}</code> · mentions: <code>{String(mentions)}</code>
+      </p>
+    </div>
+  );
+}
+
+export function SwitchSizesDemo() {
+  return (
+    <div className="demo-stack demo-stack--tight">
+      <Switch size="sm" label="Small" defaultChecked />
+      <Switch size="md" label="Medium" defaultChecked />
+      <Switch size="lg" label="Large" defaultChecked />
+      <Switch label="Label before the track" labelPosition="start" defaultChecked />
+    </div>
+  );
+}
+
+export function SwitchLoadingDemo() {
+  const [saving, setSaving] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+
+  const handleChange = (next: boolean) => {
+    setEnabled(next);
+    setSaving(true);
+    window.setTimeout(() => setSaving(false), 1400);
+  };
+
+  return (
+    <div className="demo-stack">
+      <Switch
+        label="Two-factor authentication"
+        description="Require a one-time code at sign-in."
+        checked={enabled}
+        loading={saving}
+        onCheckedChange={handleChange}
+      />
+      <p className="demo__desc">{saving ? 'Saving…' : 'Preference saved.'}</p>
+    </div>
+  );
+}
+
+export function SwitchStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field label="Public profile" description="Anyone can see your domains." required>
+        <Switch />
+      </Field>
+      <Field
+        label="API access"
+        description="Could not update the setting."
+        error="Save failed. Try again."
+      >
+        <Switch defaultChecked />
+      </Field>
+      <div className="demo-row">
+        <Switch label="Disabled" disabled />
+        <Switch label="Disabled, on" defaultChecked disabled />
+        <Switch label="Invalid" invalid defaultChecked />
+      </div>
     </div>
   );
 }
