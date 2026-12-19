@@ -1,7 +1,8 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { Field, useFieldControl } from './Field';
+import { useFieldControl } from './context';
+import { Field } from './Field';
 import { Label } from './Label';
 
 function CustomControl() {
