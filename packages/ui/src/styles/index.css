@@ -5,6 +5,8 @@
 @import '../components/Spinner/Spinner.css';
 @import '../components/Button/Button.css';
 @import '../components/IconButton/IconButton.css';
+@import '../components/Badge/Badge.css';
+@import '../components/Card/Card.css';
 @import '../components/Field/Field.css';
 @import '../components/Input/Input.css';
 @import '../components/Textarea/Textarea.css';
