@@ -1,0 +1,101 @@
+.kern-textarea {
+  --_kern-textarea-padding: 0.625rem 0.75rem;
+  --_kern-textarea-font-size: var(--kern-text-sm);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: var(--_kern-textarea-padding);
+  border: 1px solid var(--kern-border-strong);
+  border-radius: var(--kern-radius-md);
+  background-color: var(--kern-surface);
+  color: var(--kern-text);
+  font-family: var(--kern-font-sans);
+  font-size: var(--_kern-textarea-font-size);
+  cursor: text;
+  transition:
+    border-color var(--kern-duration-fast) var(--kern-ease-standard),
+    box-shadow var(--kern-duration-fast) var(--kern-ease-standard);
+}
+
+.kern-textarea[data-size='sm'] {
+  --_kern-textarea-padding: 0.5rem 0.625rem;
+}
+
+.kern-textarea[data-size='lg'] {
+  --_kern-textarea-padding: 0.75rem 0.875rem;
+  --_kern-textarea-font-size: var(--kern-text-md);
+}
+
+.kern-textarea:focus-within {
+  border-color: var(--kern-accent);
+  box-shadow: var(--kern-ring);
+}
+
+.kern-textarea[data-invalid] {
+  border-color: var(--kern-danger);
+}
+
+.kern-textarea[data-invalid]:focus-within {
+  box-shadow: 0 0 0 var(--kern-focus-ring-width)
+    color-mix(in srgb, var(--kern-danger) 30%, transparent);
+}
+
+.kern-textarea[data-disabled] {
+  background-color: var(--kern-surface-sunken);
+  color: var(--kern-text-muted);
+  cursor: not-allowed;
+}
+
+.kern-textarea__field {
+  width: 100%;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: var(--kern-leading-normal);
+  resize: vertical;
+}
+
+.kern-textarea__field::placeholder {
+  color: var(--kern-text-faint);
+  opacity: 1;
+}
+
+.kern-textarea__field:disabled {
+  cursor: not-allowed;
+  resize: none;
+}
+
+.kern-textarea[data-auto-resize] .kern-textarea__field {
+  overflow: hidden;
+  resize: none;
+}
+
+.kern-textarea__count {
+  align-self: flex-end;
+  color: var(--kern-text-muted);
+  font-size: var(--kern-text-xs);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kern-textarea {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kern-textarea:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}

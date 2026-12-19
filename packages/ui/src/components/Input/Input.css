@@ -1,0 +1,138 @@
+.kern-input {
+  --_kern-input-height: 2.25rem;
+  --_kern-input-padding: 0.75rem;
+  --_kern-input-font-size: var(--kern-text-sm);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--_kern-input-height);
+  padding-inline: var(--_kern-input-padding);
+  border: 1px solid var(--kern-border-strong);
+  border-radius: var(--kern-radius-md);
+  background-color: var(--kern-surface);
+  color: var(--kern-text);
+  font-family: var(--kern-font-sans);
+  font-size: var(--_kern-input-font-size);
+  cursor: text;
+  transition:
+    border-color var(--kern-duration-fast) var(--kern-ease-standard),
+    box-shadow var(--kern-duration-fast) var(--kern-ease-standard);
+}
+
+.kern-input[data-size='sm'] {
+  --_kern-input-height: 2rem;
+  --_kern-input-padding: 0.625rem;
+}
+
+.kern-input[data-size='lg'] {
+  --_kern-input-height: 2.75rem;
+  --_kern-input-padding: 0.875rem;
+  --_kern-input-font-size: var(--kern-text-md);
+}
+
+.kern-input:focus-within {
+  border-color: var(--kern-accent);
+  box-shadow: var(--kern-ring);
+}
+
+.kern-input[data-invalid] {
+  border-color: var(--kern-danger);
+}
+
+.kern-input[data-invalid]:focus-within {
+  box-shadow: 0 0 0 var(--kern-focus-ring-width)
+    color-mix(in srgb, var(--kern-danger) 30%, transparent);
+}
+
+.kern-input[data-disabled] {
+  background-color: var(--kern-surface-sunken);
+  color: var(--kern-text-muted);
+  cursor: not-allowed;
+}
+
+.kern-input__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: var(--kern-leading-normal);
+}
+
+.kern-input__field::placeholder {
+  color: var(--kern-text-faint);
+  opacity: 1;
+}
+
+.kern-input__field:disabled {
+  cursor: not-allowed;
+}
+
+.kern-input__affix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--kern-text-muted);
+  pointer-events: none;
+}
+
+.kern-input__affix > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.kern-input__clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kern-radius-full);
+  background-color: var(--kern-surface-sunken);
+  color: var(--kern-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--kern-duration-fast) var(--kern-ease-standard),
+    color var(--kern-duration-fast) var(--kern-ease-standard);
+}
+
+.kern-input__clear:hover {
+  background-color: var(--kern-border);
+  color: var(--kern-text);
+}
+
+.kern-input__clear:focus-visible {
+  outline: none;
+  box-shadow: var(--kern-ring);
+}
+
+.kern-input__clear > svg {
+  width: 0.6875rem;
+  height: 0.6875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kern-input,
+  .kern-input__clear {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kern-input:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
