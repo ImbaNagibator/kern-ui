@@ -54,6 +54,22 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Skeleton,
+  Separator,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from '@kernui/ui';
 import api from '../generated/api.json';
 import type { ComponentSlug } from '../lib/catalog';
@@ -458,6 +474,46 @@ const CONTROLS: Record<ComponentSlug, Control[]> = {
       default: 'bottom-right',
     },
   ],
+  alert: [
+    { prop: 'tone', options: ['neutral', 'info', 'success', 'warning', 'danger'], default: 'info' },
+    { prop: 'title', label: 'title', kind: 'text', default: 'Heads up' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Your trial ends in three days.',
+    },
+    { prop: 'icon', label: 'icon (check mark)', default: true },
+  ],
+  avatar: [
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'initials', label: 'fallback text', kind: 'text', default: 'AL' },
+  ],
+  skeleton: [
+    { prop: 'rounded', options: ['none', 'sm', 'md', 'lg', 'full'], default: 'md' },
+    { prop: 'width', label: 'width (css)', kind: 'text', default: '240px' },
+    { prop: 'height', label: 'height (css)', kind: 'text', default: '16px' },
+  ],
+  separator: [
+    { prop: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal' },
+    { prop: 'decorative', default: false },
+  ],
+  tabs: [
+    { prop: 'defaultValue', options: ['account', 'password', 'billing'], default: 'account' },
+    { prop: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal' },
+    { prop: 'activationMode', options: ['automatic', 'manual'], default: 'automatic' },
+  ],
+  accordion: [
+    { prop: 'type', options: ['single', 'multiple'], default: 'single' },
+    { prop: 'collapsible', default: false },
+    {
+      prop: 'defaultValue',
+      label: 'defaultValue (single or comma list)',
+      options: ['none', 'a', 'b', 'a,b'],
+      default: 'a',
+    },
+    { prop: 'disabled', default: false },
+  ],
 };
 
 const SCOPE = {
@@ -512,6 +568,22 @@ const SCOPE = {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Skeleton,
+  Separator,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   ArrowRightIcon,
   CheckIcon,
   DownloadIcon,
@@ -554,6 +626,12 @@ const API_NAMES: Record<ComponentSlug, string> = {
   select: 'Select',
   combobox: 'Combobox',
   toast: 'ToastProvider',
+  alert: 'Alert',
+  avatar: 'Avatar',
+  skeleton: 'Skeleton',
+  separator: 'Separator',
+  tabs: 'Tabs',
+  accordion: 'Accordion',
   card: 'Card',
 };
 
@@ -1098,6 +1176,113 @@ function buildBody(slug: ComponentSlug, v: Record<string, Value>): string {
       );
       return lines.join('\n');
     }
+    case 'alert': {
+      const lines = ['<Alert', ...attr('tone', v.tone)];
+      if (v.icon) lines.push('  icon={<CheckIcon />}');
+      lines.push('>');
+      if (text(v.title)) lines.push(`  <AlertTitle>${text(v.title)}</AlertTitle>`);
+      if (text(v.description)) {
+        lines.push(`  <AlertDescription>${text(v.description)}</AlertDescription>`);
+      }
+      lines.push('</Alert>');
+      return lines.join('\n');
+    }
+    case 'avatar': {
+      const lines = ['<Avatar', ...attr('size', v.size), '>'];
+      const fallback = text(v.initials) || 'AL';
+      if (fallback === 'AL') {
+        lines.push(
+          '  <AvatarImage src="https://github.com/shadcn.png" alt="Ada Lovelace" />',
+          '  <AvatarFallback>AL</AvatarFallback>',
+        );
+      } else {
+        lines.push(`  <AvatarFallback>${fallback}</AvatarFallback>`);
+      }
+      lines.push('</Avatar>');
+      return lines.join('\n');
+    }
+    case 'skeleton': {
+      const width = text(v.width) || '240px';
+      const height = text(v.height) || '16px';
+      return [
+        '<Skeleton',
+        ...attr('rounded', v.rounded),
+        `  style={{ width: ${str(width)}, height: ${str(height)} }}`,
+        '/>',
+      ].join('\n');
+    }
+    case 'separator': {
+      if (v.orientation === 'vertical') {
+        const lines = [
+          '<div style={{ display: "flex", alignItems: "center", gap: "0.75rem", height: "2.5rem" }}>',
+          '  <span>Account</span>',
+          v.decorative
+            ? '  <Separator orientation="vertical" decorative />'
+            : '  <Separator orientation="vertical" />',
+          '  <span>Billing</span>',
+          '</div>',
+        ];
+        return lines.join('\n');
+      }
+      const lines = [
+        '<div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", width: "18rem" }}>',
+        '  <span>Account settings</span>',
+        v.decorative ? '  <Separator decorative />' : '  <Separator />',
+        '  <span>Notifications</span>',
+        '</div>',
+      ];
+      return lines.join('\n');
+    }
+    case 'tabs': {
+      return [
+        '<Tabs',
+        `  defaultValue=${str(v.defaultValue)}`,
+        ...attr('orientation', v.orientation),
+        ...attr('activationMode', v.activationMode),
+        '>',
+        '  <TabsList aria-label="Settings">',
+        '    <TabsTrigger value="account">Account</TabsTrigger>',
+        '    <TabsTrigger value="password">Password</TabsTrigger>',
+        '    <TabsTrigger value="billing" disabled>Billing</TabsTrigger>',
+        '  </TabsList>',
+        '  <TabsContent value="account">Manage your account details and email address.</TabsContent>',
+        '  <TabsContent value="password">Change your password and enable two-factor authentication.</TabsContent>',
+        '  <TabsContent value="billing">Billing is disabled in this preview.</TabsContent>',
+        '</Tabs>',
+      ].join('\n');
+    }
+    case 'accordion': {
+      const selected = String(v.defaultValue)
+        .split(',')
+        .filter((item) => item && item !== 'none');
+      const lines = ['<Accordion', ...attr('type', v.type)];
+      if (v.type === 'single' && v.collapsible) lines.push('  collapsible');
+      lines.push(...flags([['disabled', v.disabled]]));
+      if (selected.length > 0) {
+        if (v.type === 'multiple') {
+          lines.push(`  defaultValue={[${selected.map((item) => str(item)).join(', ')}]}`);
+        } else {
+          lines.push(`  defaultValue=${str(selected[0])}`);
+        }
+      }
+      lines.push(
+        '>',
+        '  <AccordionItem value="a">',
+        '    <AccordionTrigger>What is Kern UI?</AccordionTrigger>',
+        '    <AccordionContent>A React component pack themed with plain CSS custom properties.</AccordionContent>',
+        '  </AccordionItem>',
+        '  <AccordionItem value="b">',
+        '    <AccordionTrigger>Is it accessible?</AccordionTrigger>',
+        '    <AccordionContent>Native controls, ARIA wiring, keyboard support and focus management are built in.</AccordionContent>',
+        '  </AccordionItem>',
+        '  <AccordionItem value="c" disabled>',
+        '    <AccordionTrigger>Disabled item</AccordionTrigger>',
+        '    <AccordionContent>This item cannot be opened.</AccordionContent>',
+        '  </AccordionItem>',
+        '</Accordion>',
+      );
+      return lines.join('\n');
+    }
     default:
       return '';
   }
@@ -1130,6 +1315,12 @@ const IMPORT_HEADERS: Record<ComponentSlug, string> = {
   select: `import { Select } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   combobox: `import { Combobox } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   toast: `import { ToastProvider, ToastTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  alert: `import { Alert, AlertDescription, AlertTitle } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  avatar: `import { Avatar, AvatarFallback, AvatarImage } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  skeleton: `import { Skeleton } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  separator: `import { Separator } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  tabs: `import { Tabs, TabsContent, TabsList, TabsTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  accordion: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
 };
 
 export interface ComponentPlaygroundProps {

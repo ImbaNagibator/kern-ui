@@ -132,3 +132,44 @@ export type {
   ToastTone,
   ToastTriggerProps,
 } from './components/Toast';
+export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/Tabs';
+export type {
+  TabsActivationMode,
+  TabsContentProps,
+  TabsListProps,
+  TabsOrientation,
+  TabsProps,
+  TabsTriggerProps,
+} from './components/Tabs';
+export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from './components/Accordion';
+export type {
+  AccordionContentProps,
+  AccordionItemProps,
+  AccordionMultipleProps,
+  AccordionProps,
+  AccordionSingleProps,
+  AccordionTriggerProps,
+} from './components/Accordion';
+export { Alert, AlertDescription, AlertTitle } from './components/Alert';
+export type {
+  AlertDescriptionProps,
+  AlertProps,
+  AlertTitleProps,
+  AlertTone,
+} from './components/Alert';
+export { Avatar, AvatarFallback, AvatarImage } from './components/Avatar';
+export type {
+  AvatarFallbackProps,
+  AvatarImageProps,
+  AvatarProps,
+  AvatarSize,
+} from './components/Avatar';
+export { Skeleton } from './components/Skeleton';
+export type { SkeletonProps, SkeletonRounded } from './components/Skeleton';
+export { Separator } from './components/Separator';
+export type { SeparatorOrientation, SeparatorProps } from './components/Separator';

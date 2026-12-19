@@ -141,7 +141,7 @@ const FEATURES: Feature[] = [
 const stats = [
   { value: String(CATALOG.length), label: 'components' },
   { value: '0', label: 'runtime dependencies' },
-  { value: '188', label: 'tests' },
+  { value: '211', label: 'tests' },
   { value: 'AA', label: 'WCAG 2.2 target' },
 ];
 
@@ -164,7 +164,7 @@ const accessibilityNotes = [
   },
 ];
 
-const NEXT_UP = ['Tabs', 'Accordion', 'Alert', 'Avatar', 'Skeleton', 'Separator', 'DataTable'];
+const NEXT_UP = ['DataTable', 'Command', 'Chart', 'Carousel', 'Sheet', 'Pagination', 'Breadcrumb'];
 
 export default function HomePage() {
   return (
