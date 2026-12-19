@@ -168,6 +168,191 @@
     "description": "",
     "props": []
   },
+  "Checkbox": {
+    "description": "Checkbox is a native checkbox input behind a token-styled box. It works\nuncontrolled, controlled with `checked` / `onCheckedChange`, inside a `Field`\nfor a single option and inside a `CheckboxGroup` for lists of options.",
+    "props": [
+      {
+        "name": "size",
+        "description": "Control box and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "checked",
+        "description": "Controlled checked state. Leave undefined to let the checkbox own its state or follow a `CheckboxGroup`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultChecked",
+        "description": "Initial checked state for an uncontrolled checkbox.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "indeterminate",
+        "description": "Show the mixed state: neither checked nor unchecked. Sets the native\nindeterminate flag and `aria-checked=\"mixed\"`. It is visual only — the\nchecked state is still driven by `checked` / `defaultChecked` or a group.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "description": "Called with the next checked state whenever the user toggles the checkbox.",
+        "required": false,
+        "type": "((checked: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "onChange",
+        "description": "Native change handler, called with the underlying checkbox event.",
+        "required": false,
+        "type": "ChangeEventHandler<HTMLInputElement>",
+        "defaultValue": null
+      },
+      {
+        "name": "label",
+        "description": "Visible label rendered next to the box. Inside a `CheckboxGroup`, pass one per option.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Secondary text rendered under the label and referenced through `aria-describedby`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the checkbox invalid. Overrides the state inherited from a `Field` or `CheckboxGroup`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "CheckboxGroup": {
+    "description": "CheckboxGroup coordinates a list of `Checkbox` options: selection lives here\nas a `string[]`, the legend/description/error wiring comes from `FieldGroup`,\nand every option stays a native checkbox for forms and keyboard use.",
+    "props": [
+      {
+        "name": "label",
+        "description": "Visible legend for the group. Exposed through a `<legend>` element.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown below the options. Hidden while an error is present.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. When set, the group becomes invalid and every option reports `aria-invalid`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Force the invalid state without an error message.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "required",
+        "description": "Marks every option as required.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "Disables every option and dims the group.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "hideLabel",
+        "description": "Keep the legend available to screen readers but hide it visually.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "orientation",
+        "description": "Stack options vertically or wrap them in a row.",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "defaultValue": "vertical"
+      },
+      {
+        "name": "value",
+        "description": "Controlled list of checked option values.",
+        "required": false,
+        "type": "string[]",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial checked option values for an uncontrolled group.",
+        "required": false,
+        "type": "string[]",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the next list of checked values whenever an option is toggled.",
+        "required": false,
+        "type": "((value: string[]) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "name",
+        "description": "Shared form field name applied to every option input.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "id",
+        "description": "Id that seeds the generated description and error ids.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "`Checkbox` options. Each option needs a `value` prop.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the fieldset.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
   "Field": {
     "description": "",
     "props": [
@@ -230,6 +415,88 @@
       {
         "name": "className",
         "description": "Additional class names merged onto the field wrapper.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "FieldGroup": {
+    "description": "Groups related choice controls under one legend, description and error\nmessage. Renders a native `<fieldset>` so screen readers announce the legend\nbefore the options, and exposes the group state to controls through context.",
+    "props": [
+      {
+        "name": "label",
+        "description": "Legend text describing the group. Exposed to assistive technology through a `<legend>`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown below the options. Hidden while an error is present.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. When set, the group becomes invalid and the message replaces the description.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Force the invalid state without showing an error message. Overrides the state implied by `error`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "required",
+        "description": "Marks every control inside the group as required and appends an asterisk to the legend.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "Disables every control inside the group and dims the group.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "hideLabel",
+        "description": "Keep the legend available to screen readers but hide it visually.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "orientation",
+        "description": "Layout hint carried as `data-orientation` for the options inside the group.",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "defaultValue": "vertical"
+      },
+      {
+        "name": "id",
+        "description": "Optional id that seeds the generated description and error ids.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "The controls in the group. `Checkbox`, `Radio`, `Switch` and custom controls using `useFieldGroupControl` join it automatically.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the fieldset.",
         "required": false,
         "type": "string",
         "defaultValue": null
@@ -342,6 +609,170 @@
       }
     ]
   },
+  "Radio": {
+    "description": "Radio is a native radio input behind a token-styled circle. Use it inside a\n`RadioGroup` to select one value from a list, or standalone inside a `Field`\nwith a shared `name` for hand-written groups.",
+    "props": [
+      {
+        "name": "size",
+        "description": "Control circle and text size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "label",
+        "description": "Visible label rendered next to the radio. Inside a `RadioGroup`, pass one per option.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Secondary text rendered under the label and referenced through `aria-describedby`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the radio invalid. Overrides the state inherited from a `Field` or `RadioGroup`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "onCheckedChange",
+        "description": "Called when the radio becomes selected.",
+        "required": false,
+        "type": "((checked: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "onChange",
+        "description": "Native change handler, called with the underlying radio event.",
+        "required": false,
+        "type": "ChangeEventHandler<HTMLInputElement>",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
+  "RadioGroup": {
+    "description": "RadioGroup coordinates a list of `Radio` options under one name and legend:\nexactly one option is selected, native radio arrow keys move the selection,\nand selecting a value calls `onValueChange`.",
+    "props": [
+      {
+        "name": "label",
+        "description": "Visible legend for the group. Exposed through a `<legend>` element.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Helper text shown below the options. Hidden while an error is present.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "error",
+        "description": "Validation message. When set, the group becomes invalid and every option reports `aria-invalid`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "invalid",
+        "description": "Force the invalid state without an error message.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "required",
+        "description": "Marks every radio as required.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "disabled",
+        "description": "Disables every radio and dims the group.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "hideLabel",
+        "description": "Keep the legend available to screen readers but hide it visually.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "orientation",
+        "description": "Stack options vertically or wrap them in a row.",
+        "required": false,
+        "type": "\"horizontal\" | \"vertical\"",
+        "defaultValue": "vertical"
+      },
+      {
+        "name": "value",
+        "description": "Controlled selected value.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultValue",
+        "description": "Initial selected value for an uncontrolled group.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "onValueChange",
+        "description": "Called with the newly selected value when the user picks an option.",
+        "required": false,
+        "type": "((value: string) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "name",
+        "description": "Shared form field name for the radio inputs. Generated when omitted so arrow keys work.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "id",
+        "description": "Id that seeds the generated description and error ids.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      },
+      {
+        "name": "children",
+        "description": "`Radio` options. Each option needs a `value` prop.",
+        "required": true,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the fieldset.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
+      }
+    ]
+  },
   "Spinner": {
     "description": "",
     "props": [
@@ -358,6 +789,88 @@
         "required": false,
         "type": "string | null",
         "defaultValue": "Loading"
+      }
+    ]
+  },
+  "Switch": {
+    "description": "Switch toggles a single setting on or off. It is a native checkbox input with\n`role=\"switch\"`, so Space flips it, labels work and forms submit its value\nwithout any hidden inputs.",
+    "props": [
+      {
+        "name": "size",
+        "description": "Track and label size.",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "defaultValue": "md"
+      },
+      {
+        "name": "checked",
+        "description": "Controlled on/off state.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "defaultChecked",
+        "description": "Initial on/off state for an uncontrolled switch.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "onCheckedChange",
+        "description": "Called with the next state whenever the user flips the switch.",
+        "required": false,
+        "type": "((checked: boolean) => void)",
+        "defaultValue": null
+      },
+      {
+        "name": "onChange",
+        "description": "Native change handler, called with the underlying checkbox event.",
+        "required": false,
+        "type": "ChangeEventHandler<HTMLInputElement>",
+        "defaultValue": null
+      },
+      {
+        "name": "label",
+        "description": "Visible label rendered next to the track.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "description",
+        "description": "Secondary text rendered under the label and referenced through `aria-describedby`.",
+        "required": false,
+        "type": "ReactNode",
+        "defaultValue": null
+      },
+      {
+        "name": "labelPosition",
+        "description": "Place the label before or after the track.",
+        "required": false,
+        "type": "\"start\" | \"end\"",
+        "defaultValue": "end"
+      },
+      {
+        "name": "loading",
+        "description": "Show a spinner in the thumb and block changes while the new state is being saved.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": "false"
+      },
+      {
+        "name": "invalid",
+        "description": "Mark the switch invalid. Overrides the state inherited from a `Field` or `FieldGroup`.",
+        "required": false,
+        "type": "boolean",
+        "defaultValue": null
+      },
+      {
+        "name": "className",
+        "description": "Additional class names merged onto the root element.",
+        "required": false,
+        "type": "string",
+        "defaultValue": null
       }
     ]
   },

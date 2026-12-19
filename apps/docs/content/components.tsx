@@ -17,15 +17,32 @@ import {
   ButtonVariantsDemo,
   CardLinkDemo,
   CardSurfacesDemo,
+  CheckboxBasicDemo,
+  CheckboxGroupBasicDemo,
+  CheckboxGroupErrorDemo,
+  CheckboxGroupHorizontalDemo,
+  CheckboxSelectAllDemo,
+  CheckboxSizesDemo,
+  CheckboxStatesDemo,
   FieldBasicDemo,
   FieldCustomControlDemo,
+  FieldGroupCustomDemo,
+  FieldGroupSwitchesDemo,
+  FieldGroupValidationDemo,
   FieldValidationDemo,
   IconButtonsDemo,
   InputAffixDemo,
   InputSizesDemo,
   InputStatesDemo,
   LabelDemo,
+  RadioGroupBasicDemo,
+  RadioGroupHorizontalDemo,
+  RadioGroupStatesDemo,
   SpinnerSizesDemo,
+  SwitchBasicDemo,
+  SwitchLoadingDemo,
+  SwitchSizesDemo,
+  SwitchStatesDemo,
   TextareaAutoResizeDemo,
   TextareaFieldDemo,
   ThemePlaygroundDemo,
@@ -703,6 +720,555 @@ function TagInput() {
         <li>
           The counter uses <code>--kern-text-muted</code> with tabular numerals so it does not jump
           while typing.
+        </li>
+      </ul>
+    ),
+  },
+
+  'field-group': {
+    intro:
+      'FieldGroup groups related choice controls — checkboxes, radios, switches or your own inputs — under one legend, description and validation message. It renders a native fieldset with a legend, so screen readers announce the group before its options, and passes description, error, required and disabled state to every control inside through context.',
+    apiComponent: 'FieldGroup',
+    propsNote:
+      'FieldGroup renders a <fieldset> and accepts standard fieldset attributes. Checkbox, RadioGroup, Switch and CheckboxGroup read its state automatically; custom controls can spread useFieldGroupControl() onto their own inputs. orientation is exposed as data-orientation for your layout CSS.',
+    demos: [
+      {
+        title: 'Custom controls with useFieldGroupControl',
+        description:
+          'Spread the hook result onto any focusable element to join the legend, description, error and required wiring.',
+        code: `import { FieldGroup, useFieldGroupControl } from '@kernui/ui';
+
+function GroupInput({ label, placeholder }) {
+  const group = useFieldGroupControl();
+  return <input {...group} aria-label={label} className="demo-native-input" placeholder={placeholder} />;
+}
+
+<FieldGroup
+  label="Billing window"
+  description="Invoices are generated inside this window."
+  required
+>
+  <div className="demo-grid">
+    <GroupInput label="From" placeholder="1st of the month" />
+    <GroupInput label="To" placeholder="Last day of the month" />
+  </div>
+</FieldGroup>`,
+        preview: <FieldGroupCustomDemo />,
+      },
+      {
+        title: 'Switches share the group description',
+        description:
+          'Switches inside a FieldGroup pick up its description and disabled state without repeating props.',
+        code: `<FieldGroup label="Privacy" description="Applies to your public profile.">
+  <div className="demo-stack demo-stack--tight">
+    <Switch label="Public profile" description="Anyone can see your domains." />
+    <Switch label="Show email" description="Displayed next to your name." />
+    <Switch label="Search indexing" disabled />
+  </div>
+</FieldGroup>`,
+        preview: <FieldGroupSwitchesDemo />,
+      },
+      {
+        title: 'Validation and required',
+        description:
+          'An error turns the group invalid, renders with role="alert" and reaches every control through aria-invalid and aria-describedby.',
+        code: `<FieldGroup
+  label="Alert channels"
+  description="Where urgent alerts are sent."
+  error="Choose at least one channel."
+  required
+>
+  <div className="demo-row">
+    <Checkbox label="Email" />
+    <Checkbox label="SMS" />
+    <Checkbox label="Webhook" disabled />
+  </div>
+</FieldGroup>`,
+        preview: <FieldGroupValidationDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The group is a native <code>&lt;fieldset&gt;</code> named by its{' '}
+          <code>&lt;legend&gt;</code>, so assistive technology announces “Alert channels, group”
+          before reading the options. Set <code>hideLabel</code> to keep the legend for screen
+          readers only.
+        </li>
+        <li>
+          Description and error ids are shared through context: every control inside references the
+          active message with <code>aria-describedby</code>, and when an error is present it
+          replaces the description and renders with <code>role=&quot;alert&quot;</code>.
+        </li>
+        <li>
+          <code>required</code> adds a decorative asterisk to the legend and passes the requirement
+          down to controls. <code>disabled</code> sets the native <code>fieldset</code> attribute
+          and the context flag at once.
+        </li>
+        <li>
+          Custom controls only need to spread <code>useFieldGroupControl()</code> — the same
+          contract as <code>useFieldControl()</code> for single-control Field.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The fieldset carries <code>kern-field kern-field-group</code> plus{' '}
+          <code>data-invalid</code>, <code>data-disabled</code> and <code>data-orientation</code>;
+          the wrapper is reset to zero border, margin and padding.
+        </li>
+        <li>
+          Legend, description and error reuse <code>--kern-text</code>,{' '}
+          <code>--kern-text-muted</code> and <code>--kern-danger</code>, so a FieldGroup always
+          matches the fields around it.
+        </li>
+        <li>
+          <code>orientation</code> is a layout hint only — the built-in groups (CheckboxGroup,
+          RadioGroup) style their own options from it, and custom children can read{' '}
+          <code>[data-orientation]</code> in their own CSS.
+        </li>
+      </ul>
+    ),
+  },
+
+  checkbox: {
+    intro:
+      'Checkbox is a native checkbox input behind a token-styled box. It supports uncontrolled and controlled modes, an indeterminate state for “select all” patterns, three sizes, a label with description and validation states. It reads the state of a surrounding Field or FieldGroup, and inside a CheckboxGroup its checked state comes from the group.',
+    apiComponent: 'Checkbox',
+    propsNote:
+      'Checkbox accepts native <input type="checkbox"> attributes except type, size and onChange, which are replaced below. label and description render next to the box and link to the input; description is appended to aria-describedby. Inside a CheckboxGroup, pass value per option. className lands on the root span.',
+    demos: [
+      {
+        title: 'Label and description',
+        description:
+          'The label is associated with the input through htmlFor, and the description becomes its accessible description rather than part of the name.',
+        code: `<Checkbox label="Email updates" description="Weekly digest, no spam." defaultChecked />
+<Checkbox label="Product news" />
+<Checkbox label="Security alerts" description="Only for new sign-ins." required />`,
+        preview: <CheckboxBasicDemo />,
+      },
+      {
+        title: 'Sizes',
+        description: 'Three box and text sizes for dense tables, forms and touch layouts.',
+        code: `<Checkbox size="sm" label="Small" defaultChecked />
+<Checkbox size="md" label="Medium" defaultChecked />
+<Checkbox size="lg" label="Large" defaultChecked />`,
+        preview: <CheckboxSizesDemo />,
+      },
+      {
+        title: 'Select all with indeterminate',
+        description:
+          'indeterminate shows a dash and sets aria-checked="mixed" while only some options are checked. Clicking the parent selects or clears everything.',
+        code: `const channels = [
+  { value: 'email', label: 'Email' },
+  { value: 'sms', label: 'SMS' },
+  { value: 'push', label: 'Push' },
+];
+const [selected, setSelected] = useState(['email']);
+
+<Checkbox
+  label="Select all"
+  checked={selected.length === channels.length}
+  indeterminate={selected.length > 0 && selected.length < channels.length}
+  onCheckedChange={(next) => setSelected(next ? channels.map((c) => c.value) : [])}
+/>
+{channels.map((channel) => (
+  <Checkbox
+    key={channel.value}
+    label={channel.label}
+    checked={selected.includes(channel.value)}
+    onCheckedChange={(next) =>
+      setSelected((prev) =>
+        next ? [...prev, channel.value] : prev.filter((value) => value !== channel.value),
+      )
+    }
+  />
+))}`,
+        preview: <CheckboxSelectAllDemo />,
+      },
+      {
+        title: 'Field, invalid, disabled and read-only',
+        description:
+          'A single checkbox inside Field takes its label, description, error and required state from the field. Standalone checkboxes accept invalid, disabled and readOnly directly.',
+        code: `<Field
+  label="Accept terms"
+  description="You can withdraw your consent at any time."
+  error="You must accept the terms to continue."
+  required
+>
+  <Checkbox />
+</Field>
+
+<Checkbox label="Disabled, checked" defaultChecked disabled />
+<Checkbox label="Invalid" invalid defaultChecked />`,
+        preview: <CheckboxStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          Renders a native <code>&lt;input type=&quot;checkbox&quot;&gt;</code>. Clicking the box,
+          pressing Space or activating the label toggles it, and it participates in forms with{' '}
+          <code>name</code>, <code>value</code> and <code>required</code> natively.
+        </li>
+        <li>
+          The label is a real <code>&lt;label htmlFor&gt;</code> pointing at the input. The
+          description has its own id appended to <code>aria-describedby</code>, so the accessible
+          name stays short and the description is announced separately.
+        </li>
+        <li>
+          <code>indeterminate</code> sets the DOM <code>indeterminate</code> flag and{' '}
+          <code>aria-checked=&quot;mixed&quot;</code>. It is a visual state only — the checked state
+          still follows <code>checked</code> / <code>defaultChecked</code> or the group.
+        </li>
+        <li>
+          Invalid state sets <code>aria-invalid=&quot;true&quot;</code> on the input; spelling out
+          why in a description or Field error keeps colour from being the only signal.{' '}
+          <code>readOnly</code> blocks toggling for both mouse and keyboard.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root span carries <code>data-size</code>, <code>data-invalid</code>,{' '}
+          <code>data-disabled</code> and <code>data-indeterminate</code>; the native input is
+          overlaid transparently on the box so it stays clickable and focusable.
+        </li>
+        <li>
+          The box uses <code>--kern-border-strong</code> and <code>--kern-surface</code>, the
+          checked fill uses <code>--kern-accent</code> with <code>--kern-accent-fg</code> for the
+          check mark, and invalid uses <code>--kern-danger</code> / <code>--kern-danger-fg</code>.
+        </li>
+        <li>
+          Box sizing, radius and icon transition read from local <code>--_kern-choice-*</code>{' '}
+          variables per size. Motion is removed under <code>prefers-reduced-motion: reduce</code>{' '}
+          and focus swaps to a system outline in forced-colours mode.
+        </li>
+      </ul>
+    ),
+  },
+
+  'checkbox-group': {
+    intro:
+      'CheckboxGroup manages a list of Checkbox options as one string[] value. It wraps FieldGroup for its legend, description and error, shares the selection state and form name with every option through context, and leaves each option a native checkbox.',
+    apiComponent: 'CheckboxGroup',
+    propsNote:
+      'CheckboxGroup accepts <fieldset> attributes except defaultValue. Children are Checkbox options; give each option a value. value and onValueChange speak string[]; pass defaultValue for an uncontrolled group. name is applied to every option input so forms receive one entry per checked value.',
+    demos: [
+      {
+        title: 'Controlled list of options',
+        description:
+          'Selection lives in your state as string[]; the group passes the next array to onValueChange on every toggle.',
+        code: `const [selected, setSelected] = useState(['email']);
+
+<CheckboxGroup
+  label="Notifications"
+  description="Pick the channels you read."
+  value={selected}
+  onValueChange={setSelected}
+>
+  <Checkbox value="email" label="Email" description="Release notes and receipts." />
+  <Checkbox value="sms" label="SMS" description="Only for security alerts." />
+  <Checkbox value="push" label="Push" />
+</CheckboxGroup>`,
+        preview: <CheckboxGroupBasicDemo />,
+      },
+      {
+        title: 'Horizontal layout and disabled option',
+        description:
+          'orientation="horizontal" wraps options in a row; a disabled option stays visible but cannot be toggled.',
+        code: `<CheckboxGroup
+  label="Deploy targets"
+  orientation="horizontal"
+  defaultValue={['preview', 'production']}
+>
+  <Checkbox value="preview" label="Preview" />
+  <Checkbox value="staging" label="Staging" disabled />
+  <Checkbox value="production" label="Production" />
+</CheckboxGroup>`,
+        preview: <CheckboxGroupHorizontalDemo />,
+      },
+      {
+        title: 'Validation with an error message',
+        description:
+          'Show an error while nothing is selected. The message replaces the description, renders with role="alert" and is referenced by every option.',
+        code: `const [selected, setSelected] = useState([]);
+
+<CheckboxGroup
+  label="Alert channels"
+  description="We need at least one place to reach you."
+  error={selected.length === 0 ? 'Choose at least one channel.' : undefined}
+  required
+  value={selected}
+  onValueChange={setSelected}
+>
+  <Checkbox value="email" label="Email" />
+  <Checkbox value="sms" label="SMS" />
+  <Checkbox value="webhook" label="Webhook" description="POST to your own endpoint." />
+</CheckboxGroup>`,
+        preview: <CheckboxGroupErrorDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The group is a <code>FieldGroup</code>: a native <code>&lt;fieldset&gt;</code> named by
+          its <code>&lt;legend&gt;</code>, with description and error shared by every option through{' '}
+          <code>aria-describedby</code>.
+        </li>
+        <li>
+          Each option is a native checkbox. When an error is present every option gets{' '}
+          <code>aria-invalid=&quot;true&quot;</code> and the message renders with{' '}
+          <code>role=&quot;alert&quot;</code>.
+        </li>
+        <li>
+          With <code>name</code>, the browser treats required options as a group — at least one must
+          be checked. Without a name the requirement is exposed through <code>aria-required</code>{' '}
+          so a form does not demand every option; pair it with <code>error</code> for validation.
+        </li>
+        <li>
+          Options keep the full checkbox keyboard and focus behaviour; <code>disabled</code> on the
+          group disables every option, while a single option can opt out with its own{' '}
+          <code>disabled</code>.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The fieldset carries <code>kern-checkbox-group</code> plus the FieldGroup state
+          attributes; the options wrapper carries <code>data-orientation</code> and stacks options
+          with <code>gap: 0.5rem</code>, switching to a wrapping row when horizontal.
+        </li>
+        <li>
+          Options inherit all Checkbox tokens — <code>--kern-accent</code>,{' '}
+          <code>--kern-danger</code> and <code>--kern-surface</code> — so restyling Checkbox once
+          restyles every group.
+        </li>
+      </ul>
+    ),
+  },
+
+  'radio-group': {
+    intro:
+      'RadioGroup presents a set of Radio options where exactly one value can be selected. It renders a FieldGroup — fieldset and legend — under a shared name, so native radio arrow keys, roving focus and form submission work without custom keyboard code. Selection is exposed as value, defaultValue and onValueChange.',
+    apiComponent: 'RadioGroup',
+    propsNote:
+      'RadioGroup accepts <fieldset> attributes except defaultValue. Children are Radio options with a value prop. name is applied to every radio input — when omitted, a unique name is generated so arrow keys still move between options. Radio also works standalone with checked and onCheckedChange.',
+    demos: [
+      {
+        title: 'Controlled selection with descriptions',
+        description:
+          'Each Radio renders a label and an optional description. Selecting an option calls onValueChange with its value.',
+        code: `const [plan, setPlan] = useState('pro');
+
+<RadioGroup
+  label="Plan"
+  description="Change or cancel any time."
+  value={plan}
+  onValueChange={setPlan}
+>
+  <Radio value="free" label="Free" description="One domain, weekly checks." />
+  <Radio value="pro" label="Pro" description="Ten domains and client reports." />
+  <Radio value="team" label="Team" description="Unlimited domains and SSO." />
+</RadioGroup>`,
+        preview: <RadioGroupBasicDemo />,
+      },
+      {
+        title: 'Horizontal layout and disabled option',
+        description:
+          'Lay short options out in a row with orientation="horizontal"; a disabled radio is skipped by clicks and keyboard.',
+        code: `<RadioGroup label="Report format" orientation="horizontal" defaultValue="pdf">
+  <Radio value="csv" label="CSV" />
+  <Radio value="pdf" label="PDF" />
+  <Radio value="json" label="JSON" disabled />
+</RadioGroup>`,
+        preview: <RadioGroupHorizontalDemo />,
+      },
+      {
+        title: 'Validation, required and disabled group',
+        description:
+          'An error replaces the description, renders with role="alert" and marks every radio invalid. A disabled group disables all its options at once.',
+        code: `<RadioGroup
+  label="Workspace region"
+  description="Data stays in the region you choose."
+  error="Pick a region to create the workspace."
+  required
+>
+  <Radio value="us" label="United States" />
+  <Radio value="eu" label="European Union" />
+  <Radio value="ap" label="Asia Pacific" disabled />
+</RadioGroup>
+
+<RadioGroup label="Legacy mode" defaultValue="off" disabled>
+  <Radio value="off" label="Off" />
+  <Radio value="on" label="On" />
+</RadioGroup>`,
+        preview: <RadioGroupStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The group is a native <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.
+          Radio options share one <code>name</code> — generated when you omit it — so browsers give
+          them a single Tab stop, move selection with arrow keys and handle form validation.
+        </li>
+        <li>
+          Each option is a native radio input with its own <code>&lt;label htmlFor&gt;</code>; the
+          option description has its own id appended to <code>aria-describedby</code>.
+        </li>
+        <li>
+          <code>required</code> reaches every radio input, which in a named group means at least one
+          option must be selected. <code>error</code> and <code>invalid</code> set{' '}
+          <code>aria-invalid=&quot;true&quot;</code> on all options and the error renders with{' '}
+          <code>role=&quot;alert&quot;</code>.
+        </li>
+        <li>
+          <code>disabled</code> on the group or on a single Radio removes it from interaction and
+          from the browser’s arrow-key cycle.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The fieldset carries <code>kern-radio-group</code> and the FieldGroup state attributes;
+          the options wrapper carries <code>data-orientation</code> and switches from a column to a
+          wrapping row when horizontal.
+        </li>
+        <li>
+          Radio size, circle border, dot and checked styles come from local{' '}
+          <code>--_kern-radio-*</code> variables and the <code>--kern-accent</code> /{' '}
+          <code>--kern-danger</code> tokens. The dot uses a short scale transition, removed under{' '}
+          <code>prefers-reduced-motion: reduce</code>.
+        </li>
+        <li>
+          Each Radio root carries <code>data-size</code>, <code>data-invalid</code> and{' '}
+          <code>data-disabled</code>, so states can be restyled per option.
+        </li>
+      </ul>
+    ),
+  },
+
+  switch: {
+    intro:
+      'Switch flips a single setting on or off. Under the hood it is a native checkbox input with role="switch": Space toggles it, labels click through, forms submit its value natively and Field or FieldGroup wiring applies. Use Switch for settings that take effect immediately, and Checkbox when the choice is part of a form to submit.',
+    apiComponent: 'Switch',
+    propsNote:
+      'Switch accepts native <input type="checkbox"> attributes except type, size, role and onChange. label and description render next to the track; labelPosition decides on which side. loading disables the input, sets aria-busy and shows a spinner in the thumb. className lands on the root span.',
+    demos: [
+      {
+        title: 'Controlled settings',
+        description:
+          'With checked and onCheckedChange the switch is fully controlled; the description is linked through aria-describedby.',
+        code: `const [digest, setDigest] = useState(true);
+const [mentions, setMentions] = useState(false);
+
+<Switch
+  label="Weekly digest"
+  description="A summary of activity every Friday."
+  checked={digest}
+  onCheckedChange={setDigest}
+/>
+<Switch
+  label="Mention notifications"
+  description="Email me when someone mentions my team."
+  checked={mentions}
+  onCheckedChange={setMentions}
+/>`,
+        preview: <SwitchBasicDemo />,
+      },
+      {
+        title: 'Sizes and label position',
+        description:
+          'Three track sizes and a labelPosition prop for settings rows where the text sits before the control.',
+        code: `<Switch size="sm" label="Small" defaultChecked />
+<Switch size="md" label="Medium" defaultChecked />
+<Switch size="lg" label="Large" defaultChecked />
+<Switch label="Label before the track" labelPosition="start" defaultChecked />`,
+        preview: <SwitchSizesDemo />,
+      },
+      {
+        title: 'Loading while saving',
+        description:
+          'Press the switch: loading disables it, sets aria-busy and shows a decorative spinner in the thumb until the save settles.',
+        code: `const [saving, setSaving] = useState(false);
+const [enabled, setEnabled] = useState(false);
+
+<Switch
+  label="Two-factor authentication"
+  description="Require a one-time code at sign-in."
+  checked={enabled}
+  loading={saving}
+  onCheckedChange={(next) => {
+    setEnabled(next);
+    setSaving(true);
+    window.setTimeout(() => setSaving(false), 1400);
+  }}
+/>`,
+        preview: <SwitchLoadingDemo />,
+      },
+      {
+        title: 'Field integration and states',
+        description:
+          'Inside Field the switch takes its label, description, required and error state from the field; invalid and disabled work standalone as well.',
+        code: `<Field label="Public profile" description="Anyone can see your domains." required>
+  <Switch />
+</Field>
+
+<Field label="API access" description="Could not update the setting." error="Save failed. Try again.">
+  <Switch defaultChecked />
+</Field>
+
+<Switch label="Disabled, on" defaultChecked disabled />
+<Switch label="Invalid" invalid defaultChecked />`,
+        preview: <SwitchStatesDemo />,
+      },
+    ],
+    accessibility: (
+      <ul>
+        <li>
+          The input is a native checkbox with <code>role=&quot;switch&quot;</code>, so Space toggles
+          it, screen readers announce “switch, on/off” and forms submit <code>name</code> /{' '}
+          <code>value</code> without hidden inputs.
+        </li>
+        <li>
+          <code>label</code> renders a <code>&lt;label htmlFor&gt;</code> and the description is
+          linked via <code>aria-describedby</code>, keeping the accessible name separate from the
+          explanation.
+        </li>
+        <li>
+          While <code>loading</code>, the input is disabled, the root reports{' '}
+          <code>aria-busy=&quot;true&quot;</code> and the thumb shows a decorative spinner. Repeat
+          toggles are ignored.
+        </li>
+        <li>
+          <code>invalid</code> sets <code>aria-invalid</code>; a Field error or FieldGroup error is
+          inherited automatically and renders with <code>role=&quot;alert&quot;</code>. Use
+          controlled state for changes that need a round trip — do not flip the switch and then roll
+          it back silently.
+        </li>
+      </ul>
+    ),
+    theming: (
+      <ul>
+        <li>
+          The root span carries <code>data-size</code>, <code>data-label-position</code>,{' '}
+          <code>data-invalid</code>, <code>data-disabled</code> and <code>data-loading</code>.
+        </li>
+        <li>
+          Track size, thumb size and travel are local <code>--_kern-switch-*</code> variables per
+          size. The checked track uses <code>--kern-accent</code>, the thumb{' '}
+          <code>--kern-accent-fg</code>; disabled uses <code>--kern-surface-sunken</code> and{' '}
+          <code>--kern-border-strong</code>.
+        </li>
+        <li>
+          The thumb slide and track colour transitions are removed under{' '}
+          <code>prefers-reduced-motion: reduce</code>, and forced-colours mode swaps the focus ring
+          for a system outline.
         </li>
       </ul>
     ),

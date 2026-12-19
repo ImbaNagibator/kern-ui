@@ -21,7 +21,7 @@ No Tailwind lock-in, no runtime CSS-in-JS, no runtime dependencies.
 
 ## Status
 
-**Early preview (v0.1.0).** Ten components are implemented, tested and documented; APIs may still
+**Early preview (v0.1.0).** Fifteen components are implemented, tested and documented; APIs may still
 change before `1.0`.
 
 Published on npm as [`@kernui/ui`](https://www.npmjs.com/package/@kernui/ui).
@@ -92,6 +92,11 @@ TypeScript source, accessibility notes and theming hooks.
 | [Spinner](https://imbanagibator.github.io/kern-ui/components/spinner/)              | SVG loading indicator in four sizes, announced as a status or decorative.                 |
 | [Badge](https://imbanagibator.github.io/kern-ui/components/badge/)                  | Status label in six tones and three variants, with dots and removable chips.              |
 | [Field](https://imbanagibator.github.io/kern-ui/components/field/)                  | Wires label, description, error, required and disabled state to any control by context.   |
+| [FieldGroup](https://imbanagibator.github.io/kern-ui/components/field-group/)       | Groups choice controls under one legend, description, error and shared state.             |
+| [Checkbox](https://imbanagibator.github.io/kern-ui/components/checkbox/)            | Native checkbox with label, description, sizes, indeterminate state and group support.    |
+| [CheckboxGroup](https://imbanagibator.github.io/kern-ui/components/checkbox-group/) | Coordinates checkbox options as a `string[]` with legend, description and errors.         |
+| [RadioGroup](https://imbanagibator.github.io/kern-ui/components/radio-group/)       | Picks one value from Radio options with a legend, native arrow keys and form support.     |
+| [Switch](https://imbanagibator.github.io/kern-ui/components/switch/)                | On/off toggle with `role="switch"`, sizes, label positions, loading and Field support.    |
 | [Label](https://imbanagibator.github.io/kern-ui/components/label/)                  | Standalone label with a decorative required indicator.                                    |
 | [Input](https://imbanagibator.github.io/kern-ui/components/input/)                  | Sizes, prefix/suffix slots, invalid state and a clear button.                             |
 | [Textarea](https://imbanagibator.github.io/kern-ui/components/textarea/)            | Multi-line input with auto-resize and a character counter.                                |
@@ -175,7 +180,7 @@ Requires Node 22+ and pnpm 10 (Corepack picks the pinned version from `packageMa
 ```bash
 pnpm install
 pnpm dev         # docs site at http://localhost:3000
-pnpm test        # unit and interaction tests (63)
+pnpm test        # unit and interaction tests (98)
 pnpm typecheck
 pnpm lint
 pnpm build

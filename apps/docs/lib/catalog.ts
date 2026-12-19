@@ -55,6 +55,13 @@ export const CATALOG = [
     source: 'packages/ui/src/components/Field/Field.tsx',
   },
   {
+    slug: 'field-group',
+    name: 'FieldGroup',
+    category: 'Forms',
+    summary: 'Groups choice controls under one legend, description and error with shared state.',
+    source: 'packages/ui/src/components/Field/FieldGroup.tsx',
+  },
+  {
     slug: 'label',
     name: 'Label',
     category: 'Forms',
@@ -74,6 +81,36 @@ export const CATALOG = [
     category: 'Forms',
     summary: 'Multi-line text input with auto-resize and a character counter.',
     source: 'packages/ui/src/components/Textarea/Textarea.tsx',
+  },
+  {
+    slug: 'checkbox',
+    name: 'Checkbox',
+    category: 'Forms',
+    summary:
+      'Native checkbox with label, description, sizes, indeterminate state and group support.',
+    source: 'packages/ui/src/components/Checkbox/Checkbox.tsx',
+  },
+  {
+    slug: 'checkbox-group',
+    name: 'CheckboxGroup',
+    category: 'Forms',
+    summary: 'Coordinates a list of checkboxes as a string[] with legend, description and errors.',
+    source: 'packages/ui/src/components/Checkbox/CheckboxGroup.tsx',
+  },
+  {
+    slug: 'radio-group',
+    name: 'RadioGroup',
+    category: 'Forms',
+    summary:
+      'Selects one value from Radio options with a legend, native arrow keys and form support.',
+    source: 'packages/ui/src/components/Radio/RadioGroup.tsx',
+  },
+  {
+    slug: 'switch',
+    name: 'Switch',
+    category: 'Forms',
+    summary: 'On/off toggle with role="switch", sizes, label positions, loading and Field support.',
+    source: 'packages/ui/src/components/Switch/Switch.tsx',
   },
   {
     slug: 'card',

@@ -139,9 +139,9 @@ const FEATURES: Feature[] = [
 ];
 
 const stats = [
-  { value: '10', label: 'components' },
+  { value: String(CATALOG.length), label: 'components' },
   { value: '0', label: 'runtime dependencies' },
-  { value: '63', label: 'tests' },
+  { value: '98', label: 'tests' },
   { value: 'AA', label: 'WCAG 2.2 target' },
 ];
 
@@ -165,20 +165,18 @@ const accessibilityNotes = [
 ];
 
 const NEXT_UP = [
-  'Tooltip',
+  'ToggleGroup',
+  'NumberInput',
+  'PasswordInput',
+  'SearchInput',
   'Popover',
-  'Dialog',
-  'AlertDialog',
-  'Sheet',
   'DropdownMenu',
+  'Select',
+  'Combobox',
+  'Tooltip',
+  'Dialog',
   'Toast',
   'Tabs',
-  'Accordion',
-  'Breadcrumbs',
-  'Pagination',
-  'Stepper',
-  'Combobox',
-  'Command',
   'DataTable',
 ];
 
@@ -259,7 +257,9 @@ export default function HomePage() {
         <div className="docs-container">
           <div className="docs-section__head">
             <p className="docs-kicker">In the box</p>
-            <h2 className="docs-section__title">Ten building blocks, each with its own page</h2>
+            <h2 className="docs-section__title">
+              {CATALOG.length} building blocks, each with its own page
+            </h2>
             <p className="docs-section__lead">
               Every component comes with live examples, a props table generated from its TypeScript
               source, accessibility notes and theming hooks. Open one to see how it works.

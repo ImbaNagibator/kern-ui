@@ -11,11 +11,17 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Checkbox,
+  CheckboxGroup,
   Field,
+  FieldGroup,
   IconButton,
   Input,
   Label,
+  Radio,
+  RadioGroup,
   Spinner,
+  Switch,
   Textarea,
   ThemeProvider,
 } from '@kernui/ui';
@@ -151,6 +157,78 @@ const CONTROLS: Record<ComponentSlug, Control[]> = {
     { prop: 'selected', default: false },
     { prop: 'flush', default: false },
   ],
+  'field-group': [
+    { prop: 'label', label: 'label', kind: 'text', default: 'Privacy' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Applies to your public profile.',
+    },
+    { prop: 'error', label: 'error (empty = none)', kind: 'text', default: '' },
+    { prop: 'required', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'hideLabel', default: false },
+    { prop: 'orientation', options: ['vertical', 'horizontal'], default: 'vertical' },
+  ],
+  checkbox: [
+    { prop: 'label', label: 'label', kind: 'text', default: 'Email updates' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Weekly digest, no spam.',
+    },
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'checked', label: 'defaultChecked', default: true },
+    { prop: 'indeterminate', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'invalid', default: false },
+  ],
+  'checkbox-group': [
+    { prop: 'label', label: 'label', kind: 'text', default: 'Notifications' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Pick the channels you read.',
+    },
+    {
+      prop: 'defaultValue',
+      label: 'defaultValue',
+      options: ['email', 'email,sms', 'none'],
+      default: 'email',
+    },
+    { prop: 'orientation', options: ['vertical', 'horizontal'], default: 'vertical' },
+    { prop: 'error', label: 'error message', default: false },
+    { prop: 'required', default: false },
+    { prop: 'disabled', default: false },
+  ],
+  'radio-group': [
+    { prop: 'label', label: 'label', kind: 'text', default: 'Plan' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Change or cancel any time.',
+    },
+    { prop: 'defaultValue', options: ['free', 'pro', 'team'], default: 'pro' },
+    { prop: 'orientation', options: ['vertical', 'horizontal'], default: 'vertical' },
+    { prop: 'error', label: 'error message', default: false },
+    { prop: 'required', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'invalid', default: false },
+  ],
+  switch: [
+    { prop: 'label', label: 'label', kind: 'text', default: 'Weekly digest' },
+    { prop: 'description', label: 'description', kind: 'text', default: 'Sent every Friday.' },
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'labelPosition', options: ['end', 'start'], default: 'end' },
+    { prop: 'checked', label: 'defaultChecked', default: true },
+    { prop: 'loading', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'invalid', default: false },
+  ],
 };
 
 const SCOPE = {
@@ -162,11 +240,17 @@ const SCOPE = {
   CardFooter,
   CardHeader,
   CardTitle,
+  Checkbox,
+  CheckboxGroup,
   Field,
+  FieldGroup,
   IconButton,
   Input,
   Label,
+  Radio,
+  RadioGroup,
   Spinner,
+  Switch,
   Textarea,
   ThemeProvider,
   ArrowRightIcon,
@@ -185,19 +269,26 @@ function defaultsFor(slug: ComponentSlug): Record<string, Value> {
   return values;
 }
 
+const API_NAMES: Record<ComponentSlug, string> = {
+  'theme-provider': 'ThemeProvider',
+  button: 'Button',
+  'icon-button': 'IconButton',
+  spinner: 'Spinner',
+  badge: 'Badge',
+  field: 'Field',
+  'field-group': 'FieldGroup',
+  label: 'Label',
+  input: 'Input',
+  textarea: 'Textarea',
+  checkbox: 'Checkbox',
+  'checkbox-group': 'CheckboxGroup',
+  'radio-group': 'RadioGroup',
+  switch: 'Switch',
+  card: 'Card',
+};
+
 function descriptionFor(slug: ComponentSlug, prop: string): string {
-  const name = {
-    'theme-provider': 'ThemeProvider',
-    button: 'Button',
-    'icon-button': 'IconButton',
-    spinner: 'Spinner',
-    badge: 'Badge',
-    field: 'Field',
-    label: 'Label',
-    input: 'Input',
-    textarea: 'Textarea',
-    card: 'Card',
-  }[slug];
+  const name = API_NAMES[slug];
   return API[name]?.props.find((entry) => entry.name === prop)?.description ?? '';
 }
 
@@ -379,6 +470,104 @@ function buildBody(slug: ComponentSlug, v: Record<string, Value>): string {
       );
       return lines.join('\n');
     }
+    case 'field-group': {
+      const lines = ['<FieldGroup', ...attr('label', v.label)];
+      if (text(v.description)) lines.push(...attr('description', v.description));
+      if (text(v.error)) lines.push(...attr('error', v.error));
+      lines.push(...attr('orientation', v.orientation));
+      lines.push(
+        ...flags([
+          ['required', v.required],
+          ['disabled', v.disabled],
+          ['hideLabel', v.hideLabel],
+        ]),
+      );
+      lines.push(
+        `>`,
+        `  <div className="demo-stack demo-stack--tight">`,
+        `    <Switch label="Public profile" description="Anyone can see your domains." />`,
+        `    <Switch label="Show email" description="Displayed next to your name." />`,
+        `  </div>`,
+        `</FieldGroup>`,
+      );
+      return lines.join('\n');
+    }
+    case 'checkbox': {
+      const lines = ['<Checkbox', ...attr('label', v.label)];
+      if (text(v.description)) lines.push(...attr('description', v.description));
+      lines.push(...attr('size', v.size));
+      lines.push(
+        ...flags([
+          ['defaultChecked', v.checked],
+          ['indeterminate', v.indeterminate],
+          ['disabled', v.disabled],
+          ['invalid', v.invalid],
+        ]),
+      );
+      lines.push(`/>`);
+      return lines.join('\n');
+    }
+    case 'checkbox-group': {
+      const selected =
+        v.defaultValue === 'none' ? [] : String(v.defaultValue).split(',').filter(Boolean);
+      const lines = ['<CheckboxGroup', ...attr('label', v.label)];
+      if (text(v.description)) lines.push(...attr('description', v.description));
+      if (v.error) lines.push(`  error="Choose at least one channel."`);
+      lines.push(...attr('orientation', v.orientation));
+      if (selected.length > 0) {
+        lines.push(`  defaultValue={[${selected.map((item) => str(item)).join(', ')}]}`);
+      }
+      lines.push(
+        ...flags([
+          ['required', v.required],
+          ['disabled', v.disabled],
+        ]),
+      );
+      lines.push(
+        `>`,
+        `  <Checkbox value="email" label="Email" description="Release notes and receipts." />`,
+        `  <Checkbox value="sms" label="SMS" description="Only for security alerts." />`,
+        `  <Checkbox value="push" label="Push" />`,
+        `</CheckboxGroup>`,
+      );
+      return lines.join('\n');
+    }
+    case 'radio-group': {
+      const lines = ['<RadioGroup', ...attr('label', v.label)];
+      if (text(v.description)) lines.push(...attr('description', v.description));
+      if (v.error) lines.push(`  error="Pick a plan to continue."`);
+      lines.push(...attr('orientation', v.orientation), `  defaultValue=${str(v.defaultValue)}`);
+      lines.push(
+        ...flags([
+          ['required', v.required],
+          ['disabled', v.disabled],
+          ['invalid', v.invalid],
+        ]),
+      );
+      lines.push(
+        `>`,
+        `  <Radio value="free" label="Free" description="One domain, weekly checks." />`,
+        `  <Radio value="pro" label="Pro" description="Ten domains and client reports." />`,
+        `  <Radio value="team" label="Team" description="Unlimited domains and SSO." />`,
+        `</RadioGroup>`,
+      );
+      return lines.join('\n');
+    }
+    case 'switch': {
+      const lines = ['<Switch', ...attr('label', v.label)];
+      if (text(v.description)) lines.push(...attr('description', v.description));
+      lines.push(...attr('size', v.size), ...attr('labelPosition', v.labelPosition));
+      lines.push(
+        ...flags([
+          ['defaultChecked', v.checked],
+          ['loading', v.loading],
+          ['disabled', v.disabled],
+          ['invalid', v.invalid],
+        ]),
+      );
+      lines.push(`/>`);
+      return lines.join('\n');
+    }
     default:
       return '';
   }
@@ -395,6 +584,11 @@ const IMPORT_HEADERS: Record<ComponentSlug, string> = {
   input: `import { Input } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   textarea: `import { Textarea } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   card: `import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'field-group': `import { FieldGroup, Switch } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  checkbox: `import { Checkbox } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'checkbox-group': `import { Checkbox, CheckboxGroup } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'radio-group': `import { Radio, RadioGroup } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  switch: `import { Switch } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
 };
 
 export interface ComponentPlaygroundProps {

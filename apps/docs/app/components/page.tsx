@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Card } from '@kernui/ui';
-import { groupCatalogByCategory } from '../../lib/catalog';
+import { CATALOG, groupCatalogByCategory } from '../../lib/catalog';
 
 export const metadata: Metadata = {
   title: 'Components',
@@ -18,7 +18,9 @@ export default function ComponentsIndexPage() {
       <div className="docs-page-head">
         <div className="docs-container">
           <p className="docs-kicker">Components</p>
-          <h1 className="docs-page-head__title">Ten building blocks, each with its own page</h1>
+          <h1 className="docs-page-head__title">
+            {CATALOG.length} building blocks, each with its own page
+          </h1>
           <p className="docs-page-head__lead">
             Every component comes with live examples, a props table generated from its TypeScript
             source, accessibility notes and theming hooks. Pick one to see how it works.

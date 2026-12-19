@@ -22,6 +22,17 @@
   color: var(--kern-danger);
 }
 
+.kern-field-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kern-field-group__legend {
+  padding: 0;
+}
+
 .kern-field__description,
 .kern-field__error {
   margin: 0;
