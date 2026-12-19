@@ -1,0 +1,192 @@
+.kern-select {
+  --_kern-select-height: 2.25rem;
+  --_kern-select-padding: 0.75rem;
+  --_kern-select-font-size: var(--kern-text-sm);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--_kern-select-height);
+  padding-inline: var(--_kern-select-padding);
+  border: 1px solid var(--kern-border-strong);
+  border-radius: var(--kern-radius-md);
+  background-color: var(--kern-surface);
+  color: var(--kern-text);
+  font-family: var(--kern-font-sans);
+  font-size: var(--_kern-select-font-size);
+  line-height: var(--kern-leading-normal);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--kern-duration-fast) var(--kern-ease-standard),
+    box-shadow var(--kern-duration-fast) var(--kern-ease-standard);
+}
+
+.kern-select[data-size='sm'] {
+  --_kern-select-height: 2rem;
+  --_kern-select-padding: 0.625rem;
+}
+
+.kern-select[data-size='lg'] {
+  --_kern-select-height: 2.75rem;
+  --_kern-select-padding: 0.875rem;
+  --_kern-select-font-size: var(--kern-text-md);
+}
+
+.kern-select:focus-visible {
+  border-color: var(--kern-accent);
+  outline: none;
+  box-shadow: var(--kern-ring);
+}
+
+.kern-select[data-invalid] {
+  border-color: var(--kern-danger);
+}
+
+.kern-select[data-invalid]:focus-visible {
+  box-shadow: 0 0 0 var(--kern-focus-ring-width)
+    color-mix(in srgb, var(--kern-danger) 30%, transparent);
+}
+
+.kern-select:disabled {
+  background-color: var(--kern-surface-sunken);
+  color: var(--kern-text-muted);
+  cursor: not-allowed;
+}
+
+.kern-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kern-select__value[data-placeholder='true'] {
+  color: var(--kern-text-faint);
+}
+
+.kern-select__chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--kern-text-muted);
+  transition: transform var(--kern-duration-fast) var(--kern-ease-standard);
+}
+
+.kern-select__chevron > svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.kern-select[aria-expanded='true'] .kern-select__chevron {
+  transform: rotate(180deg);
+}
+
+.kern-select__listbox {
+  box-sizing: border-box;
+  z-index: var(--kern-z-popover);
+  overflow-y: auto;
+  padding: 0.25rem;
+  border: 1px solid var(--kern-border);
+  border-radius: var(--kern-radius-lg);
+  background-color: var(--kern-surface-raised);
+  color: var(--kern-text);
+  font-family: var(--kern-font-sans);
+  font-size: var(--kern-text-sm);
+  line-height: var(--kern-leading-tight);
+  box-shadow: var(--kern-shadow-lg);
+  animation: kern-select-in var(--kern-duration-fast) var(--kern-ease-out);
+}
+
+.kern-select__listbox:focus {
+  outline: none;
+}
+
+@keyframes kern-select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kern-select__option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.4375rem 0.5rem;
+  border-radius: var(--kern-radius-sm);
+  color: var(--kern-text);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--kern-duration-fast) var(--kern-ease-standard);
+}
+
+.kern-select__option[data-active] {
+  background-color: var(--kern-surface-sunken);
+}
+
+.kern-select__option[aria-selected='true'] {
+  color: var(--kern-accent);
+  font-weight: var(--kern-font-medium);
+}
+
+.kern-select__option[data-disabled] {
+  color: var(--kern-text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.kern-select__description {
+  color: var(--kern-text-muted);
+  font-size: var(--kern-text-xs);
+  font-weight: var(--kern-font-regular);
+  line-height: var(--kern-leading-normal);
+}
+
+.kern-select__empty {
+  padding: 0.5rem;
+  color: var(--kern-text-muted);
+  font-size: var(--kern-text-sm);
+  line-height: var(--kern-leading-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kern-select,
+  .kern-select__chevron,
+  .kern-select__option {
+    transition: none;
+  }
+
+  .kern-select__listbox {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kern-select:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  .kern-select__listbox {
+    border-color: CanvasText;
+  }
+
+  .kern-select__option[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

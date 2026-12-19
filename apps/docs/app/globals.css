@@ -1371,3 +1371,7 @@ pre {
 .demo-check-stack--nested {
   padding-left: 1.625rem;
 }
+
+.demo-popover {
+  width: 18rem;
+}
