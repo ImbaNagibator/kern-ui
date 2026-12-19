@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ComponentContent } from '../content/types';
 import { getAdjacentComponents, type CatalogItem } from '../lib/catalog';
+import { ComponentPlayground } from './ComponentPlayground';
 import { Demo } from './Demo';
 import { PropsTable } from './PropsTable';
 
@@ -53,6 +54,13 @@ export function ComponentPage({ entry, content }: ComponentPageProps) {
               </Demo>
             ))}
           </div>
+        </section>
+
+        <section className="comp__section" aria-labelledby="playground">
+          <h2 className="comp__section-title" id="playground">
+            Playground
+          </h2>
+          <ComponentPlayground slug={entry.slug} />
         </section>
 
         <section className="comp__section" aria-labelledby="props">
