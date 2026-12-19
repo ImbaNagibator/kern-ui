@@ -1,6 +1,6 @@
 {
   "name": "@kernui/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Batteries-included React components with a CSS-first core: accessible, typed, zero runtime dependencies and themed with --kern-* custom properties.",
   "keywords": [
     "react",
