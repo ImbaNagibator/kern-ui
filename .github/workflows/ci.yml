@@ -46,3 +46,43 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Check package exports and type declarations
+        run: pnpm --filter @kern-ui/ui run check:package
+
+      - name: Check bundle size budget
+        run: pnpm --filter @kern-ui/ui run size
+
+  compat:
+    name: React 18 compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Switch the ui package to React 18
+        env:
+          # pnpm treats CI=true as --frozen-lockfile, which blocks `pnpm add`.
+          npm_config_frozen_lockfile: 'false'
+        run: >-
+          pnpm --filter @kern-ui/ui add -D
+          react@18.3.1 react-dom@18.3.1
+          @types/react@18.3.33 @types/react-dom@18.3.7
+
+      - name: Test against React 18
+        run: pnpm --filter @kern-ui/ui test
+
+      - name: Typecheck against React 18
+        run: pnpm --filter @kern-ui/ui typecheck

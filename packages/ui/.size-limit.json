@@ -1,0 +1,7 @@
+[
+  {
+    "name": "ESM bundle, minified + brotli (React external)",
+    "path": "dist/index.js",
+    "limit": "4.5 kB"
+  }
+]

@@ -4,12 +4,15 @@ import {
   cloneElement,
   forwardRef,
   isValidElement,
+  version as reactVersion,
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
   type Ref,
 } from 'react';
 import { composeRefs } from '../utils/composeRefs';
+
+const REACT_MAJOR = Number.parseInt(reactVersion, 10);
 
 type AnyProps = Record<string, unknown>;
 
@@ -20,11 +23,13 @@ export interface SlotProps extends HTMLAttributes<HTMLElement> {
 
 /**
  * React 19 exposes `ref` as a regular prop, while React 18 keeps it on the
- * element itself. Reading both keeps `asChild` working on either version.
+ * element itself and warns when `props.ref` is read. Pick the right source for
+ * the installed major version instead of probing both.
  */
 function getElementRef(element: ReactElement): Ref<unknown> | undefined {
-  const propsRef = (element.props as { ref?: Ref<unknown> }).ref;
-  if (propsRef !== undefined) return propsRef;
+  if (REACT_MAJOR >= 19) {
+    return (element.props as { ref?: Ref<unknown> }).ref;
+  }
   return (element as ReactElement & { ref?: Ref<unknown> }).ref;
 }
 
