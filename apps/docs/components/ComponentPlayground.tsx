@@ -18,12 +18,17 @@ import {
   IconButton,
   Input,
   Label,
+  NumberInput,
+  PasswordInput,
   Radio,
   RadioGroup,
+  SearchInput,
   Spinner,
   Switch,
   Textarea,
   ThemeProvider,
+  ToggleGroup,
+  ToggleGroupItem,
 } from '@kernui/ui';
 import api from '../generated/api.json';
 import type { ComponentSlug } from '../lib/catalog';
@@ -229,6 +234,74 @@ const CONTROLS: Record<ComponentSlug, Control[]> = {
     { prop: 'disabled', default: false },
     { prop: 'invalid', default: false },
   ],
+  'toggle-group': [
+    { prop: 'label', label: 'label', kind: 'text', default: 'View' },
+    {
+      prop: 'description',
+      label: 'description',
+      kind: 'text',
+      default: 'Choose how results are shown.',
+    },
+    { prop: 'type', options: ['single', 'multiple'], default: 'single' },
+    {
+      prop: 'defaultValue',
+      label: 'defaultValue (comma list for multiple)',
+      options: ['list', 'grid', 'table', 'list,grid', 'grid,table'],
+      default: 'list',
+    },
+    { prop: 'variant', options: ['default', 'segmented'], default: 'default' },
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'orientation', options: ['horizontal', 'vertical'], default: 'horizontal' },
+    { prop: 'error', label: 'error message', default: false },
+    { prop: 'required', default: false },
+    { prop: 'disabled', default: false },
+  ],
+  'number-input': [
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'defaultValue', label: 'defaultValue', options: ['2', '10', '199.5'], default: '2' },
+    { prop: 'min', options: ['none', '0', '1', '-10'], default: '0' },
+    { prop: 'max', options: ['none', '10', '100'], default: '10' },
+    { prop: 'step', options: ['1', '0.1', '0.01', '5'], default: '1' },
+    { prop: 'precision', options: ['auto', '0', '1', '2'], default: 'auto' },
+    { prop: 'locale', options: ['auto', 'en-US', 'de-DE', 'ru-RU'], default: 'auto' },
+    { prop: 'prefix', label: 'prefix (text)', kind: 'text', default: '' },
+    { prop: 'suffix', label: 'suffix (text)', kind: 'text', default: '' },
+    { prop: 'hideStepper', default: false },
+    { prop: 'disabled', default: false },
+    { prop: 'invalid', default: false },
+    { prop: 'readOnly', default: false },
+  ],
+  'password-input': [
+    {
+      prop: 'defaultValue',
+      label: 'defaultValue (text)',
+      kind: 'text',
+      default: 'correct-horse-battery',
+    },
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'defaultVisible', default: false },
+    { prop: 'capsLockHint', default: true },
+    { prop: 'showLabel', label: 'showLabel', kind: 'text', default: 'Show password' },
+    { prop: 'hideLabel', label: 'hideLabel', kind: 'text', default: 'Hide password' },
+    { prop: 'capsLockLabel', label: 'capsLockLabel', kind: 'text', default: 'Caps Lock is on' },
+    { prop: 'clearable', default: false },
+    { prop: 'invalid', default: false },
+    { prop: 'disabled', default: false },
+  ],
+  'search-input': [
+    { prop: 'defaultValue', label: 'defaultValue (text)', kind: 'text', default: 'spa' },
+    {
+      prop: 'placeholder',
+      label: 'placeholder',
+      kind: 'text',
+      default: 'Search components, tokens, guides…',
+    },
+    { prop: 'size', options: SIZES, default: 'md' },
+    { prop: 'loading', default: false },
+    { prop: 'clearable', default: true },
+    { prop: 'disabled', default: false },
+    { prop: 'invalid', default: false },
+  ],
 };
 
 const SCOPE = {
@@ -247,12 +320,17 @@ const SCOPE = {
   IconButton,
   Input,
   Label,
+  NumberInput,
+  PasswordInput,
   Radio,
   RadioGroup,
+  SearchInput,
   Spinner,
   Switch,
   Textarea,
   ThemeProvider,
+  ToggleGroup,
+  ToggleGroupItem,
   ArrowRightIcon,
   CheckIcon,
   DownloadIcon,
@@ -284,6 +362,10 @@ const API_NAMES: Record<ComponentSlug, string> = {
   'checkbox-group': 'CheckboxGroup',
   'radio-group': 'RadioGroup',
   switch: 'Switch',
+  'toggle-group': 'ToggleGroup',
+  'number-input': 'NumberInput',
+  'password-input': 'PasswordInput',
+  'search-input': 'SearchInput',
   card: 'Card',
 };
 
@@ -568,6 +650,96 @@ function buildBody(slug: ComponentSlug, v: Record<string, Value>): string {
       lines.push(`/>`);
       return lines.join('\n');
     }
+    case 'toggle-group': {
+      const selected = String(v.defaultValue).split(',').filter(Boolean);
+      const lines = ['<ToggleGroup', ...attr('label', v.label)];
+      if (text(v.description)) lines.push(...attr('description', v.description));
+      if (v.error) lines.push(`  error="Pick an option to continue."`);
+      lines.push(
+        ...attr('type', v.type),
+        ...attr('variant', v.variant),
+        ...attr('size', v.size),
+        ...attr('orientation', v.orientation),
+      );
+      if (v.type === 'multiple') {
+        lines.push(`  defaultValue={[${selected.map((item) => str(item)).join(', ')}]}`);
+      } else {
+        lines.push(`  defaultValue=${str(selected[0] ?? 'list')}`);
+      }
+      lines.push(
+        ...flags([
+          ['required', v.required],
+          ['disabled', v.disabled],
+        ]),
+      );
+      lines.push(
+        `>`,
+        `  <ToggleGroupItem value="list">List</ToggleGroupItem>`,
+        `  <ToggleGroupItem value="grid">Grid</ToggleGroupItem>`,
+        `  <ToggleGroupItem value="table">Table</ToggleGroupItem>`,
+        `</ToggleGroup>`,
+      );
+      return lines.join('\n');
+    }
+    case 'number-input': {
+      const lines = ['<NumberInput', `  aria-label="Quantity"`, ...attr('size', v.size)];
+      const fallback = Number(v.defaultValue);
+      if (Number.isFinite(fallback)) lines.push(`  defaultValue={${fallback}}`);
+      if (v.min !== 'none') lines.push(`  min={${Number(v.min)}}`);
+      if (v.max !== 'none') lines.push(`  max={${Number(v.max)}}`);
+      if (v.step !== '1') lines.push(`  step={${Number(v.step)}}`);
+      if (v.precision !== 'auto') lines.push(`  precision={${Number(v.precision)}}`);
+      if (v.locale !== 'auto') lines.push(...attr('locale', v.locale));
+      if (text(v.prefix)) lines.push(...attr('prefix', v.prefix));
+      if (text(v.suffix)) lines.push(...attr('suffix', v.suffix));
+      lines.push(
+        ...flags([
+          ['hideStepper', v.hideStepper],
+          ['disabled', v.disabled],
+          ['readOnly', v.readOnly],
+          ['invalid', v.invalid],
+        ]),
+      );
+      lines.push(`/>`);
+      return lines.join('\n');
+    }
+    case 'password-input': {
+      const inner: string[] = [];
+      inner.push(`    size=${str(v.size)}`);
+      if (v.defaultVisible) inner.push('    defaultVisible');
+      if (!v.capsLockHint) inner.push('    capsLockHint={false}');
+      if (v.showLabel !== 'Show password') inner.push(`    showLabel=${str(v.showLabel)}`);
+      if (v.hideLabel !== 'Hide password') inner.push(`    hideLabel=${str(v.hideLabel)}`);
+      if (v.capsLockLabel !== 'Caps Lock is on') {
+        inner.push(`    capsLockLabel=${str(v.capsLockLabel)}`);
+      }
+      if (v.clearable) inner.push('    clearable');
+      if (v.disabled) inner.push('    disabled');
+      if (v.invalid) inner.push('    invalid');
+      return [
+        '<Field label="Password" description="At least 12 characters.">',
+        '  <PasswordInput',
+        `    defaultValue=${str(v.defaultValue)}`,
+        ...inner,
+        '  />',
+        '</Field>',
+      ].join('\n');
+    }
+    case 'search-input': {
+      const lines = [
+        '<Field label="Search docs" description="Press Enter to search.">',
+        '  <SearchInput',
+        `    defaultValue=${str(v.defaultValue)}`,
+      ];
+      if (text(v.placeholder)) lines.push(`    placeholder=${str(v.placeholder)}`);
+      lines.push(`    size=${str(v.size)}`);
+      if (v.loading) lines.push('    loading');
+      if (!v.clearable) lines.push('    clearable={false}');
+      if (v.disabled) lines.push('    disabled');
+      if (v.invalid) lines.push('    invalid');
+      lines.push('  />', '</Field>');
+      return lines.join('\n');
+    }
     default:
       return '';
   }
@@ -589,6 +761,10 @@ const IMPORT_HEADERS: Record<ComponentSlug, string> = {
   'checkbox-group': `import { Checkbox, CheckboxGroup } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   'radio-group': `import { Radio, RadioGroup } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
   switch: `import { Switch } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'toggle-group': `import { ToggleGroup, ToggleGroupItem } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'number-input': `import { NumberInput } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'password-input': `import { Field, PasswordInput } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
+  'search-input': `import { Field, SearchInput } from '@kernui/ui';\nimport '@kernui/ui/styles.css';`,
 };
 
 export interface ComponentPlaygroundProps {

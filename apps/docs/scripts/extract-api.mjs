@@ -28,6 +28,11 @@ const PUBLIC_COMPONENTS = [
   'CardContent',
   'CardFooter',
   'Badge',
+  'ToggleGroup',
+  'ToggleGroupItem',
+  'NumberInput',
+  'PasswordInput',
+  'SearchInput',
 ];
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');

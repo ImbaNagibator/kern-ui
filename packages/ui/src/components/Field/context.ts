@@ -112,7 +112,9 @@ export function useFieldState(options: FieldStateOptions): ResolvedFieldState {
     id: id ?? field.id,
     describedBy,
     invalid: isInvalid,
-    disabled: disabled ?? field.disabled ?? group.disabled ?? false,
+    // A disabled FieldGroup renders a native disabled fieldset, which cannot be
+    // re-enabled per control — so the group wins over explicit false values.
+    disabled: group.disabled ?? disabled ?? field.disabled ?? false,
     required: required ?? field.required ?? group.required ?? false,
   };
 }

@@ -17,11 +17,16 @@ import {
   IconButton,
   Input,
   Label,
+  NumberInput,
+  PasswordInput,
   Radio,
   RadioGroup,
+  SearchInput,
   Spinner,
   Switch,
   Textarea,
+  ToggleGroup,
+  ToggleGroupItem,
   useFieldControl,
   useFieldGroupControl,
   useTheme,
@@ -785,6 +790,400 @@ export function SwitchStatesDemo() {
         <Switch label="Disabled" disabled />
         <Switch label="Disabled, on" defaultChecked disabled />
         <Switch label="Invalid" invalid defaultChecked />
+      </div>
+    </div>
+  );
+}
+
+/* ToggleGroup */
+
+function ListIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M5.5 4h8M5.5 8h8M5.5 12h8"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <circle cx="2.5" cy="4" r="1" fill="currentColor" />
+      <circle cx="2.5" cy="8" r="1" fill="currentColor" />
+      <circle cx="2.5" cy="12" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function GridIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect
+        x="2.5"
+        y="2.5"
+        width="4.5"
+        height="4.5"
+        rx="1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function TableIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M2 6h12M6.5 6v7.5" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+export function ToggleGroupBasicDemo() {
+  const [view, setView] = useState<string | null>('list');
+
+  return (
+    <div className="demo-stack">
+      <ToggleGroup
+        label="View"
+        description="Choose how results are shown."
+        value={view}
+        onValueChange={setView}
+      >
+        <ToggleGroupItem value="list" icon={<ListIcon />}>
+          List
+        </ToggleGroupItem>
+        <ToggleGroupItem value="grid" icon={<GridIcon />}>
+          Grid
+        </ToggleGroupItem>
+        <ToggleGroupItem value="table" icon={<TableIcon />}>
+          Table
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <p className="demo__desc">
+        selected: <code>{view ?? 'none'}</code>
+      </p>
+    </div>
+  );
+}
+
+export function ToggleGroupSegmentedDemo() {
+  const [align, setAlign] = useState<string | null>('left');
+
+  return (
+    <div className="demo-stack">
+      <ToggleGroup
+        label="Text alignment"
+        variant="segmented"
+        size="sm"
+        value={align}
+        onValueChange={setAlign}
+      >
+        <ToggleGroupItem value="left">Left</ToggleGroupItem>
+        <ToggleGroupItem value="center">Center</ToggleGroupItem>
+        <ToggleGroupItem value="right">Right</ToggleGroupItem>
+        <ToggleGroupItem value="justify" disabled>
+          Justify
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <ToggleGroup
+        label="Density"
+        variant="segmented"
+        size="lg"
+        defaultValue="comfortable"
+        orientation="vertical"
+      >
+        <ToggleGroupItem value="compact">Compact</ToggleGroupItem>
+        <ToggleGroupItem value="comfortable">Comfortable</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+
+export function ToggleGroupMultipleDemo() {
+  const [styles, setStyles] = useState<string[]>(['bold']);
+
+  return (
+    <div className="demo-stack">
+      <ToggleGroup
+        type="multiple"
+        label="Formatting"
+        description="Apply text styles to the selection."
+        value={styles}
+        onValueChange={setStyles}
+      >
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+        <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
+      </ToggleGroup>
+      <p className="demo__desc">
+        value: <code>{JSON.stringify(styles)}</code>
+      </p>
+    </div>
+  );
+}
+
+export function ToggleGroupStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <ToggleGroup
+        label="Visibility"
+        description="Who can see this workspace."
+        error="Choose who can open this workspace."
+        required
+      >
+        <ToggleGroupItem value="private">Private</ToggleGroupItem>
+        <ToggleGroupItem value="team">Team</ToggleGroupItem>
+        <ToggleGroupItem value="public" disabled>
+          Public
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <ToggleGroup label="Legacy mode" variant="segmented" defaultValue="off" disabled>
+        <ToggleGroupItem value="off">Off</ToggleGroupItem>
+        <ToggleGroupItem value="on">On</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+
+/* NumberInput */
+
+export function NumberInputBasicDemo() {
+  const [seats, setSeats] = useState<number | null>(2);
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field label="Seats" description="Up to 10 per workspace.">
+        <NumberInput value={seats} min={1} max={10} onValueChange={setSeats} />
+      </Field>
+      <p className="demo__desc">
+        value: <code>{String(seats)}</code>
+      </p>
+    </div>
+  );
+}
+
+export function NumberInputAffixDemo() {
+  return (
+    <div className="demo-grid">
+      <Field label="Monthly price" description="Step 0.01, two decimals.">
+        <NumberInput
+          min={0}
+          step={0.01}
+          precision={2}
+          defaultValue={199.5}
+          prefix="$"
+          suffix="USD"
+          locale="en-US"
+          formatOptions={{ minimumFractionDigits: 2 }}
+        />
+      </Field>
+      <Field label="Discount" description="Read-only percentage.">
+        <NumberInput defaultValue={15} suffix="%" readOnly />
+      </Field>
+      <Field label="Quantity" description="Compact, stepper hidden.">
+        <NumberInput size="sm" defaultValue={5} hideStepper />
+      </Field>
+    </div>
+  );
+}
+
+export function NumberInputLocaleDemo() {
+  return (
+    <Field
+      label="Preis"
+      description="German locale: dots group thousands and a comma separates decimals. Arrow keys step by 0.1."
+    >
+      <NumberInput
+        locale="de-DE"
+        min={0}
+        step={0.1}
+        precision={1}
+        defaultValue={1234.5}
+        suffix="€"
+      />
+    </Field>
+  );
+}
+
+export function NumberInputStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field
+        label="Retries"
+        description="How many attempts before failing."
+        error="Retries must be between 0 and 5."
+      >
+        <NumberInput defaultValue={8} min={0} max={5} />
+      </Field>
+      <div className="demo-grid">
+        <Field label="Disabled" description="Billing is paused." disabled>
+          <NumberInput defaultValue={4} />
+        </Field>
+        <Field label="Read-only" description="Steppers and keyboard stepping off.">
+          <NumberInput defaultValue={4} readOnly />
+        </Field>
+      </div>
+    </div>
+  );
+}
+
+/* PasswordInput */
+
+export function PasswordInputBasicDemo() {
+  return (
+    <Field
+      label="Password"
+      description="At least 12 characters. Use the eye button to check what you typed."
+      required
+    >
+      <PasswordInput defaultValue="correct-horse-battery" autoComplete="new-password" />
+    </Field>
+  );
+}
+
+export function PasswordInputControlledDemo() {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field label="API secret" description="Stored encrypted; reveal only when needed.">
+        <PasswordInput
+          visible={visible}
+          onVisibilityChange={setVisible}
+          defaultValue="sk_live_51H8kernui"
+          autoComplete="off"
+        />
+      </Field>
+      <div className="demo-row">
+        <Button size="sm" variant="outline" onClick={() => setVisible((current) => !current)}>
+          {visible ? 'Hide secret' : 'Reveal secret'}
+        </Button>
+        <span className="demo__desc">
+          visible: <code>{String(visible)}</code>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function PasswordInputStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field
+        label="Current password"
+        description="Enter the password you signed up with."
+        error="That password does not match."
+      >
+        <PasswordInput
+          defaultValue="old-password"
+          showLabel="Show current password"
+          hideLabel="Hide current password"
+        />
+      </Field>
+      <Field label="Legacy password" description="Accounts created before 2024." disabled>
+        <PasswordInput defaultValue="legacy-secret" />
+      </Field>
+      <Field
+        label="New passphrase"
+        description="Clearable, with a Caps Lock hint while Caps Lock is on."
+      >
+        <PasswordInput clearable autoComplete="new-password" />
+      </Field>
+    </div>
+  );
+}
+
+/* SearchInput */
+
+export function SearchInputBasicDemo() {
+  const [query, setQuery] = useState('spf');
+  const [submitted, setSubmitted] = useState<string | null>(null);
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field
+        label="Search docs"
+        description="Press Enter to search; Escape or the clear button resets the field."
+      >
+        <SearchInput
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onClear={() => setQuery('')}
+          onSearch={setSubmitted}
+          placeholder="Components, tokens, guides…"
+        />
+      </Field>
+      <p className="demo__desc">
+        {submitted === null ? (
+          'No search yet — press Enter.'
+        ) : (
+          <>
+            last search: <code>{submitted}</code>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+export function SearchInputLoadingDemo() {
+  const [loading, setLoading] = useState(false);
+  const [last, setLast] = useState('kern ui');
+
+  const handleSearch = (value: string) => {
+    setLoading(true);
+    window.setTimeout(() => {
+      setLoading(false);
+      setLast(value);
+    }, 1200);
+  };
+
+  return (
+    <div className="demo-stack demo-narrow">
+      <Field label="Search issues" description="A spinner replaces the icon while the search runs.">
+        <SearchInput
+          loading={loading}
+          defaultValue="timezone bug"
+          onSearch={handleSearch}
+          placeholder="Search issues…"
+        />
+      </Field>
+      <p className="demo__desc">
+        {loading ? (
+          'Searching…'
+        ) : (
+          <>
+            last search: <code>{last}</code>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+export function SearchInputStatesDemo() {
+  return (
+    <div className="demo-stack">
+      <Field
+        label="Search"
+        description="Enter at least two characters."
+        error="Type at least two characters."
+      >
+        <SearchInput defaultValue="a" />
+      </Field>
+      <Field label="Disabled" disabled>
+        <SearchInput defaultValue="kern" />
+      </Field>
+      <div className="demo-grid">
+        <Field label="Small" description="Compact toolbar search.">
+          <SearchInput size="sm" placeholder="Filter domains…" />
+        </Field>
+        <Field label="Large" description="Touch-first layout.">
+          <SearchInput size="lg" placeholder="Search everything…" />
+        </Field>
       </div>
     </div>
   );

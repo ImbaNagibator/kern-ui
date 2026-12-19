@@ -52,3 +52,19 @@ export { Input } from './components/Input';
 export type { InputProps, InputSize } from './components/Input';
 export { Textarea } from './components/Textarea';
 export type { TextareaProps, TextareaSize } from './components/Textarea';
+export { ToggleGroup, ToggleGroupItem } from './components/ToggleGroup';
+export type {
+  ToggleGroupItemProps,
+  ToggleGroupMultipleProps,
+  ToggleGroupProps,
+  ToggleGroupSingleProps,
+  ToggleGroupSize,
+  ToggleGroupType,
+  ToggleGroupVariant,
+} from './components/ToggleGroup';
+export { NumberInput } from './components/NumberInput';
+export type { NumberInputProps, NumberInputSize } from './components/NumberInput';
+export { PasswordInput } from './components/PasswordInput';
+export type { PasswordInputProps } from './components/PasswordInput';
+export { SearchInput } from './components/SearchInput';
+export type { SearchInputProps } from './components/SearchInput';

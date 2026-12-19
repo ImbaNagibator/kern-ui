@@ -41,8 +41,8 @@ export function AddDomainCard() {
 ```
 
 **Components:** `Button`, `IconButton`, `Spinner`, `Field`, `FieldGroup`, `Label`, `Input`,
-`Textarea`, `Checkbox`, `CheckboxGroup`, `Radio`, `RadioGroup`, `Switch`, `Card`, `Badge` and
-`ThemeProvider`.
+`NumberInput`, `PasswordInput`, `SearchInput`, `Textarea`, `Checkbox`, `CheckboxGroup`, `Radio`,
+`RadioGroup`, `Switch`, `ToggleGroup`, `Card`, `Badge` and `ThemeProvider`.
 
 Everything is themed with `--kern-*` custom properties, so light, dark and system modes work out of
 the box and a handful of overrides on `:root` make the pack yours.
