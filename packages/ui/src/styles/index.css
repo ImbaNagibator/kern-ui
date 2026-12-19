@@ -1,3 +1,7 @@
 /* Kern UI stylesheet entry. Component styles are appended in import order. */
 @import './tokens.css';
 @import './base.css';
+
+@import '../components/Spinner/Spinner.css';
+@import '../components/Button/Button.css';
+@import '../components/IconButton/IconButton.css';
