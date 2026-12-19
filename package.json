@@ -3,6 +3,7 @@
   "private": true,
   "description": "Monorepo for Kern UI — batteries-included React components with a CSS-first theming layer.",
   "license": "MIT",
+  "type": "module",
   "packageManager": "pnpm@10.20.0",
   "engines": {
     "node": ">=20"
