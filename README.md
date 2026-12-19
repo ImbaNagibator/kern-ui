@@ -30,7 +30,7 @@ primitives that leave every state (focus, invalid, loading, RTL) to you. Kern UI
 
 Kern UI is being assembled in waves. Items get checked off as they land on `main`:
 
-- [ ] Design tokens and `ThemeProvider`
+- [x] Design tokens and `ThemeProvider`
 - [ ] `Button`, `IconButton`
 - [ ] `Input`, `Textarea`, `Field`
 - [ ] `Card`, `Badge`, `Spinner`
