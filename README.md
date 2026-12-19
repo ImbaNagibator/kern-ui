@@ -6,6 +6,8 @@ Kern UI is a component pack for React: accessible, typed and fully styled out of
 with plain CSS custom properties (`--kern-*`). No Tailwind lock-in, no runtime CSS-in-JS, no config
 file to babysit — import one stylesheet and start composing.
 
+**Docs and live examples:** https://imbanagibator.github.io/kern-ui/
+
 > **Status: early development.** The repository is being built in the open. APIs will move until
 > `1.0`, so pin exact versions if you are reaching for it today.
 
@@ -38,7 +40,7 @@ Kern UI is being assembled in waves. Items get checked off as they land on `main
 - [ ] Feedback: `Toast`, `Alert`
 - [ ] Navigation: `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `Stepper`
 - [ ] Advanced: `Combobox`, `Command`, `DataTable`
-- [ ] Documentation site with live examples
+- [x] Documentation site with live examples
 
 Need a date and time picker? It lives in its own repository:
 [kern-datepicker](https://github.com/ImbaNagibator/kern-datepicker). It speaks the same `--kern-*`
