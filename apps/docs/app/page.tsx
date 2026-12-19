@@ -127,53 +127,53 @@ const FEATURES: Feature[] = [
 const COMPONENTS = [
   {
     name: 'ThemeProvider',
-    href: '/components/#tokens',
+    href: '/components/theme-provider/',
     description: 'Light, dark and system themes with persistence.',
   },
   {
     name: 'Button',
-    href: '/components/#buttons',
+    href: '/components/button/',
     description: 'Six variants, three sizes, icons, loading and asChild.',
   },
   {
     name: 'IconButton',
-    href: '/components/#buttons',
+    href: '/components/icon-button/',
     description: 'Square icon-only action with a required accessible label.',
   },
   {
     name: 'Spinner',
-    href: '/components/#spinners',
+    href: '/components/spinner/',
     description: 'Four sizes with a status role that can be decorative.',
   },
   {
+    name: 'Badge',
+    href: '/components/badge/',
+    description: 'Six tones, three variants, status dots and removable chips.',
+  },
+  {
     name: 'Field',
-    href: '/components/#forms',
+    href: '/components/field/',
     description: 'Label, description and error wiring for any control.',
   },
   {
     name: 'Label',
-    href: '/components/#forms',
+    href: '/components/label/',
     description: 'Standalone label with an optional required indicator.',
   },
   {
     name: 'Input',
-    href: '/components/#forms',
+    href: '/components/input/',
     description: 'Sizes, prefix and suffix slots, invalid state and clear button.',
   },
   {
     name: 'Textarea',
-    href: '/components/#forms',
+    href: '/components/textarea/',
     description: 'Auto-resize, character counter and Field integration.',
   },
   {
     name: 'Card',
-    href: '/components/#cards',
+    href: '/components/card/',
     description: 'Composition parts, three surfaces, interactive and selected states.',
-  },
-  {
-    name: 'Badge',
-    href: '/components/#badges',
-    description: 'Six tones, three variants, status dots and removable chips.',
   },
 ];
 
