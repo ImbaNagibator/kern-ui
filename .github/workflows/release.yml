@@ -3,6 +3,11 @@ name: Release
 # Every push to main versions pending changesets and publishes any package
 # whose version is not on npm yet. Version commits pushed with GITHUB_TOKEN do
 # not trigger workflows again, so the loop stops after one run.
+#
+# Authentication prefers npm Trusted Publishing (OIDC, repository -> workflow
+# release.yml on npmjs.com). If that is not configured yet, add an NPM_TOKEN
+# repository secret with a granular publish token: the step below writes it to
+# ~/.npmrc and npm publish uses it automatically.
 
 on:
   push:
@@ -21,6 +26,8 @@ jobs:
   release:
     name: Version and publish to npm
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -38,6 +45,10 @@ jobs:
 
       - name: Install npm CLI with trusted publishing support
         run: npm install --global npm@11
+
+      - name: Configure npm token when NPM_TOKEN secret is set
+        if: env.NPM_TOKEN != ''
+        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> "$HOME/.npmrc"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
