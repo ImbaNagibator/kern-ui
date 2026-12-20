@@ -87,12 +87,26 @@ jobs:
       - name: Publish to npm
         env:
           NPM_CONFIG_PROVENANCE: 'true'
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm changeset publish
+        run: |
+          echo "npm $(npm --version) ($(command -v npm))"
+          echo "OIDC request URL: ${ACTIONS_ID_TOKEN_REQUEST_URL:+present}"
+          version=$(node -p "require('./packages/ui/package.json').version")
+          name=$(node -p "require('./packages/ui/package.json').name")
+          if npm view "${name}@${version}" version >/dev/null 2>&1; then
+            echo "${name}@${version} is already published on npm — skipping publish."
+          else
+            (cd packages/ui && npm publish --access public --provenance)
+          fi
+          tag="${name}@${version}"
+          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+            git tag -f "${tag}"
+          else
+            git tag "${tag}"
+          fi
 
       - name: Push version commit
         if: steps.version.outputs.versioned == 'true'
         run: git push origin HEAD:main
 
       - name: Push release tags
-        run: git push origin --tags
+        run: git push origin --tags --force
