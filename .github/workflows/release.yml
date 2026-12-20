@@ -96,12 +96,7 @@ jobs:
             echo "${name}@${version} is already published on npm — skipping publish."
           else
             (cd packages/ui && npm publish --access public --provenance)
-          fi
-          tag="${name}@${version}"
-          if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
-            git tag -f "${tag}"
-          else
-            git tag "${tag}"
+            git tag "${name}@${version}"
           fi
 
       - name: Push version commit
@@ -109,4 +104,4 @@ jobs:
         run: git push origin HEAD:main
 
       - name: Push release tags
-        run: git push origin --tags --force
+        run: git push origin --tags
