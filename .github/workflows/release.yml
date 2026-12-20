@@ -1,8 +1,13 @@
 name: Release
 
+# Every push to main versions pending changesets and publishes any package
+# whose version is not on npm yet. Version commits pushed with GITHUB_TOKEN do
+# not trigger workflows again, so the loop stops after one run.
+
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: release-${{ github.ref }}
@@ -10,12 +15,11 @@ concurrency:
 
 permissions:
   contents: write
-  pull-requests: write
   id-token: write
 
 jobs:
   release:
-    name: Version packages or publish
+    name: Version and publish to npm
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,19 +37,51 @@ jobs:
           cache: pnpm
 
       - name: Install npm CLI with trusted publishing support
-        run: npm install --global npm@latest
+        run: npm install --global npm@11
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Version packages when changesets are present
+        id: version
+        shell: bash
+        run: |
+          shopt -s nullglob
+          pending=()
+          for file in .changeset/*.md; do
+            if [ "$(basename "$file")" = "README.md" ]; then
+              continue
+            fi
+            pending+=("$file")
+          done
+          if [ ${#pending[@]} -eq 0 ]; then
+            echo "No pending changesets — checking for unpublished versions."
+            echo "versioned=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Pending changesets: ${pending[*]}"
+          pnpm version-packages
+          git add -A
+          git commit -m "chore(release): version packages"
+          echo "versioned=true" >> "$GITHUB_OUTPUT"
+
       - name: Build packages
         run: pnpm build
 
-      - name: Create version PR or publish to npm
-        uses: changesets/action@v1
-        with:
-          version: pnpm version-packages
-          publish: pnpm changeset publish
+      - name: Publish to npm
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm changeset publish
+
+      - name: Push version commit
+        if: steps.version.outputs.versioned == 'true'
+        run: git push origin HEAD:main
+
+      - name: Push release tags
+        run: git push origin --tags
