@@ -57,7 +57,7 @@ export const ToggleGroupItem = forwardRef<HTMLLabelElement, ToggleGroupItemProps
       const index = inputs.indexOf(event.currentTarget);
       if (index < 0 || inputs.length === 0) return;
 
-      let next = index;
+      let next: number;
       if (key === 'Home') next = 0;
       else if (key === 'End') next = inputs.length - 1;
       else if (key === 'ArrowRight' || key === 'ArrowDown') next = (index + 1) % inputs.length;

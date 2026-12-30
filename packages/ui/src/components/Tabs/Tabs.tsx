@@ -124,7 +124,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
     );
     if (tabs.length === 0) return;
     const index = tabs.indexOf(document.activeElement as HTMLButtonElement);
-    let next = index;
+    let next: number;
     if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = tabs.length - 1;
     else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
